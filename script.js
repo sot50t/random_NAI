@@ -35,9 +35,9 @@ const DB = {
         female: [
             { ko: "가녀림", tag: "slender, petite" },
             { ko: "슬림함", tag: "slim" },
-            { ko: "글래머", tag: "curvy, voluptuous", adult: true },
+            { ko: "글래머", tag: "curvy, voluptuous" },
             { ko: "장신 / 롱다리", tag: "tall, long legs" },
-            { ko: "아담·글래머", tag: "petite, curvy", adult: true },
+            { ko: "아담·글래머", tag: "petite, curvy" },
             { ko: "탄탄·근육질", tag: "toned body, muscular female" },
             { ko: "마른 체형", tag: "skinny, thin" },
             { ko: "육상선수 체형", tag: "athletic, toned" },
@@ -2032,7 +2032,7 @@ const DB = {
         { ko: "치천사 (다중 날개·눈)", tag: "seraphim, multiple wings, biblically accurate angel" },
         { ko: "타락천사", tag: "fallen angel, black wings, broken halo" },
         { ko: "악마", tag: "demon horns, demon tail, demon wings" },
-        { ko: "서큐버스 / 인큐버스", tag: "succubus, demon horns, heart-tipped tail, bat wings", adult: true },
+        { ko: "서큐버스 / 인큐버스", tag: "succubus, demon horns, heart-tipped tail, bat wings" },
         { ko: "발키리", tag: "valkyrie, winged headwear, feathered wings" },
         { ko: "흡혈귀", tag: "vampire, fangs, pale skin" },
         { ko: "유령 / 고스트", tag: "ghost, translucent, floating, will-o'-the-wisp" },
@@ -2176,7 +2176,7 @@ const DB = {
         { ko: "거인", tag: "giant, very tall, muscular" },
         { ko: "악마", tag: "demon, horns, demon tail, red eyes" },
         { ko: "악마 (붉은 피부)", tag: "demon, red skin, horns, tail" },
-        { ko: "서큐버스", tag: "succubus, horns, wings, tail", adult: true },
+        { ko: "서큐버스", tag: "succubus, horns, wings, tail" },
         { ko: "인큐버스", tag: "incubus, horns, wings, tail" },
         { ko: "마왕", tag: "demon lord, horns, cape, dark aura" },
         { ko: "마족 귀족", tag: "demon noble, horns, pointed ears, elegant" },
@@ -2298,10 +2298,10 @@ const DB = {
         { ko: "아웃도어 / 등산복", tag: "outdoor clothing, puffer jacket, hiking pants, backpack" },
         { ko: "겨울 코트 & 목도리", tag: "wool coat, scarf, turtleneck sweater, winter fashion" },
         { ko: "한겨울 롱패딩", tag: "long padded jacket, winter scarf, beanie, cold weather" },
-        { ko: "비키니 & 시스루 가운", tag: "bikini, sheer cover-up, summer beachwear, sun hat", adult: true },
+        { ko: "비키니 & 시스루 가운", tag: "bikini, sheer cover-up, summer beachwear, sun hat" },
         { ko: "여름 선드레스", tag: "sun dress, floral pattern, straw hat, sandals" },
         { ko: "루즈핏 홈웨어", tag: "loungewear, loose t-shirt, sweatpants, barefoot" },
-        { ko: "슬립 나이트웨어", tag: "nightwear, slip dress, lace trim, cozy pajamas", adult: true },
+        { ko: "슬립 나이트웨어", tag: "nightwear, slip dress, lace trim, cozy pajamas" },
         { ko: "동물 파자마 (키구루미)", tag: "animal pajamas, kigurumi, cat hoodie, fluffy" },
         { ko: "고딕 로리타", tag: "gothic lolita, frilled dress, lace trim, choker" },
         { ko: "스위트 로리타", tag: "sweet lolita, pastel dress, frills, apron" },
@@ -2309,7 +2309,7 @@ const DB = {
         { ko: "사이버 메이드", tag: "cyber maid, futuristic maid dress, glowing trim, apron" },
         { ko: "아이돌 무대의상", tag: "idol stage outfit, flashy dress, frills, ribbon, microphone" },
         { ko: "록스타 패션", tag: "rockstar fashion, ripped jeans, studded jacket, electric guitar" },
-        { ko: "서커스 곡예사", tag: "circus acrobat, colorful leotard, ruffled collar, top hat", adult: true },
+        { ko: "서커스 곡예사", tag: "circus acrobat, colorful leotard, ruffled collar, top hat" },
         { ko: "지하돌 다크 룩", tag: "underground idol, dark stage outfit, garter belts, ribbons" },
         { ko: "팔라딘 갑옷", tag: "plate armor, ornate armor, cape, gauntlets, holy knight" },
         { ko: "발키리 갑옷", tag: "valkyrie armor, winged helmet, metal breastplate, cape" },
@@ -2328,7 +2328,7 @@ const DB = {
         { ko: "해적 선장 코트", tag: "pirate captain coat, tricorn hat, pirate shirt, boots" },
         { ko: "고스트 브라이드", tag: "ghost bride, tattered wedding dress, veil, withered bouquet" },
         { ko: "뱀파이어 고딕 드레스", tag: "vampire queen, ornate gothic dress, high collar, corset" },
-        { ko: "서큐버스 드레스", tag: "succubus dress, tight red dress, cutout, heart motifs", adult: true },
+        { ko: "서큐버스 드레스", tag: "succubus dress, tight red dress, cutout, heart motifs" },
         { ko: "천상의 여신 로브", tag: "goddess dress, toga, white flowing robe, gold accessories" },
         { ko: "요정 여왕 드레스", tag: "fairy queen, dress made of petals and leaves, glowing crown" },
         { ko: "머메이드 비즈 룩", tag: "mermaid aesthetic, pearl-encrusted top, fish scale pattern skirt" },
@@ -2405,8 +2405,7 @@ const DB = {
         { ko: "페어리 그런지", tag: "fairy grunge, tattered lace top, layered maxi skirt, distressed knit" },
         {
             ko: "사이키델릭 레이브 룩",
-            tag: "rave outfit, holographic crop top, neon fishnet, platform boots",
-            adult: true
+            tag: "rave outfit, holographic crop top, neon fishnet, platform boots"
         },
         {
             ko: "하라주쿠 데코라 패션",
@@ -2417,10 +2416,9 @@ const DB = {
         { ko: "모터사이클 라이더 룩", tag: "biker outfit, cropped leather jacket, racing pants, motorcycle helmet" },
         {
             ko: "레이싱걸 코스튬",
-            tag: "race queen, sleek bodysuit, jacket, high boots, checkered flag motif",
-            adult: true
+            tag: "race queen, sleek bodysuit, jacket, high boots, checkered flag motif"
         },
-        { ko: "바니걸 코스튬", tag: "bunny girl, strapless leotard, rabbit ears, cuffs, pantyhose", adult: true },
+        { ko: "바니걸 코스튬", tag: "bunny girl, strapless leotard, rabbit ears, cuffs, pantyhose" },
         { ko: "카지노 딜러 복장", tag: "casino dealer, fitted waistcoat, bow tie, rolled-up sleeves, visor" },
         { ko: "마술사 연미복", tag: "stage magician, tailcoat, top hat, bow tie, white gloves, cape" },
         {
@@ -2430,8 +2428,7 @@ const DB = {
         { ko: "웨딩 드레스", tag: "wedding dress, white lace gown, bridal veil, bouquet" },
         {
             ko: "칵테일 파티 미니드레스",
-            tag: "cocktail dress, satin slip dress, strappy heels, clutch bag",
-            adult: true
+            tag: "cocktail dress, satin slip dress, strappy heels, clutch bag"
         },
         { ko: "로코코 궁정 드레스", tag: "rococo dress, pannier wide skirt, ornate bows, pastel silk, corset" },
         { ko: "르네상스 귀족 드레스", tag: "renaissance gown, square neckline, velvet sleeves, gold embroidery" },
@@ -2450,16 +2447,14 @@ const DB = {
         { ko: "1920년대 플래퍼 드레스", tag: "flapper dress, fringed beaded dress, feather headband, pearl strands" },
         {
             ko: "1950년대 핀업 걸 룩",
-            tag: "1950s pin-up, polka dot halterneck dress, flared skirt, headscarf",
-            adult: true
+            tag: "1950s pin-up, polka dot halterneck dress, flared skirt, headscarf"
         },
         { ko: "무협 협객 도복", tag: "wuxia martial artist, flowing hanfu robes, bracers, waist sash, sword" },
         { ko: "선녀 천의 무복", tag: "celestial maiden, flowing silk ribbons, translucent hanfu, hair ornaments" },
         { ko: "무녀복 (미코)", tag: "miko outfit, white kosode top, red hakama pants, hair ribbon" },
         {
             ko: "쿠노이치 닌자 복장",
-            tag: "kunoichi, sleeveless ninja tunic, fishnet armor, thigh-high bandages, scarf",
-            adult: true
+            tag: "kunoichi, sleeveless ninja tunic, fishnet armor, thigh-high bandages, scarf"
         },
         { ko: "사무라이 하카마 아머", tag: "female samurai, hakama pants, chest armor plate, katana at waist" },
         { ko: "음양사 카리기누", tag: "onmyoji outfit, traditional Japanese kariginu robe, eboshi hat, talismans" },
@@ -2470,7 +2465,7 @@ const DB = {
             ko: "아이돌 치어 댄서 룩",
             tag: "k-pop stage outfit, asymmetrical crop top, pleated micro skirt, chain belt"
         },
-        { ko: "수영복 (학교 스쿨미즈)", tag: "school swimsuit, navy one-piece swimsuit, name tag", adult: true },
+        { ko: "수영복 (학교 스쿨미즈)", tag: "school swimsuit, navy one-piece swimsuit, name tag" },
         { ko: "래쉬가드 & 보드숏", tag: "rash guard, surf shorts, sporty beachwear" },
         { ko: "스쿠버 다이빙 웻슈트", tag: "wetsuit, diving suit, goggles on forehead, sleek neoprene" },
         { ko: "승마 기수 복장", tag: "equestrian outfit, tailored riding jacket, white breeches, tall riding boots" },
@@ -2487,7 +2482,7 @@ const DB = {
         { ko: "기관사 / 역무원 제복", tag: "train conductor uniform, double-breasted coat, gold buttons, peaked cap" },
         { ko: "성가대 / 합창단 가운", tag: "choir robe, pleated ceremonial gown, white collar" },
         { ko: "졸업식 학사모 & 가운", tag: "graduation gown, mortarboard cap, tassel, holding diploma" },
-        { ko: "온천 타월 한 장", tag: "towel wrap, bath towel around body, damp hair, steam", adult: true },
+        { ko: "온천 타월 한 장", tag: "towel wrap, bath towel around body, damp hair, steam" },
         { ko: "남자친구 셔츠 (보이프렌드 핏)", tag: "boyfriend shirt, oversized white button-up shirt, bare legs" },
         { ko: "아방가르드 런웨이 드레스", tag: "avant-garde fashion, sculptural asymmetrical dress, metallic fabric" },
         { ko: "종말의 수녀 (전투 수녀)", tag: "battle nun, armored habit, slit skirt, rosary, tactical belt" },
@@ -2507,8 +2502,7 @@ const DB = {
         { ko: "사이키델릭 홀로그램 룩", tag: "psychedelic style, iridescent holographic crop top, metallic skirt" },
         {
             ko: "페어리그런지 레이어드 룩",
-            tag: "fairy grunge, distressed lace slip dress, knitted shrug, leg warmers",
-            adult: true
+            tag: "fairy grunge, distressed lace slip dress, knitted shrug, leg warmers"
         },
         { ko: "데코라 프릴 스트릿", tag: "decora kei, multicolored layered shirts, tutu skirt, hair clips overload" },
         {
@@ -2526,8 +2520,7 @@ const DB = {
         { ko: "프렌치 시크 스트라이프", tag: "french chic, navy striped tee, cropped straight jeans, ballet flats" },
         {
             ko: "어반 미니멀 슬립원피스",
-            tag: "urban minimal, satin midi slip dress, minimalist blazer, mules",
-            adult: true
+            tag: "urban minimal, satin midi slip dress, minimalist blazer, mules"
         },
         { ko: "소프트 웜 패딩 점퍼", tag: "puffer jacket, soft pastel puffer coat, fleece sweatpants, beanie" },
         { ko: "포근한 모헤어 가디건", tag: "mohair cardigan, fluffy knit sweater, wool skirt, tights" },
@@ -2537,19 +2530,17 @@ const DB = {
         { ko: "트위드 자켓 & 스커트", tag: "tweed jacket, matching skirt, pearl buttons, classy chic" },
         {
             ko: "언발란스 컷아웃 원피스",
-            tag: "cutout dress, asymmetric shoulder design, fitted bodycon dress",
-            adult: true
+            tag: "cutout dress, asymmetric shoulder design, fitted bodycon dress"
         },
         {
             ko: "새틴 홀터넥 드레스",
-            tag: "halterneck dress, glossy satin fabric, minimalist evening style",
-            adult: true
+            tag: "halterneck dress, glossy satin fabric, minimalist evening style"
         },
         { ko: "오프숄더 리브드 니트", tag: "off-shoulder ribbed sweater, denim mini skirt, knee boots" },
         { ko: "크롭 후드집업 셋업", tag: "cropped zip-up hoodie, high-waist sweat shorts, sporty sneakers" },
         { ko: "와이드 슬랙스 오피스룩", tag: "wide-leg slacks, tailored sleeveless top, minimalist belt" },
         { ko: "핀스트라이프 베스트 셋업", tag: "pinstripe waistcoat, matching trousers, smart formal look" },
-        { ko: "시스루 레이스 블라우스", tag: "sheer lace blouse, bralette underneath, high-waist denim", adult: true },
+        { ko: "시스루 레이스 블라우스", tag: "sheer lace blouse, bralette underneath, high-waist denim" },
         { ko: "새미오버핏 코튼 셔츠", tag: "cotton button-down shirt, rolled sleeves, bicycle shorts" },
         { ko: "플리츠 롱스커트 셋업", tag: "pleated midi skirt, matching loose knit top, cozy aesthetic" },
         { ko: "언발란스 캐스케이드 스커트", tag: "cascade skirt, asymmetrical hem dress, futuristic chic" },
@@ -2558,8 +2549,7 @@ const DB = {
         { ko: "스포티 테니스 스커트룩", tag: "tennis skirt, cropped athletic polo, white sneakers" },
         {
             ko: "러블리 뷔스티에 원피스",
-            tag: "bustier dress, floral print layered over basic t-shirt, casual",
-            adult: true
+            tag: "bustier dress, floral print layered over basic t-shirt, casual"
         },
         { ko: "카라 플레어 미니원피스", tag: "collared flare mini dress, retro 60s mood, white boots" },
         { ko: "스트랩 크로스 바디 자켓", tag: "strappy techwear jacket, asymmetrical crop top, cargo pants" },
@@ -2643,7 +2633,7 @@ const DB = {
         { ko: "교복 + 머플러 + 코트", tag: "school uniform, scarf, coat, black pantyhose" },
         { ko: "여름 교복 + 반팔 블라우스", tag: "summer uniform, short sleeves, blouse, skirt" },
         { ko: "체육복 + 저지", tag: "track jacket, sportswear, shorts" },
-        { ko: "수영부 스쿨 수영복 + 파카", tag: "school swimsuit, parka, wet hair, towel", adult: true },
+        { ko: "수영부 스쿨 수영복 + 파카", tag: "school swimsuit, parka, wet hair, towel" },
         { ko: "치어리더 유니폼", tag: "cheerleader, pom poms, pleated skirt, crop top" },
         { ko: "농구부 유니폼", tag: "basketball uniform, jersey, headband" },
         { ko: "배구부 유니폼 + 무릎보호대", tag: "volleyball uniform, knee pads, shorts" },
@@ -2775,7 +2765,7 @@ const DB = {
         { ko: "스노보드 복장", tag: "snowboard, goggles, beanie, jacket" },
         { ko: "서핑 복장", tag: "wetsuit, surfboard, wet hair" },
         { ko: "다이빙 슈트", tag: "diving suit, goggles, flippers" },
-        { ko: "수영복 + 파레오", tag: "swimsuit, pareo, sun hat", adult: true },
+        { ko: "수영복 + 파레오", tag: "swimsuit, pareo, sun hat" },
         { ko: "비치웨어 + 밀짚모자", tag: "sundress, straw hat, sandals" },
         { ko: "래시가드", tag: "rash guard, shorts, wet hair" },
         { ko: "네이비 블레이저 교복 + 니삭스", tag: "school uniform, navy blazer, pleated skirt, kneehighs, loafers" },
@@ -2843,7 +2833,7 @@ const DB = {
         { ko: "후리소데", tag: "kimono, furisode, long sleeves, obi, kanzashi" },
         { ko: "하카마 + 부츠 (다이쇼)", tag: "hakama, taisho, boots, ribbon, arrow pattern kimono" },
         { ko: "무녀 + 방울", tag: "miko, hakama, white kimono, bells, gohei" },
-        { ko: "쿠노이치", tag: "kunoichi, short kimono, fishnet, tantou", adult: true },
+        { ko: "쿠노이치", tag: "kunoichi, short kimono, fishnet, tantou" },
         { ko: "오이란", tag: "oiran, layered kimono, geta, kanzashi" },
         { ko: "게이샤", tag: "geisha, kimono, white makeup, obi" },
         { ko: "한복 (색동)", tag: "hanbok, saekdong, jeogori, chima" },
@@ -2863,7 +2853,7 @@ const DB = {
         { ko: "아이돌 무대의상 (제복풍)", tag: "idol, stage, military-style jacket, miniskirt, epaulettes" },
         { ko: "록스타", tag: "rockstar, leather jacket, ripped tights, electric guitar" },
         { ko: "마술사 조수", tag: "magician, top hat, tailcoat, cards, stage" },
-        { ko: "서커스 공중곡예사", tag: "circus, acrobat, sparkling leotard, ribbons", adult: true },
+        { ko: "서커스 공중곡예사", tag: "circus, acrobat, sparkling leotard, ribbons" },
         { ko: "발레리나", tag: "ballerina, tutu, pointe shoes, hair bun" },
         { ko: "피겨 의상", tag: "figure skating, sparkly dress, ice skates" },
         { ko: "오페라 가수", tag: "opera, evening gown, long gloves, tiara" },
@@ -2879,12 +2869,12 @@ const DB = {
         { ko: "메이드 (일본풍)", tag: "maid, kimono, wa maid, apron" },
         { ko: "1950년대 핀업", tag: "1950s, polka dot dress, red lipstick, hair scarf" },
         { ko: "플래퍼 + 담배홀더", tag: "flapper, beaded dress, cigarette holder, headband" },
-        { ko: "버니걸", tag: "bunny girl, bunny ears, bowtie, pantyhose", adult: true },
-        { ko: "레이스퀸", tag: "race queen, umbrella, boots, racing", adult: true },
+        { ko: "버니걸", tag: "bunny girl, bunny ears, bowtie, pantyhose" },
+        { ko: "레이스퀸", tag: "race queen, umbrella, boots, racing" },
         { ko: "코스프레 마법소녀", tag: "cosplay, magical girl, frills, wand" },
         { ko: "클라운 메이크업 + 프릴", tag: "clown, ruffled collar, makeup, striped tights" },
         { ko: "트렌치코트 + 베레모", tag: "trench coat, beret, ankle boots" },
-        { ko: "가죽 재킷 + 슬립 원피스", tag: "leather jacket, slip dress, boots", adult: true },
+        { ko: "가죽 재킷 + 슬립 원피스", tag: "leather jacket, slip dress, boots" },
         { ko: "오버핏 셔츠 + 바이커 쇼츠", tag: "oversized shirt, bike shorts, sneakers" },
         { ko: "크롭 니트 + 와이드 팬츠", tag: "cropped sweater, wide-leg pants, loafers" },
         { ko: "카고 팬츠 + 크롭탑", tag: "cargo pants, crop top, chunky sneakers" },
@@ -2911,8 +2901,8 @@ const DB = {
         { ko: "멜빵바지 + 베레모", tag: "overalls, beret, striped shirt" },
         { ko: "세일러 원피스", tag: "sailor dress, white, ribbon, straw hat" },
         { ko: "여름 원피스 + 밀짚모자", tag: "sundress, straw hat, sandals" },
-        { ko: "비키니 + 셔츠", tag: "bikini, open shirt, sunglasses", adult: true },
-        { ko: "레트로 원피스 수영복", tag: "one-piece swimsuit, retro, sun hat", adult: true },
+        { ko: "비키니 + 셔츠", tag: "bikini, open shirt, sunglasses" },
+        { ko: "레트로 원피스 수영복", tag: "one-piece swimsuit, retro, sun hat" },
         { ko: "유카타 (불꽃놀이)", tag: "yukata, sparkler, festival, geta" },
         {
             ko: "찢어진 웨딩드레스",
@@ -2967,15 +2957,14 @@ const DB = {
             mood: "sports"
         },
         { ko: "마라톤 러닝복", tag: "marathon, running outfit, bib number, sweat, headband", mood: "sports" },
-        { ko: "수영 경기복", tag: "competition swimsuit, swim cap, goggles", mood: "sports", adult: true },
-        { ko: "다이빙 선수", tag: "diving, competition swimsuit, wet hair, poolside", mood: "sports", adult: true },
+        { ko: "수영 경기복", tag: "competition swimsuit, swim cap, goggles", mood: "sports" },
+        { ko: "다이빙 선수", tag: "diving, competition swimsuit, wet hair, poolside", mood: "sports" },
         {
             ko: "리듬체조 의상",
             tag: "rhythmic gymnastics, ribbon, sparkling leotard, hair bun",
-            mood: "sports",
-            adult: true
+            mood: "sports"
         },
-        { ko: "기계체조 의상", tag: "gymnastics, leotard, chalk, hair bun", mood: "sports", adult: true },
+        { ko: "기계체조 의상", tag: "gymnastics, leotard, chalk, hair bun", mood: "sports" },
         { ko: "피겨 스케이팅 연습복", tag: "figure skating, practice outfit, leggings, ice skates", mood: "sports" },
         { ko: "스노보드 복장", tag: "snowboarding, snowboard jacket, goggles, beanie", mood: "sports" },
         { ko: "스키 선수", tag: "skiing, ski suit, goggles, ski poles", mood: "sports" },
@@ -3003,13 +2992,12 @@ const DB = {
         { ko: "1960년대 모드 룩", tag: "1960s, mod fashion, mini dress, go-go boots, bob cut", mood: "retro" },
         { ko: "1970년대 디스코", tag: "1970s, disco, sequin jumpsuit, bell bottoms, platform shoes", mood: "retro" },
         { ko: "1970년대 히피", tag: "1970s, hippie, fringe vest, flower crown, bell bottoms", mood: "retro" },
-        { ko: "1980년대 에어로빅", tag: "1980s, aerobics, leotard, leg warmers, headband", mood: "retro", adult: true },
+        { ko: "1980년대 에어로빅", tag: "1980s, aerobics, leotard, leg warmers, headband", mood: "retro" },
         { ko: "1980년대 파워슈트", tag: "1980s, power suit, shoulder pads, big hair", mood: "retro" },
         {
             ko: "1990년대 그런지",
             tag: "1990s, grunge, flannel shirt, slip dress, combat boots",
-            mood: "retro",
-            adult: true
+            mood: "retro"
         },
         { ko: "1990년대 힙합", tag: "1990s, hip hop fashion, oversized jacket, baggy jeans, bandana", mood: "retro" },
         { ko: "Y2K 벨벳 트랙수트", tag: "y2k, velour tracksuit, tinted sunglasses, butterfly clips", mood: "retro" },
@@ -3049,8 +3037,7 @@ const DB = {
         {
             ko: "고스",
             tag: "goth, black dress, fishnet sleeves, silver jewelry, dark lipstick",
-            mood: "subculture",
-            adult: true
+            mood: "subculture"
         },
         { ko: "파스텔 고스", tag: "pastel goth, pastel pink, black, choker, spikes", mood: "subculture" },
         { ko: "펑크", tag: "punk, studded leather jacket, tartan skirt, mohawk, safety pins", mood: "subculture" },
@@ -3105,7 +3092,7 @@ const DB = {
         { ko: "면 파자마", tag: "pajamas, striped pajamas, slippers, messy hair", mood: "home" },
         { ko: "실크 파자마", tag: "silk pajamas, satin, sleep mask on head", mood: "home" },
         { ko: "동물 잠옷", tag: "animal onesie, hood with ears, slippers", mood: "home" },
-        { ko: "목욕 가운", tag: "bathrobe, towel on head, slippers", mood: "home", adult: true },
+        { ko: "목욕 가운", tag: "bathrobe, towel on head, slippers", mood: "home" },
         { ko: "오버핏 후드 + 반바지 (집)", tag: "loungewear, oversized hoodie, shorts, socks", mood: "home" },
         { ko: "카디건 + 홈팬츠", tag: "loungewear, knit cardigan, lounge pants, fuzzy socks", mood: "home" },
         { ko: "앞치마 + 홈웨어", tag: "apron, house clothes, rolled sleeves, kitchen", mood: "home" },
@@ -3227,8 +3214,7 @@ const DB = {
         { ko: "바이킹 전사 모피 갑옷", tag: "viking warrior, chainmail, fur-lined cloak, leather bracers" },
         {
             ko: "검투사 (글래디에이터)",
-            tag: "gladiator armor, single shoulder guard, leather belt, bare chest",
-            adult: true
+            tag: "gladiator armor, single shoulder guard, leather belt, bare chest"
         },
         { ko: "로마 백인대장 갑옷", tag: "roman centurion, lorica segmentata armor, red cloak, crested helmet" },
         { ko: "고대 그리스 히마티온", tag: "ancient Greek himation, draped white toga, laurel wreath, sandals" },
@@ -3252,11 +3238,11 @@ const DB = {
         { ko: "야구 유니폼", tag: "baseball uniform, pinstripe jersey, baseball cap, cleats" },
         { ko: "축구 유니폼", tag: "soccer uniform, athletic jersey, shorts, high socks, cleats" },
         { ko: "복서 파이터 가운", tag: "boxer outfit, hooded satin robe, boxing trunks, hand wraps" },
-        { ko: "수영 선수 수영복", tag: "swimwear, swim jammers, goggles on forehead, bare chest", adult: true },
+        { ko: "수영 선수 수영복", tag: "swimwear, swim jammers, goggles on forehead, bare chest" },
         { ko: "스쿠버 다이빙 웻슈트", tag: "wetsuit, sleek diving suit, goggles, scuba gear" },
         { ko: "승마 기수 복장", tag: "equestrian outfit, tailored riding coat, white breeches, tall boots" },
         { ko: "테니스 선수 룩", tag: "tennis player, polo shirt, athletic shorts, sweatband" },
-        { ko: "온천 타월 한 장", tag: "towel around waist, bare chest, damp hair, hot spring steam", adult: true },
+        { ko: "온천 타월 한 장", tag: "towel around waist, bare chest, damp hair, hot spring steam" },
         { ko: "고프코어 바람막이 셋업", tag: "gorpcore, technical windbreaker, nylon cargo pants, trail shoes" },
         { ko: "올드머니 럭셔리 니트", tag: "old money aesthetic, fine cashmere polo knit, pleated slacks, loafers" },
         { ko: "다크 아카데미아 트렌치", tag: "dark academia, tweed trench coat, roll-neck sweater, leather shoes" },
@@ -3368,7 +3354,7 @@ const DB = {
         { ko: "소방관 + 헬멧", tag: "firefighter, helmet, jacket, hose" },
         { ko: "경찰 + 방탄조끼", tag: "police, bulletproof vest, cap, radio" },
         { ko: "스키복", tag: "ski suit, goggles, beanie, gloves" },
-        { ko: "수영 트렁크 + 후드 수건", tag: "swim trunks, towel, sunglasses", adult: true },
+        { ko: "수영 트렁크 + 후드 수건", tag: "swim trunks, towel, sunglasses" },
         { ko: "래쉬가드 + 서핑", tag: "rash guard, board shorts, surfboard" },
         { ko: "농구 유니폼", tag: "basketball jersey, shorts, sneakers, wristband" },
         { ko: "축구 유니폼 + 장갑", tag: "goalkeeper, gloves, jersey, shorts" },
@@ -3497,7 +3483,7 @@ const DB = {
         { ko: "서커스 단장 복장", tag: "ringmaster, red tailcoat, top hat, whip" },
         { ko: "무대 의상", tag: "stage outfit, sequins, microphone, jacket" },
         { ko: "DJ 복장", tag: "dj, headphones, cap, oversized jacket" },
-        { ko: "수영복 (트렁크)", tag: "swim trunks, bare chest, sunglasses", adult: true },
+        { ko: "수영복 (트렁크)", tag: "swim trunks, bare chest, sunglasses" },
         { ko: "서핑 복장", tag: "wetsuit, surfboard, wet hair" },
         { ko: "다이빙 슈트", tag: "diving suit, goggles, flippers" },
         { ko: "스노보드 복장", tag: "snowboard, goggles, beanie, jacket" },
@@ -3518,7 +3504,7 @@ const DB = {
         { ko: "기숙학교 교복", tag: "academy uniform, cape, emblem, gloves" },
         { ko: "졸업식 가운", tag: "graduation, gown, mortarboard, diploma" },
         { ko: "바시티 재킷", tag: "varsity jacket, white t-shirt, jeans" },
-        { ko: "체육복 + 수건", tag: "gym uniform, towel around neck, sweat", adult: true },
+        { ko: "체육복 + 수건", tag: "gym uniform, towel around neck, sweat" },
         { ko: "사이버 용병", tag: "cyberpunk, armored jacket, cybernetic arm, visor" },
         { ko: "사이버 해커", tag: "cyberpunk, hoodie, neon glasses, cables" },
         { ko: "네온 바이커", tag: "cyberpunk, glowing neon jacket, motorcycle helmet" },
@@ -3665,7 +3651,7 @@ const DB = {
         { ko: "탁구", tag: "table tennis, polo shirt, paddle", mood: "sports" },
         { ko: "육상 단거리", tag: "track and field, racing singlet, bib number, spikes", mood: "sports" },
         { ko: "마라톤", tag: "marathon, running shirt, bib number, sweat", mood: "sports" },
-        { ko: "수영 선수", tag: "competition swimsuit, swim cap, goggles, wet hair", mood: "sports", adult: true },
+        { ko: "수영 선수", tag: "competition swimsuit, swim cap, goggles, wet hair", mood: "sports" },
         { ko: "서핑", tag: "surfing, wetsuit, surfboard", mood: "sports" },
         { ko: "스노보드", tag: "snowboarding, snowboard jacket, goggles, beanie", mood: "sports" },
         { ko: "스키 선수", tag: "skiing, ski suit, goggles, ski poles", mood: "sports" },
@@ -3751,7 +3737,7 @@ const DB = {
         { ko: "그림책 마법사", tag: "storybook wizard, patchwork robe, star hat", mood: "fairytale" },
         { ko: "줄무늬 파자마", tag: "pajamas, striped pajamas, slippers, messy hair", mood: "home" },
         { ko: "동물 잠옷", tag: "animal onesie, hood with ears, slippers", mood: "home" },
-        { ko: "목욕 가운", tag: "bathrobe, towel around neck, slippers", mood: "home", adult: true },
+        { ko: "목욕 가운", tag: "bathrobe, towel around neck, slippers", mood: "home" },
         { ko: "러닝셔츠 + 반바지", tag: "tank top, shorts, house, messy hair", mood: "home" },
         { ko: "앞치마 + 홈웨어", tag: "apron, house clothes, rolled sleeves, kitchen", mood: "home" },
         { ko: "게이머 홈웨어", tag: "loungewear, headset, hoodie, energy drink", mood: "home" },
