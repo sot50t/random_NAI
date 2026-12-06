@@ -4536,15 +4536,12 @@ function resolveBaseSubject(f) {
     const age = pickRandom(f.ageOpts);
     const girl = state.gender === "female";
     const map = {
-        child: girl ? "1girl, female child" : "1boy, male child",
+        child: girl ? "1girl, loli, child" : "1boy, child, shota",
         teen: girl ? "1girl, teenager" : "1boy, teenager",
         young_adult: girl ? "1girl, young adult" : "1boy, young adult",
         mature: girl ? "1girl, mature female" : "1boy, mature male",
         elder: girl ? "1girl, old woman" : "1boy, old man"
     };
-    state.ageTag = map[age];
-
-    state.minor = age === "child" || age === "teen";
 }
 
 const adultSafe = (list) => (state.minor ? list.filter((x) => !x.adult) : list);
