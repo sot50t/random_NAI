@@ -3,385 +3,409 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>SOT NAI V5 Character Generator</title>
+        <title>NAI Prompt</title>
         <style>
+            :root {
+                --ink: #111;
+                --mid: #666;
+                --dim: #b4b4b4;
+                --line: #eee;
+                --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            }
             * {
                 box-sizing: border-box;
                 margin: 0;
                 padding: 0;
             }
-
             body {
-                background-color: #ffffff;
-                color: #111111;
-                font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+                background: #fff;
+                color: var(--ink);
+                font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+                font-size: 14px;
                 line-height: 1.5;
-                padding: 48px 64px;
                 -webkit-font-smoothing: antialiased;
             }
+            button,
+            input,
+            textarea {
+                font: inherit;
+                color: inherit;
+            }
+            button {
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+            button:disabled {
+                cursor: default;
+                opacity: 0.25;
+            }
 
-            .container {
-                display: grid;
-                grid-template-columns: 1.35fr 1fr;
-                gap: 80px;
-                max-width: 1440px;
+            .page {
+                max-width: 920px;
                 margin: 0 auto;
+                padding: 40px 32px;
             }
 
-            h1 {
-                font-size: 18px;
-                font-weight: 700;
-                letter-spacing: -0.02em;
-                margin-bottom: 36px;
-                color: #000000;
-            }
-
-            .section-title {
-                font-size: 11px;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-                color: #999999;
-                margin-bottom: 18px;
-            }
-
-            .filter-area {
-                margin-bottom: 48px;
-            }
-
-            .filter-row {
+            /* 머리 */
+            .head {
                 display: flex;
-                align-items: baseline;
-                margin-bottom: 14px;
-                gap: 20px;
-            }
-
-            .filter-label {
-                width: 96px;
-                flex-shrink: 0;
-                font-size: 13px;
-                font-weight: 600;
-                color: #333333;
-            }
-
-            .filter-options {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 14px 18px;
-            }
-
-            label.toggle-item {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                font-size: 13px;
-                color: #555555;
-                cursor: pointer;
-                user-select: none;
-                transition: color 0.15s;
-            }
-
-            label.toggle-item:hover {
-                color: #000000;
-            }
-
-            input[type="checkbox"],
-            input[type="radio"] {
-                accent-color: #111111;
-                width: 14px;
-                height: 14px;
-                cursor: pointer;
-            }
-
-            input:checked + span {
-                color: #000000;
-                font-weight: 600;
-            }
-
-            .attr-list {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px 40px;
-            }
-
-            .attr-item {
-                display: flex;
-                align-items: center;
                 justify-content: space-between;
-                padding: 4px 0;
-                gap: 12px;
+                align-items: center;
+                margin-bottom: 28px;
+            }
+            .brand {
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+            .hist {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 12px;
+                color: var(--mid);
+            }
+            .hist button {
+                width: 24px;
+                height: 24px;
+                font-size: 15px;
+                color: var(--ink);
+            }
+            #hist-pos {
+                min-width: 48px;
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+            }
+            .hist .clear {
+                width: auto;
+                margin-left: 8px;
+                font-size: 12px;
+                color: var(--dim);
+            }
+            .hist .clear:hover {
+                color: var(--ink);
             }
 
-            .attr-info {
+            /* 설정 */
+            .settings {
                 display: flex;
                 flex-direction: column;
+                gap: 8px;
+                margin-bottom: 28px;
+            }
+            .line {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                column-gap: 28px;
+                row-gap: 6px;
+            }
+            .set {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .opt {
+                position: relative;
+                cursor: pointer;
+                user-select: none;
+            }
+            .opt input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+            }
+            .opt i {
+                font-style: normal;
+                font-size: 13px;
+                color: var(--dim);
+                transition: color 0.1s;
+            }
+            .opt:hover i {
+                color: var(--mid);
+            }
+            .opt input:checked + i {
+                color: var(--ink);
+                font-weight: 600;
+            }
+            .chips {
+                display: contents;
+            }
+            .chip {
+                font-size: 13px;
+                color: var(--dim);
+                transition: color 0.1s;
+            }
+            .chip:hover {
+                color: var(--mid);
+            }
+            .chip.on {
+                color: var(--ink);
+                font-weight: 600;
+            }
+
+            /* 결과 */
+            .result {
+                padding: 24px 0;
+                border-top: 1px solid var(--ink);
+                border-bottom: 1px solid var(--line);
+            }
+            #prompt-output {
+                display: block;
+                width: 100%;
+                height: 112px;
+                border: none;
+                outline: none;
+                resize: none;
+                background: transparent;
+                font-family: var(--mono);
+                font-size: 13px;
+                line-height: 1.75;
+            }
+            .actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 16px;
+            }
+            .btn {
+                height: 38px;
+                padding: 0 20px;
+                font-size: 13px;
+                font-weight: 600;
+                border-radius: 6px;
+                border: 1px solid #ddd;
+            }
+            .btn:hover {
+                border-color: var(--ink);
+            }
+            .btn.main {
+                padding: 0 36px;
+                background: var(--ink);
+                border-color: var(--ink);
+                color: #fff;
+            }
+            .btn.main:hover {
+                opacity: 0.85;
+            }
+            .meta {
+                margin-left: auto;
+                font-size: 12px;
+                color: var(--dim);
+                text-align: right;
+            }
+            #status-msg {
+                color: var(--ink);
+                margin-right: 10px;
+            }
+
+            /* 항목 */
+            #groups {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                column-gap: 32px;
+                padding-top: 8px;
+            }
+            .item {
+                display: grid;
+                grid-template-columns: 70px minmax(0, 1fr) 20px;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .item-body {
                 min-width: 0;
             }
-
-            .attr-name {
-                font-size: 11px;
-                font-weight: 600;
-                color: #888888;
+            .item-val {
+                display: block;
+                max-width: 100%;
             }
-
-            .attr-value {
-                font-size: 14px;
-                font-weight: 500;
-                color: #111111;
+            .item-tag {
+                font-family: var(--mono);
+                font-size: 10.5px;
+                color: var(--dim);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                min-height: 15px;
+            }
+            .item-name {
+                text-align: left;
+                font-size: 12px;
+                color: var(--dim);
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
-
-            .attr-value.empty {
-                color: #bbbbbb;
-                font-weight: 400;
+            .item-name:hover {
+                color: var(--ink);
             }
-
-            .attr-actions {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                flex-shrink: 0;
+            .item-val {
+                text-align: left;
+                font-size: 13.5px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
-
-            button {
-                background: transparent;
-                border: none;
-                font-family: inherit;
-                cursor: pointer;
-                transition: all 0.15s ease;
+            .item-val:hover {
+                text-decoration: underline;
+                text-underline-offset: 3px;
             }
-
-            .icon-btn {
-                font-size: 12px;
-                padding: 4px 6px;
-                color: #888888;
-                border-radius: 4px;
-            }
-
-            .icon-btn:hover {
-                color: #000000;
-                background-color: #f4f4f4;
-            }
-
-            .icon-btn.locked {
-                color: #000000;
+            .item.locked .item-val {
                 font-weight: 700;
-                background-color: #efefef;
+                cursor: default;
+                text-decoration: none;
+            }
+            .item.off .item-name,
+            .item.off .item-val {
+                color: #d4d4d4;
+                text-decoration: none;
+            }
+            .item.off .ic {
+                visibility: hidden;
+            }
+            .ic {
+                width: 20px;
+                height: 20px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: #d0d0d0;
+            }
+            .ic:hover,
+            .ic.on {
+                color: var(--ink);
+            }
+            .ic svg {
+                width: 13px;
+                height: 13px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
             }
 
-            .right-col {
-                position: sticky;
-                top: 48px;
-                height: fit-content;
-                display: flex;
-                flex-direction: column;
+            /* 기록 */
+            .history {
+                margin-top: 28px;
             }
-
-            .action-bar {
-                display: flex;
-                gap: 12px;
-                margin-bottom: 24px;
-            }
-
-            .primary-btn {
-                background-color: #111111;
-                color: #ffffff;
-                font-size: 14px;
-                font-weight: 600;
-                padding: 12px 24px;
-                border-radius: 4px;
-            }
-
-            .primary-btn:hover {
-                background-color: #333333;
-            }
-
-            .secondary-btn {
-                background-color: #f3f3f3;
-                color: #111111;
-                font-size: 14px;
-                font-weight: 600;
-                padding: 12px 20px;
-                border-radius: 4px;
-            }
-
-            .secondary-btn:hover {
-                background-color: #e6e6e6;
-            }
-
-            .prompt-output {
-                width: 100%;
-                min-height: 280px;
-                border: none;
-                outline: none;
-                resize: vertical;
-                background: transparent;
-                font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-                font-size: 14px;
-                line-height: 1.75;
-                color: #111111;
-            }
-
-            .status-msg {
-                margin-top: 12px;
+            .history-head {
                 font-size: 12px;
-                color: #666666;
-                height: 18px;
+                color: var(--dim);
+                margin-bottom: 6px;
+            }
+            #history {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 32px;
+            }
+            .hist-item {
+                display: flex;
+                gap: 10px;
+                align-items: baseline;
+                min-width: 0;
+                padding: 5px 0;
+                text-align: left;
+                font-size: 12.5px;
+                color: var(--mid);
+            }
+            .hist-item:hover {
+                color: var(--ink);
+            }
+            .hist-item.on {
+                color: var(--ink);
+                font-weight: 600;
+            }
+            .hist-num {
+                width: 18px;
+                flex-shrink: 0;
+                font-size: 11px;
+                color: var(--dim);
+                font-variant-numeric: tabular-nums;
+            }
+            .hist-txt {
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .hist-empty {
+                font-size: 12.5px;
+                color: var(--dim);
             }
 
-            @media (max-width: 960px) {
-                body {
-                    padding: 28px 24px;
+            @media (max-width: 760px) {
+                .page {
+                    padding: 24px 18px;
                 }
-                .container {
+                #groups {
                     grid-template-columns: 1fr;
-                    gap: 48px;
-                }
-                .attr-list {
-                    grid-template-columns: 1fr;
-                }
-                .right-col {
-                    position: static;
                 }
             }
         </style>
     </head>
     <body>
-        <div class="container">
-            <div class="left-col">
-                <h1>NAI V5 외관 생성기</h1>
+        <div class="page">
+            <header class="head">
+                <div class="brand">NAI Prompt</div>
+                <div class="hist" title="생성 기록">
+                    <button id="hist-prev" title="이전">‹</button>
+                    <span id="hist-pos"></span>
+                    <button id="hist-next" title="다음">›</button>
+                    <button class="clear" id="hist-clear">기록 지우기</button>
+                </div>
+            </header>
 
-                <div class="filter-area">
-                    <div class="section-title">Options</div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">성별</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="radio" name="gender" value="random" checked /><span>랜덤</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="radio" name="gender" value="female" /><span>여성</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="radio" name="gender" value="male" /><span>남성</span></label
-                            >
-                        </div>
+            <section class="settings">
+                <div class="line">
+                    <div class="set">
+                        <label class="opt"><input type="radio" name="gender" value="random" checked /><i>랜덤</i></label>
+                        <label class="opt"><input type="radio" name="gender" value="female" /><i>여성</i></label>
+                        <label class="opt"><input type="radio" name="gender" value="male" /><i>남성</i></label>
+                        <label class="opt"><input type="radio" name="gender" value="androgynous" /><i>중성</i></label>
                     </div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">연령대</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="age" value="child" /><span>유아/어린이</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="age" value="teen" checked /><span
-                                    >청소년/소녀·소년</span
-                                ></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="age" value="young_adult" checked /><span
-                                    >청년</span
-                                ></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="age" value="mature" /><span>성숙/중년</span></label
-                            >
-                        </div>
+                    <div class="set">
+                        <label class="opt"><input type="checkbox" name="age" value="child" /><i>어린이</i></label>
+                        <label class="opt"><input type="checkbox" name="age" value="teen" checked /><i>청소년</i></label>
+                        <label class="opt"><input type="checkbox" name="age" value="young_adult" checked /><i>청년</i></label>
+                        <label class="opt"><input type="checkbox" name="age" value="mature" /><i>중년</i></label>
+                        <label class="opt"><input type="checkbox" name="age" value="elder" /><i>노년</i></label>
                     </div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">뒷머리 길이</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="hairLength" value="short" checked /><span
-                                    >숏컷</span
-                                ></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="hairLength" value="medium" checked /><span
-                                    >단발/중단발</span
-                                ></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="hairLength" value="long" checked /><span
-                                    >장발/초장발</span
-                                ></label
-                            >
-                        </div>
+                    <div class="set">
+                        <label class="opt"><input type="checkbox" name="hairLength" value="short" checked /><i>숏</i></label>
+                        <label class="opt"><input type="checkbox" name="hairLength" value="medium" checked /><i>중단발</i></label>
+                        <label class="opt"><input type="checkbox" name="hairLength" value="long" checked /><i>장발</i></label>
                     </div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">특수 요소</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-kemonomimi" /><span>수인</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-nonhuman" /><span>인외</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-hairpattern" /><span>헤어 투톤/패턴</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-heterochromia" /><span>오드아이</span></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-specialpupil" /><span>특이 동공</span></label
-                            >
-                        </div>
-                    </div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">하의 선호</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="bottomType" value="pants" checked /><span
-                                    >바지 허용</span
-                                ></label
-                            >
-                            <label class="toggle-item"
-                                ><input type="checkbox" name="bottomType" value="skirt" checked /><span
-                                    >치마 허용</span
-                                ></label
-                            >
-                        </div>
-                    </div>
-
-                    <div class="filter-row">
-                        <div class="filter-label">소품</div>
-                        <div class="filter-options">
-                            <label class="toggle-item"
-                                ><input type="checkbox" id="opt-prop" checked /><span>소품 포함</span></label
-                            >
-                        </div>
+                    <div class="set">
+                        <label class="opt"><input type="checkbox" name="bottomType" value="pants" checked /><i>바지</i></label>
+                        <label class="opt"><input type="checkbox" name="bottomType" value="skirt" checked /><i>치마</i></label>
                     </div>
                 </div>
-
-                <div class="result-area">
-                    <div class="section-title">Attributes (개별 고정 및 변경 가능)</div>
-                    <div class="attr-list" id="attr-list"></div>
+                <div class="line">
+                    <div class="set"><div class="chips" id="mood-chips"></div></div>
+                    <div class="set"><div class="chips" id="include-list"></div></div>
                 </div>
-            </div>
+            </section>
 
-            <div class="right-col">
-                <div class="section-title">Prompt Output (NAI V5)</div>
-                <div class="action-bar">
-                    <button class="primary-btn" id="btn-generate">전체 랜덤 생성</button>
-                    <button class="secondary-btn" id="btn-copy">프롬프트 복사</button>
+            <section class="result">
+                <textarea id="prompt-output" spellcheck="false" placeholder="생성을 누르면 프롬프트가 여기에 나와요."></textarea>
+                <div class="actions">
+                    <button class="btn main" id="btn-generate">생성</button>
+                    <button class="btn" id="btn-copy">복사</button>
+                    <div class="meta"><span id="status-msg"></span><span id="prompt-count"></span></div>
                 </div>
-                <textarea
-                    class="prompt-output"
-                    id="prompt-output"
-                    spellcheck="false"
-                    placeholder="생성된 프롬프트가 이곳에 표시됩니다."></textarea>
-                <div class="status-msg" id="status-msg"></div>
-            </div>
+            </section>
+
+            <section id="groups"></section>
+
+            <section class="history">
+                <div class="history-head">기록</div>
+                <div id="history"></div>
+            </section>
         </div>
-
         <script src="script.js"></script>
     </body>
 </html>
