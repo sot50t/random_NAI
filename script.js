@@ -1,4 +1,5 @@
 const DB = {
+    // ---- 피부톤 ----
     skin: [
         { ko: "창백함", tag: "pale skin" },
         { ko: "흰 피부", tag: "fair skin" },
@@ -8,16 +9,46 @@ const DB = {
         { ko: "짙은 흑갈색", tag: "very dark skin" },
         { ko: "구릿빛 피부", tag: "bronze skin" },
         { ko: "글리터 / 윤광", tag: "glitter skin, shimmering body" },
-        { ko: "도자기 피부", tag: "porcelain skin" }
+        { ko: "도자기 피부", tag: "porcelain skin" },
+        { ko: "건강한 피부", tag: "light skin" },
+        { ko: "주근깨 + 밝은 피부", tag: "freckles, fair skin" },
+        { ko: "올리브 피부", tag: "tan, olive skin" },
+        { ko: "홍조 띤 피부", tag: "blush, fair skin" },
+        { ko: "햇볕에 그을린 피부", tag: "tan, sun-kissed skin" },
+        { ko: "백설 같은 피부", tag: "pale skin, fair skin" },
+        { ko: "핏기 없는 피부", tag: "pale skin, pallor" },
+        { ko: "복숭아빛 피부", tag: "fair skin, rosy cheeks" },
+        { ko: "밀색 피부", tag: "tan, light brown skin" },
+        { ko: "갈색 피부", tag: "brown skin" },
+        { ko: "짙은 갈색 피부", tag: "dark brown skin" },
+        { ko: "흑단 피부", tag: "very dark skin, dark-skinned" },
+        { ko: "그을린 피부 + 태닝 자국", tag: "tan, tan lines" },
+        { ko: "주근깨 가득 피부", tag: "freckles, fair skin, many freckles" },
+        { ko: "땀에 젖은 피부", tag: "sweat, glistening skin" },
+        { ko: "비늘 광택 피부", tag: "shiny skin, light skin" },
+        { ko: "멍든 피부", tag: "bruise, pale skin" },
+        { ko: "매끈한 피부", tag: "smooth skin, light skin" }
     ],
+
+    // ---- 체형 (성별별) ----
     body: {
         female: [
             { ko: "가녀림", tag: "slender, petite" },
             { ko: "슬림함", tag: "slim" },
-            { ko: "글래머", tag: "curvy, voluptuous" },
+            { ko: "글래머", tag: "curvy, voluptuous", adult: true },
             { ko: "장신 / 롱다리", tag: "tall, long legs" },
-            { ko: "아담·글래머", tag: "petite, curvy" },
-            { ko: "탄탄·근육질", tag: "toned body, muscular female" }
+            { ko: "아담·글래머", tag: "petite, curvy", adult: true },
+            { ko: "탄탄·근육질", tag: "toned body, muscular female" },
+            { ko: "마른 체형", tag: "skinny, thin" },
+            { ko: "육상선수 체형", tag: "athletic, toned" },
+            { ko: "통통 체형", tag: "plump" },
+            { ko: "키 작음", tag: "petite, short" },
+            { ko: "중간 키 균형 체형", tag: "average build" },
+            { ko: "큰 키 모델 체형", tag: "tall, slender, long legs" },
+            { ko: "복근", tag: "abs, toned body" },
+            { ko: "넓은 어깨", tag: "wide shoulders, muscular female" },
+            { ko: "작고 가냘픔", tag: "petite, thin" },
+            { ko: "체구 큰 여전사", tag: "muscular female, tall, broad shoulders" }
         ],
         male: [
             { ko: "슬렌더", tag: "slender, lean" },
@@ -25,9 +56,21 @@ const DB = {
             { ko: "탄탄한 근육", tag: "athletic, muscular" },
             { ko: "건장함 / 떡대", tag: "broad shoulders, muscular, tall" },
             { ko: "다부진 체격", tag: "stocky, muscular" },
-            { ko: "소년미 / 마름", tag: "boyish, slender" }
+            { ko: "소년미 / 마름", tag: "boyish, slender" },
+            { ko: "마른 체형", tag: "skinny, thin" },
+            { ko: "중간 체형", tag: "average build" },
+            { ko: "통통 체형", tag: "chubby, plump" },
+            { ko: "키 큼", tag: "tall" },
+            { ko: "키 작음", tag: "short, boyish" },
+            { ko: "역삼각형 몸", tag: "broad shoulders, slim waist, athletic" },
+            { ko: "근육 거구", tag: "muscular, very tall, large" },
+            { ko: "복근 선명", tag: "abs, muscular, toned" },
+            { ko: "호리호리", tag: "slender, tall" },
+            { ko: "거한", tag: "bulky, tall, muscular" }
         ]
     },
+
+    // ---- 가슴 (18세 미만 연령에서는 생성하지 않음) ----
     chest: {
         female: [
             { ko: "빈유", tag: "flat chest" },
@@ -41,22 +84,24 @@ const DB = {
             { ko: "탄탄한 흉근", tag: "pectorals" }
         ]
     },
+
+    // ---- 앞머리 / 가르마 ----
     bangs: [
         { ko: "시스루 뱅", tag: "wispy bangs" },
         { ko: "처피 뱅", tag: "choppy bangs" },
-        { ko: "일자 풀뱅", tag: "blunt bangs" },
+        { ko: "일자 앞머리", tag: "blunt bangs" },
         { ko: "넘긴 앞머리", tag: "swept bangs" },
         { ko: "가르마 뱅", tag: "parted bangs" },
-        { ko: "더블 가르마", tag: "double-parted bangs" },
-        { ko: "옆 가르마", tag: "side part" },
-        { ko: "가운데 가르마", tag: "middle part" },
+        { ko: "더블 가르마", tag: "parted bangs" },
+        { ko: "옆 가르마", tag: "parted bangs, side-swept bangs" },
+        { ko: "가운데 가르마(가르마 뱅)", tag: "parted bangs" },
         { ko: "커튼 뱅", tag: "curtained hair" },
         { ko: "환풍구 머리", tag: "hair intakes" },
         { ko: "한쪽 환풍구", tag: "single hair intake" },
         { ko: "비대칭", tag: "asymmetrical bangs" },
         { ko: "가운데 덮개", tag: "center-flap bangs" },
         { ko: "교차 앞머리", tag: "crossed bangs" },
-        { ko: "송곳니 뱅", tag: "fanged bangs" },
+        { ko: "송곳니 뱅", tag: "choppy bangs" },
         { ko: "사선 뱅", tag: "diagonal bangs" },
         { ko: "아치형 뱅", tag: "arched bangs" },
         { ko: "M자 이마", tag: "widow's peak" },
@@ -67,9 +112,37 @@ const DB = {
         { ko: "양눈 가림", tag: "hair over eyes" },
         { ko: "비치는 눈", tag: "eyes visible through hair" },
         { ko: "얼굴 가림", tag: "hair over face" },
-        { ko: "핀 고정", tag: "bangs pinned back" }
+        { ko: "핀 고정", tag: "bangs pinned back" },
+        { ko: "옆머리", tag: "sidelocks" },
+        { ko: "앞머리 없음 (이마 드러냄)", tag: "forehead" },
+        { ko: "앞머리 올림", tag: "hair up, forehead" },
+        { ko: "옆으로 쓸어넘긴 앞머리", tag: "side-swept bangs" },
+        { ko: "긴 옆머리", tag: "long sidelocks" },
+        { ko: "귀 뒤로 넘긴 머리", tag: "hair behind ear" },
+        { ko: "흘러내린 잔머리", tag: "stray hair, loose strand" },
+        { ko: "이마를 덮는 짧은 뱅", tag: "short bangs, hair over forehead" },
+        { ko: "물결 앞머리", tag: "wavy bangs" },
+        { ko: "한쪽으로 몰린 앞머리", tag: "bangs pinned back, side-swept bangs" },
+        { ko: "앞머리 없음 + 가르마", tag: "parted bangs, forehead" },
+        { ko: "긴 앞머리 + 한쪽 넘김", tag: "long bangs, swept bangs" },
+        { ko: "눈썹 라인 뱅", tag: "blunt bangs, eyebrows visible through hair" },
+        { ko: "코 위까지 오는 앞머리", tag: "long bangs, hair over eyes" },
+        { ko: "두 갈래로 갈라진 앞머리", tag: "bangs, hair between eyes" },
+        { ko: "잔머리 뱅", tag: "wispy bangs, stray hair" },
+        { ko: "층 진 앞머리", tag: "choppy bangs, layered hair" },
+        { ko: "컷 뱅 (앞머리 컷)", tag: "short bangs, choppy bangs" },
+        { ko: "뒤로 쓸어넘긴 앞머리", tag: "hair slicked back, forehead" },
+        { ko: "옆으로 빗어 넘긴 앞머리", tag: "swept bangs, side swept bangs" },
+        { ko: "두꺼운 뱅", tag: "thick bangs, blunt bangs" },
+        { ko: "얇은 시스루 뱅", tag: "see-through bangs, wispy bangs" },
+        { ko: "가운데 가닥 앞머리", tag: "hair between eyes, bangs" },
+        { ko: "동그란 앞머리 (원형 뱅)", tag: "bangs, round bangs" },
+        { ko: "앞머리 땋기", tag: "braided bangs" },
+        { ko: "앞머리 클립 고정", tag: "bangs pinned back, hairclip" },
+        { ko: "눈가리개 앞머리", tag: "hair over eyes, long bangs" }
     ],
 
+    // ---- 뒷머리 (길이별) ----
     backHair: {
         short: [
             { ko: "극단발 / 초숏컷", tag: "very short hair" },
@@ -77,14 +150,34 @@ const DB = {
             { ko: "픽시 컷", tag: "pixie cut, very short hair" },
             { ko: "울프 숏컷", tag: "short hair, wolf cut" },
             { ko: "바가지 머리", tag: "bowl cut" },
-            { ko: "언더컷", tag: "under cut" },
+            { ko: "언더컷", tag: "undercut" },
             { ko: "모히칸", tag: "mohawk" },
             { ko: "크루 컷", tag: "crew cut" },
             { ko: "아이비리그 컷", tag: "ivy league haircut" },
             { ko: "플랫탑", tag: "flattop" },
             { ko: "보브컷 (단발)", tag: "bob cut, short hair" },
-            { ko: "역보브컷", tag: "interverted bob" },
-            { ko: "삭발", tag: "shaved head, buzz cut" }
+            { ko: "역보브컷", tag: "inverted bob" },
+            { ko: "삭발", tag: "shaved head, buzz cut" },
+            { ko: "짧은 보브 + 앞머리", tag: "short hair, bob cut, bangs" },
+            { ko: "짧은 웨이브", tag: "short hair, wavy hair" },
+            { ko: "짧은 곱슬", tag: "short hair, curly hair" },
+            { ko: "짧은 뻗친 머리", tag: "short hair, messy hair" },
+            { ko: "울프 숏", tag: "short hair, wolf cut" },
+            { ko: "짧은 레이어드", tag: "short hair, layered hair" },
+            { ko: "짧은 투블럭", tag: "short hair, undercut" },
+            { ko: "스왑 숏", tag: "short hair, swept bangs" },
+            { ko: "짧은 앞머리 + 뒷머리 묶음", tag: "short hair, short ponytail" },
+            { ko: "바람에 날리는 숏컷", tag: "short hair, floating hair" },
+            { ko: "숏 레이어드", tag: "short hair, layered hair" },
+            { ko: "짧은 웨이브 컷", tag: "short hair, wavy hair, messy hair" },
+            { ko: "뻗친 숏", tag: "short hair, spiked hair" },
+            { ko: "뒷머리 깎은 숏", tag: "short hair, undercut" },
+            { ko: "옆 가르마 숏", tag: "short hair, parted bangs" },
+            { ko: "보브 + 시스루뱅", tag: "bob cut, wispy bangs" },
+            { ko: "짧은 포니테일", tag: "short hair, short ponytail" },
+            { ko: "까까머리", tag: "buzz cut, short hair" },
+            { ko: "머슴 머리", tag: "short hair, messy hair, bangs" },
+            { ko: "짧은 앞머리 + 헝클어진 숏", tag: "short hair, messy hair, short bangs" }
         ],
         medium: [
             { ko: "중단발", tag: "medium hair" },
@@ -92,7 +185,27 @@ const DB = {
             { ko: "중단발 웨이브", tag: "medium hair, wavy hair" },
             { ko: "울프컷", tag: "wolf cut, medium hair" },
             { ko: "멀릿", tag: "mullet" },
-            { ko: "히메컷", tag: "hime cut" }
+            { ko: "히메컷", tag: "hime cut" },
+            { ko: "중단발 C컬", tag: "medium hair, inward-curled hair" },
+            { ko: "중단발 외말이", tag: "medium hair, flipped hair" },
+            { ko: "레이어드 중단발", tag: "medium hair, layered hair" },
+            { ko: "바깥으로 뻗친 중단발", tag: "medium hair, flipped hair" },
+            { ko: "중단발 반묶음", tag: "medium hair, half updo" },
+            { ko: "중단발 포니테일", tag: "medium hair, ponytail" },
+            { ko: "중단발 투사이드 업", tag: "medium hair, two side up" },
+            { ko: "중단발 웨이브", tag: "medium hair, wavy hair, messy hair" },
+            { ko: "허쉬 컷", tag: "medium hair, wolf cut, layered hair" },
+            { ko: "중단발 사이드 땋기", tag: "medium hair, side braid" },
+            { ko: "단발 C컬", tag: "medium hair, inward-curled hair" },
+            { ko: "S컬 중단발", tag: "medium hair, wavy hair" },
+            { ko: "중단발 층 컷", tag: "medium hair, layered hair, choppy bangs" },
+            { ko: "중단발 투사이드", tag: "medium hair, two side up" },
+            { ko: "중단발 로우 포니", tag: "medium hair, low ponytail" },
+            { ko: "바깥 뻗침 중단발", tag: "medium hair, flipped hair, messy hair" },
+            { ko: "중단발 시스루뱅", tag: "medium hair, wispy bangs" },
+            { ko: "중단발 땋기", tag: "medium hair, braid" },
+            { ko: "목 아래 레이어드", tag: "medium hair, layered hair" },
+            { ko: "중단발 샤기", tag: "medium hair, shaggy hair" }
         ],
         long: [
             { ko: "장발", tag: "long hair" },
@@ -104,7 +217,7 @@ const DB = {
             { ko: "샤기 컷", tag: "shaggy hair" },
             { ko: "헝클어진 머리", tag: "tousled hair" },
             { ko: "부스스한 머리", tag: "messy hair" },
-            { ko: "떡진 / 방치된 머리", tag: "unkempt hair" },
+            { ko: "떡진 / 방치된 머리", tag: "messy hair" },
             { ko: "스파이크 헤어", tag: "spiked hair" },
             { ko: "올백", tag: "hair slicked back" },
             { ko: "뒤로 묶음", tag: "hair pulled back" },
@@ -131,202 +244,1060 @@ const DB = {
             { ko: "링렛 컬", tag: "ringlets" },
             { ko: "바보털", tag: "ahoge" },
             { ko: "하트 바보털", tag: "heart ahoge" },
-            { ko: "번개 바보털", tag: "lightning ahoge" },
+            { ko: "번개 바보털", tag: "ahoge, jagged hair" },
             { ko: "안테나 잔머리", tag: "antenna hair" },
-            { ko: "젖은 머리", tag: "wet hair" }
+            { ko: "젖은 머리", tag: "wet hair" },
+            { ko: "프렌치 브레이드", tag: "french braid" },
+            { ko: "피시테일 브레이드", tag: "fishtail braid" },
+            { ko: "땋은 포니테일", tag: "braided ponytail" },
+            { ko: "하프업 번", tag: "half updo, hair bun" },
+            { ko: "어깨 위로 넘긴 머리", tag: "hair over shoulder" },
+            { ko: "낮게 묶은 긴 머리", tag: "low-tied long hair" },
+            { ko: "트윈 번", tag: "double bun" },
+            { ko: "올림머리", tag: "updo" },
+            { ko: "긴 웨이브 + 앞머리", tag: "long hair, wavy hair, bangs" },
+            { ko: "양갈래 묶음", tag: "two side up" },
+            { ko: "한쪽 사이드 업", tag: "one side up" },
+            { ko: "앞머리 뒤로 묶은 반묶음", tag: "half updo, sidelocks" },
+            { ko: "곱슬 긴 머리", tag: "very long hair, curly hair" },
+            { ko: "바람에 날리는 긴 머리", tag: "long hair, floating hair" },
+            { ko: "허벅지까지 오는 머리", tag: "very long hair" },
+            { ko: "땅에 끌리는 머리", tag: "absurdly long hair, very long hair" },
+            { ko: "뒤로 길게 흐르는 머리", tag: "long hair, hair behind shoulder" },
+            { ko: "긴 머리 + 인테이크", tag: "long hair, hair intakes" },
+            { ko: "롤 컬 긴 머리", tag: "long hair, curly hair, drill hair" },
+            { ko: "긴 레이어드", tag: "long hair, layered hair" },
+            { ko: "긴 헝클어진 머리", tag: "long hair, messy hair" },
+            { ko: "끝이 뻗친 장발", tag: "long hair, flipped hair" },
+            { ko: "로우 사이드 포니테일", tag: "low ponytail, side ponytail, long hair" },
+            { ko: "땋은 트윈테일", tag: "twin braids, twintails" },
+            { ko: "네 가닥 땋기", tag: "braid, long braid" },
+            { ko: "하프 트윈", tag: "half updo, two side up, long hair" },
+            { ko: "글램 웨이브", tag: "long hair, wavy hair, voluminous hair" },
+            { ko: "스트레이트 + 앞머리 컷", tag: "long hair, straight hair, blunt bangs" },
+            { ko: "긴 머리 + 머리 장식", tag: "long hair, hair ornament" },
+            { ko: "산발 머리", tag: "long hair, disheveled hair, messy hair" },
+            { ko: "바닥에 닿는 머리", tag: "absurdly long hair, very long hair" },
+            { ko: "히메컷 장발", tag: "very long hair, hime cut" },
+            { ko: "양 갈래 땋은 번", tag: "double bun, braided bun, long hair" }
         ]
     },
-    hairColor: (() => {
-        const baseColors = [
-            { ko: "버밀리언", tag: "vermilion hair" },
-            { ko: "카민", tag: "carmine hair" },
-            { ko: "루비", tag: "ruby hair" },
-            { ko: "크림슨", tag: "crimson hair" },
-            { ko: "버건디", tag: "burgundy hair" },
-            { ko: "마룬", tag: "maroon hair" },
-            { ko: "피치", tag: "peach hair" },
-            { ko: "애프리콧", tag: "apricot hair" },
-            { ko: "살몬", tag: "salmon hair" },
-            { ko: "코랄", tag: "coral hair" },
-            { ko: "탠저린", tag: "tangerine hair" },
-            { ko: "오렌지", tag: "orange hair" },
-            { ko: "앰버", tag: "amber hair" },
-            { ko: "코퍼", tag: "copper hair" },
-            { ko: "브론즈", tag: "bronze hair" },
-            { ko: "번트 오렌지", tag: "burnt orange hair" },
-            { ko: "아이보리", tag: "ivory hair" },
-            { ko: "플래티넘 블론드", tag: "platinum blonde hair" },
-            { ko: "블론드", tag: "blonde hair" },
-            { ko: "베이지", tag: "beige hair" },
-            { ko: "레몬", tag: "lemon hair" },
-            { ko: "카나리아 옐로우", tag: "canary yellow hair" },
-            { ko: "노랑", tag: "yellow hair" },
-            { ko: "골드", tag: "gold hair" },
-            { ko: "골든", tag: "golden hair" },
-            { ko: "머스타드", tag: "mustard hair" },
-            { ko: "샤르트뢰즈", tag: "chartreuse hair" },
-            { ko: "라임", tag: "lime hair" },
-            { ko: "민트", tag: "mint hair" },
-            { ko: "켈리 그린", tag: "kelly green hair" },
-            { ko: "초록", tag: "green hair" },
-            { ko: "에메랄드", tag: "emerald hair" },
-            { ko: "씨 그린", tag: "sea green hair" },
-            { ko: "포레스트 그린", tag: "forest green hair" },
-            { ko: "올리브 그린", tag: "olive green hair" },
-            { ko: "제이드", tag: "jade hair" },
-            { ko: "아쿠아", tag: "aqua hair" },
-            { ko: "아쿠아마린", tag: "aquamarine hair" },
-            { ko: "시안", tag: "cyan hair" },
-            { ko: "터코이즈", tag: "turquoise hair" },
-            { ko: "세룰리안", tag: "cerulean hair" },
-            { ko: "틸", tag: "teal hair" },
-            { ko: "스카이 블루", tag: "sky blue hair" },
-            { ko: "아주르", tag: "azure hair" },
-            { ko: "사파이어", tag: "sapphire hair" },
-            { ko: "코발트 블루", tag: "cobalt blue hair" },
-            { ko: "로열 블루", tag: "royal blue hair" },
-            { ko: "울트라마린", tag: "ultramarine hair" },
-            { ko: "데님", tag: "denim hair" },
-            { ko: "네이비", tag: "navy blue hair" },
-            { ko: "미드나잇 블루", tag: "midnight blue hair" },
-            { ko: "페리윙클", tag: "periwinkle hair" },
-            { ko: "인디고", tag: "indigo hair" },
-            { ko: "라일락", tag: "lilac hair" },
-            { ko: "오키드 퍼플", tag: "orchid purple hair" },
-            { ko: "라벤더", tag: "lavender hair" },
-            { ko: "모브", tag: "mauve hair" },
-            { ko: "아메시스트", tag: "amethyst hair" },
-            { ko: "바이올렛", tag: "violet hair" },
-            { ko: "보라", tag: "purple hair" },
-            { ko: "플럼 퍼플", tag: "plum hair" },
-            { ko: "에그플랜트", tag: "eggplant hair" },
-            { ko: "살몬 핑크", tag: "salmon pink hair" },
-            { ko: "로즈 골드", tag: "rose gold hair" },
-            { ko: "분홍", tag: "pink hair" },
-            { ko: "로즈 핑크", tag: "rose pink hair" },
-            { ko: "체리스", tag: "cerise hair" },
-            { ko: "핫 핑크", tag: "hot pink hair" },
-            { ko: "푸시아", tag: "fuchsia hair" },
-            { ko: "마젠타", tag: "magenta hair" },
-            { ko: "탠", tag: "tan hair" },
-            { ko: "카키", tag: "khaki hair" },
-            { ko: "오커", tag: "ochre hair" },
-            { ko: "어번", tag: "auburn hair" },
-            { ko: "체스트넛", tag: "chestnut hair" },
-            { ko: "갈색", tag: "brown hair" },
-            { ko: "마호가니", tag: "mahogany hair" },
-            { ko: "세피아 브라운", tag: "sepia hair" },
-            { ko: "초콜릿", tag: "chocolate hair" },
-            { ko: "브루넷", tag: "brunette" },
-            { ko: "스노우 화이트", tag: "snow white hair" },
-            { ko: "앨러배스터", tag: "alabaster hair" },
-            { ko: "하얀색", tag: "white hair" },
-            { ko: "은색", tag: "silver hair" },
-            { ko: "애쉬", tag: "ash hair" },
-            { ko: "회색", tag: "grey hair" },
-            { ko: "슬레이트", tag: "slate hair" },
-            { ko: "차콜", tag: "charcoal hair" },
-            { ko: "옵시디언", tag: "obsidian hair" },
-            { ko: "검은색", tag: "black hair" },
-            { ko: "젯 블랙", tag: "jet black hair" }
-        ];
 
-        const modifiers = [
-            { ko: "밝은", prefix: "light" },
-            { ko: "어두운", prefix: "dark" },
-            { ko: "창백한", prefix: "pale" },
-            { ko: "딥", prefix: "deep" },
-            { ko: "비비드", prefix: "vivid" },
-            { ko: "탁한", prefix: "dull" },
-            { ko: "차분한", prefix: "muted" },
-            { ko: "형광", prefix: "neon" },
-            { ko: "파스텔", prefix: "pastel" },
-            { ko: "애쉬", prefix: "ash" }
-        ];
+    // ---- 헤어 색상 — NAI/Danbooru 에서 실제 쓰이는 색상 태그 ----
+    hairColor: [
+        { ko: "버밀리언", tag: "vermilion hair" },
+        { ko: "카민", tag: "carmine hair" },
+        { ko: "루비", tag: "ruby hair" },
+        { ko: "크림슨", tag: "crimson hair" },
+        { ko: "버건디", tag: "burgundy hair" },
+        { ko: "마룬", tag: "maroon hair" },
+        { ko: "피치", tag: "peach hair" },
+        { ko: "애프리콧", tag: "apricot hair" },
+        { ko: "살몬", tag: "salmon hair" },
+        { ko: "코랄", tag: "coral hair" },
+        { ko: "탠저린", tag: "tangerine hair" },
+        { ko: "오렌지", tag: "orange hair" },
+        { ko: "앰버", tag: "amber hair" },
+        { ko: "코퍼", tag: "copper hair" },
+        { ko: "브론즈", tag: "bronze hair" },
+        { ko: "번트 오렌지", tag: "burnt orange hair" },
+        { ko: "아이보리", tag: "ivory hair" },
+        { ko: "플래티넘 블론드", tag: "platinum blonde hair" },
+        { ko: "블론드", tag: "blonde hair" },
+        { ko: "베이지", tag: "beige hair" },
+        { ko: "레몬", tag: "lemon hair" },
+        { ko: "카나리아 옐로우", tag: "canary yellow hair" },
+        { ko: "노랑", tag: "yellow hair" },
+        { ko: "골드", tag: "gold hair" },
+        { ko: "골든", tag: "golden hair" },
+        { ko: "머스타드", tag: "mustard hair" },
+        { ko: "샤르트뢰즈", tag: "chartreuse hair" },
+        { ko: "라임", tag: "lime hair" },
+        { ko: "민트", tag: "mint hair" },
+        { ko: "켈리 그린", tag: "kelly green hair" },
+        { ko: "초록", tag: "green hair" },
+        { ko: "에메랄드", tag: "emerald hair" },
+        { ko: "씨 그린", tag: "sea green hair" },
+        { ko: "포레스트 그린", tag: "forest green hair" },
+        { ko: "올리브 그린", tag: "olive green hair" },
+        { ko: "제이드", tag: "jade hair" },
+        { ko: "아쿠아", tag: "aqua hair" },
+        { ko: "아쿠아마린", tag: "aquamarine hair" },
+        { ko: "시안", tag: "cyan hair" },
+        { ko: "터코이즈", tag: "turquoise hair" },
+        { ko: "세룰리안", tag: "cerulean hair" },
+        { ko: "틸", tag: "teal hair" },
+        { ko: "스카이 블루", tag: "sky blue hair" },
+        { ko: "아주르", tag: "azure hair" },
+        { ko: "사파이어", tag: "sapphire hair" },
+        { ko: "코발트 블루", tag: "cobalt blue hair" },
+        { ko: "로열 블루", tag: "royal blue hair" },
+        { ko: "울트라마린", tag: "ultramarine hair" },
+        { ko: "데님", tag: "denim hair" },
+        { ko: "네이비", tag: "navy blue hair" },
+        { ko: "미드나잇 블루", tag: "midnight blue hair" },
+        { ko: "페리윙클", tag: "periwinkle hair" },
+        { ko: "인디고", tag: "indigo hair" },
+        { ko: "라일락", tag: "lilac hair" },
+        { ko: "오키드 퍼플", tag: "orchid purple hair" },
+        { ko: "라벤더", tag: "lavender hair" },
+        { ko: "모브", tag: "mauve hair" },
+        { ko: "아메시스트", tag: "amethyst hair" },
+        { ko: "바이올렛", tag: "violet hair" },
+        { ko: "보라", tag: "purple hair" },
+        { ko: "플럼 퍼플", tag: "plum hair" },
+        { ko: "에그플랜트", tag: "eggplant hair" },
+        { ko: "살몬 핑크", tag: "salmon pink hair" },
+        { ko: "로즈 골드", tag: "rose gold hair" },
+        { ko: "분홍", tag: "pink hair" },
+        { ko: "로즈 핑크", tag: "rose pink hair" },
+        { ko: "체리스", tag: "cerise hair" },
+        { ko: "핫 핑크", tag: "hot pink hair" },
+        { ko: "푸시아", tag: "fuchsia hair" },
+        { ko: "마젠타", tag: "magenta hair" },
+        { ko: "탠", tag: "tan hair" },
+        { ko: "카키", tag: "khaki hair" },
+        { ko: "오커", tag: "ochre hair" },
+        { ko: "어번", tag: "auburn hair" },
+        { ko: "체스트넛", tag: "chestnut hair" },
+        { ko: "갈색", tag: "brown hair" },
+        { ko: "마호가니", tag: "mahogany hair" },
+        { ko: "세피아 브라운", tag: "sepia hair" },
+        { ko: "초콜릿", tag: "chocolate hair" },
+        { ko: "브루넷", tag: "brunette" },
+        { ko: "스노우 화이트", tag: "snow white hair" },
+        { ko: "앨러배스터", tag: "alabaster hair" },
+        { ko: "하얀색", tag: "white hair" },
+        { ko: "은색", tag: "silver hair" },
+        { ko: "애쉬", tag: "ash hair" },
+        { ko: "회색", tag: "grey hair" },
+        { ko: "슬레이트", tag: "slate hair" },
+        { ko: "차콜", tag: "charcoal hair" },
+        { ko: "옵시디언", tag: "obsidian hair" },
+        { ko: "검은색", tag: "black hair" },
+        { ko: "젯 블랙", tag: "jet black hair" },
+        { ko: "밝은 버밀리언", tag: "light vermilion hair" },
+        { ko: "어두운 버밀리언", tag: "dark vermilion hair" },
+        { ko: "창백한 버밀리언", tag: "pale vermilion hair" },
+        { ko: "딥 버밀리언", tag: "deep vermilion hair" },
+        { ko: "비비드 버밀리언", tag: "vivid vermilion hair" },
+        { ko: "차분한 버밀리언", tag: "muted vermilion hair" },
+        { ko: "형광 버밀리언", tag: "neon vermilion hair" },
+        { ko: "파스텔 버밀리언", tag: "pastel vermilion hair" },
+        { ko: "애쉬 버밀리언", tag: "ash vermilion hair" },
+        { ko: "밝은 카민", tag: "light carmine hair" },
+        { ko: "어두운 카민", tag: "dark carmine hair" },
+        { ko: "창백한 카민", tag: "pale carmine hair" },
+        { ko: "딥 카민", tag: "deep carmine hair" },
+        { ko: "비비드 카민", tag: "vivid carmine hair" },
+        { ko: "차분한 카민", tag: "muted carmine hair" },
+        { ko: "형광 카민", tag: "neon carmine hair" },
+        { ko: "파스텔 카민", tag: "pastel carmine hair" },
+        { ko: "애쉬 카민", tag: "ash carmine hair" },
+        { ko: "밝은 루비", tag: "light ruby hair" },
+        { ko: "어두운 루비", tag: "dark ruby hair" },
+        { ko: "창백한 루비", tag: "pale ruby hair" },
+        { ko: "딥 루비", tag: "deep ruby hair" },
+        { ko: "비비드 루비", tag: "vivid ruby hair" },
+        { ko: "차분한 루비", tag: "muted ruby hair" },
+        { ko: "형광 루비", tag: "neon ruby hair" },
+        { ko: "애쉬 루비", tag: "ash ruby hair" },
+        { ko: "밝은 크림슨", tag: "light crimson hair" },
+        { ko: "어두운 크림슨", tag: "dark crimson hair" },
+        { ko: "창백한 크림슨", tag: "pale crimson hair" },
+        { ko: "딥 크림슨", tag: "deep crimson hair" },
+        { ko: "비비드 크림슨", tag: "vivid crimson hair" },
+        { ko: "차분한 크림슨", tag: "muted crimson hair" },
+        { ko: "형광 크림슨", tag: "neon crimson hair" },
+        { ko: "애쉬 크림슨", tag: "ash crimson hair" },
+        { ko: "밝은 버건디", tag: "light burgundy hair" },
+        { ko: "어두운 버건디", tag: "dark burgundy hair" },
+        { ko: "딥 버건디", tag: "deep burgundy hair" },
+        { ko: "차분한 버건디", tag: "muted burgundy hair" },
+        { ko: "애쉬 버건디", tag: "ash burgundy hair" },
+        { ko: "밝은 마룬", tag: "light maroon hair" },
+        { ko: "어두운 마룬", tag: "dark maroon hair" },
+        { ko: "딥 마룬", tag: "deep maroon hair" },
+        { ko: "차분한 마룬", tag: "muted maroon hair" },
+        { ko: "애쉬 마룬", tag: "ash maroon hair" },
+        { ko: "밝은 피치", tag: "light peach hair" },
+        { ko: "어두운 피치", tag: "dark peach hair" },
+        { ko: "창백한 피치", tag: "pale peach hair" },
+        { ko: "딥 피치", tag: "deep peach hair" },
+        { ko: "비비드 피치", tag: "vivid peach hair" },
+        { ko: "차분한 피치", tag: "muted peach hair" },
+        { ko: "파스텔 피치", tag: "pastel peach hair" },
+        { ko: "애쉬 피치", tag: "ash peach hair" },
+        { ko: "밝은 애프리콧", tag: "light apricot hair" },
+        { ko: "어두운 애프리콧", tag: "dark apricot hair" },
+        { ko: "창백한 애프리콧", tag: "pale apricot hair" },
+        { ko: "딥 애프리콧", tag: "deep apricot hair" },
+        { ko: "비비드 애프리콧", tag: "vivid apricot hair" },
+        { ko: "차분한 애프리콧", tag: "muted apricot hair" },
+        { ko: "파스텔 애프리콧", tag: "pastel apricot hair" },
+        { ko: "애쉬 애프리콧", tag: "ash apricot hair" },
+        { ko: "밝은 살몬", tag: "light salmon hair" },
+        { ko: "어두운 살몬", tag: "dark salmon hair" },
+        { ko: "창백한 살몬", tag: "pale salmon hair" },
+        { ko: "딥 살몬", tag: "deep salmon hair" },
+        { ko: "비비드 살몬", tag: "vivid salmon hair" },
+        { ko: "차분한 살몬", tag: "muted salmon hair" },
+        { ko: "파스텔 살몬", tag: "pastel salmon hair" },
+        { ko: "애쉬 살몬", tag: "ash salmon hair" },
+        { ko: "밝은 코랄", tag: "light coral hair" },
+        { ko: "어두운 코랄", tag: "dark coral hair" },
+        { ko: "창백한 코랄", tag: "pale coral hair" },
+        { ko: "딥 코랄", tag: "deep coral hair" },
+        { ko: "비비드 코랄", tag: "vivid coral hair" },
+        { ko: "차분한 코랄", tag: "muted coral hair" },
+        { ko: "형광 코랄", tag: "neon coral hair" },
+        { ko: "파스텔 코랄", tag: "pastel coral hair" },
+        { ko: "애쉬 코랄", tag: "ash coral hair" },
+        { ko: "밝은 탠저린", tag: "light tangerine hair" },
+        { ko: "어두운 탠저린", tag: "dark tangerine hair" },
+        { ko: "창백한 탠저린", tag: "pale tangerine hair" },
+        { ko: "딥 탠저린", tag: "deep tangerine hair" },
+        { ko: "비비드 탠저린", tag: "vivid tangerine hair" },
+        { ko: "차분한 탠저린", tag: "muted tangerine hair" },
+        { ko: "파스텔 탠저린", tag: "pastel tangerine hair" },
+        { ko: "애쉬 탠저린", tag: "ash tangerine hair" },
+        { ko: "밝은 오렌지", tag: "light orange hair" },
+        { ko: "어두운 오렌지", tag: "dark orange hair" },
+        { ko: "창백한 오렌지", tag: "pale orange hair" },
+        { ko: "딥 오렌지", tag: "deep orange hair" },
+        { ko: "비비드 오렌지", tag: "vivid orange hair" },
+        { ko: "차분한 오렌지", tag: "muted orange hair" },
+        { ko: "형광 오렌지", tag: "neon orange hair" },
+        { ko: "파스텔 오렌지", tag: "pastel orange hair" },
+        { ko: "애쉬 오렌지", tag: "ash orange hair" },
+        { ko: "밝은 앰버", tag: "light amber hair" },
+        { ko: "어두운 앰버", tag: "dark amber hair" },
+        { ko: "창백한 앰버", tag: "pale amber hair" },
+        { ko: "딥 앰버", tag: "deep amber hair" },
+        { ko: "비비드 앰버", tag: "vivid amber hair" },
+        { ko: "차분한 앰버", tag: "muted amber hair" },
+        { ko: "애쉬 앰버", tag: "ash amber hair" },
+        { ko: "밝은 코퍼", tag: "light copper hair" },
+        { ko: "어두운 코퍼", tag: "dark copper hair" },
+        { ko: "창백한 코퍼", tag: "pale copper hair" },
+        { ko: "딥 코퍼", tag: "deep copper hair" },
+        { ko: "차분한 코퍼", tag: "muted copper hair" },
+        { ko: "밝은 브론즈", tag: "light bronze hair" },
+        { ko: "어두운 브론즈", tag: "dark bronze hair" },
+        { ko: "창백한 브론즈", tag: "pale bronze hair" },
+        { ko: "딥 브론즈", tag: "deep bronze hair" },
+        { ko: "차분한 브론즈", tag: "muted bronze hair" },
+        { ko: "밝은 번트 오렌지", tag: "light burnt orange hair" },
+        { ko: "어두운 번트 오렌지", tag: "dark burnt orange hair" },
+        { ko: "딥 번트 오렌지", tag: "deep burnt orange hair" },
+        { ko: "차분한 번트 오렌지", tag: "muted burnt orange hair" },
+        { ko: "애쉬 번트 오렌지", tag: "ash burnt orange hair" },
+        { ko: "창백한 아이보리", tag: "pale ivory hair" },
+        { ko: "차분한 아이보리", tag: "muted ivory hair" },
+        { ko: "밝은 플래티넘 블론드", tag: "light platinum blonde hair" },
+        { ko: "어두운 플래티넘 블론드", tag: "dark platinum blonde hair" },
+        { ko: "창백한 플래티넘 블론드", tag: "pale platinum blonde hair" },
+        { ko: "딥 플래티넘 블론드", tag: "deep platinum blonde hair" },
+        { ko: "차분한 플래티넘 블론드", tag: "muted platinum blonde hair" },
+        { ko: "밝은 블론드", tag: "light blonde hair" },
+        { ko: "어두운 블론드", tag: "dark blonde hair" },
+        { ko: "창백한 블론드", tag: "pale blonde hair" },
+        { ko: "딥 블론드", tag: "deep blonde hair" },
+        { ko: "차분한 블론드", tag: "muted blonde hair" },
+        { ko: "밝은 베이지", tag: "light beige hair" },
+        { ko: "어두운 베이지", tag: "dark beige hair" },
+        { ko: "창백한 베이지", tag: "pale beige hair" },
+        { ko: "딥 베이지", tag: "deep beige hair" },
+        { ko: "차분한 베이지", tag: "muted beige hair" },
+        { ko: "밝은 레몬", tag: "light lemon hair" },
+        { ko: "어두운 레몬", tag: "dark lemon hair" },
+        { ko: "창백한 레몬", tag: "pale lemon hair" },
+        { ko: "딥 레몬", tag: "deep lemon hair" },
+        { ko: "비비드 레몬", tag: "vivid lemon hair" },
+        { ko: "차분한 레몬", tag: "muted lemon hair" },
+        { ko: "형광 레몬", tag: "neon lemon hair" },
+        { ko: "파스텔 레몬", tag: "pastel lemon hair" },
+        { ko: "밝은 카나리아 옐로우", tag: "light canary yellow hair" },
+        { ko: "어두운 카나리아 옐로우", tag: "dark canary yellow hair" },
+        { ko: "창백한 카나리아 옐로우", tag: "pale canary yellow hair" },
+        { ko: "딥 카나리아 옐로우", tag: "deep canary yellow hair" },
+        { ko: "비비드 카나리아 옐로우", tag: "vivid canary yellow hair" },
+        { ko: "차분한 카나리아 옐로우", tag: "muted canary yellow hair" },
+        { ko: "형광 카나리아 옐로우", tag: "neon canary yellow hair" },
+        { ko: "파스텔 카나리아 옐로우", tag: "pastel canary yellow hair" },
+        { ko: "밝은 노랑", tag: "light yellow hair" },
+        { ko: "어두운 노랑", tag: "dark yellow hair" },
+        { ko: "창백한 노랑", tag: "pale yellow hair" },
+        { ko: "딥 노랑", tag: "deep yellow hair" },
+        { ko: "비비드 노랑", tag: "vivid yellow hair" },
+        { ko: "차분한 노랑", tag: "muted yellow hair" },
+        { ko: "형광 노랑", tag: "neon yellow hair" },
+        { ko: "파스텔 노랑", tag: "pastel yellow hair" },
+        { ko: "밝은 골드", tag: "light gold hair" },
+        { ko: "어두운 골드", tag: "dark gold hair" },
+        { ko: "창백한 골드", tag: "pale gold hair" },
+        { ko: "딥 골드", tag: "deep gold hair" },
+        { ko: "비비드 골드", tag: "vivid gold hair" },
+        { ko: "차분한 골드", tag: "muted gold hair" },
+        { ko: "형광 골드", tag: "neon gold hair" },
+        { ko: "파스텔 골드", tag: "pastel gold hair" },
+        { ko: "밝은 골든", tag: "light golden hair" },
+        { ko: "어두운 골든", tag: "dark golden hair" },
+        { ko: "창백한 골든", tag: "pale golden hair" },
+        { ko: "딥 골든", tag: "deep golden hair" },
+        { ko: "비비드 골든", tag: "vivid golden hair" },
+        { ko: "차분한 골든", tag: "muted golden hair" },
+        { ko: "형광 골든", tag: "neon golden hair" },
+        { ko: "파스텔 골든", tag: "pastel golden hair" },
+        { ko: "밝은 머스타드", tag: "light mustard hair" },
+        { ko: "어두운 머스타드", tag: "dark mustard hair" },
+        { ko: "창백한 머스타드", tag: "pale mustard hair" },
+        { ko: "딥 머스타드", tag: "deep mustard hair" },
+        { ko: "비비드 머스타드", tag: "vivid mustard hair" },
+        { ko: "차분한 머스타드", tag: "muted mustard hair" },
+        { ko: "밝은 샤르트뢰즈", tag: "light chartreuse hair" },
+        { ko: "어두운 샤르트뢰즈", tag: "dark chartreuse hair" },
+        { ko: "창백한 샤르트뢰즈", tag: "pale chartreuse hair" },
+        { ko: "딥 샤르트뢰즈", tag: "deep chartreuse hair" },
+        { ko: "비비드 샤르트뢰즈", tag: "vivid chartreuse hair" },
+        { ko: "차분한 샤르트뢰즈", tag: "muted chartreuse hair" },
+        { ko: "형광 샤르트뢰즈", tag: "neon chartreuse hair" },
+        { ko: "파스텔 샤르트뢰즈", tag: "pastel chartreuse hair" },
+        { ko: "애쉬 샤르트뢰즈", tag: "ash chartreuse hair" },
+        { ko: "밝은 라임", tag: "light lime hair" },
+        { ko: "어두운 라임", tag: "dark lime hair" },
+        { ko: "창백한 라임", tag: "pale lime hair" },
+        { ko: "딥 라임", tag: "deep lime hair" },
+        { ko: "비비드 라임", tag: "vivid lime hair" },
+        { ko: "차분한 라임", tag: "muted lime hair" },
+        { ko: "형광 라임", tag: "neon lime hair" },
+        { ko: "파스텔 라임", tag: "pastel lime hair" },
+        { ko: "애쉬 라임", tag: "ash lime hair" },
+        { ko: "밝은 민트", tag: "light mint hair" },
+        { ko: "어두운 민트", tag: "dark mint hair" },
+        { ko: "창백한 민트", tag: "pale mint hair" },
+        { ko: "딥 민트", tag: "deep mint hair" },
+        { ko: "비비드 민트", tag: "vivid mint hair" },
+        { ko: "차분한 민트", tag: "muted mint hair" },
+        { ko: "형광 민트", tag: "neon mint hair" },
+        { ko: "파스텔 민트", tag: "pastel mint hair" },
+        { ko: "애쉬 민트", tag: "ash mint hair" },
+        { ko: "밝은 켈리 그린", tag: "light kelly green hair" },
+        { ko: "어두운 켈리 그린", tag: "dark kelly green hair" },
+        { ko: "창백한 켈리 그린", tag: "pale kelly green hair" },
+        { ko: "딥 켈리 그린", tag: "deep kelly green hair" },
+        { ko: "비비드 켈리 그린", tag: "vivid kelly green hair" },
+        { ko: "차분한 켈리 그린", tag: "muted kelly green hair" },
+        { ko: "형광 켈리 그린", tag: "neon kelly green hair" },
+        { ko: "파스텔 켈리 그린", tag: "pastel kelly green hair" },
+        { ko: "애쉬 켈리 그린", tag: "ash kelly green hair" },
+        { ko: "밝은 초록", tag: "light green hair" },
+        { ko: "어두운 초록", tag: "dark green hair" },
+        { ko: "창백한 초록", tag: "pale green hair" },
+        { ko: "딥 초록", tag: "deep green hair" },
+        { ko: "비비드 초록", tag: "vivid green hair" },
+        { ko: "차분한 초록", tag: "muted green hair" },
+        { ko: "형광 초록", tag: "neon green hair" },
+        { ko: "파스텔 초록", tag: "pastel green hair" },
+        { ko: "애쉬 초록", tag: "ash green hair" },
+        { ko: "밝은 에메랄드", tag: "light emerald hair" },
+        { ko: "어두운 에메랄드", tag: "dark emerald hair" },
+        { ko: "창백한 에메랄드", tag: "pale emerald hair" },
+        { ko: "딥 에메랄드", tag: "deep emerald hair" },
+        { ko: "비비드 에메랄드", tag: "vivid emerald hair" },
+        { ko: "차분한 에메랄드", tag: "muted emerald hair" },
+        { ko: "형광 에메랄드", tag: "neon emerald hair" },
+        { ko: "파스텔 에메랄드", tag: "pastel emerald hair" },
+        { ko: "애쉬 에메랄드", tag: "ash emerald hair" },
+        { ko: "밝은 씨 그린", tag: "light sea green hair" },
+        { ko: "어두운 씨 그린", tag: "dark sea green hair" },
+        { ko: "창백한 씨 그린", tag: "pale sea green hair" },
+        { ko: "딥 씨 그린", tag: "deep sea green hair" },
+        { ko: "비비드 씨 그린", tag: "vivid sea green hair" },
+        { ko: "차분한 씨 그린", tag: "muted sea green hair" },
+        { ko: "형광 씨 그린", tag: "neon sea green hair" },
+        { ko: "파스텔 씨 그린", tag: "pastel sea green hair" },
+        { ko: "애쉬 씨 그린", tag: "ash sea green hair" },
+        { ko: "밝은 포레스트 그린", tag: "light forest green hair" },
+        { ko: "어두운 포레스트 그린", tag: "dark forest green hair" },
+        { ko: "딥 포레스트 그린", tag: "deep forest green hair" },
+        { ko: "차분한 포레스트 그린", tag: "muted forest green hair" },
+        { ko: "애쉬 포레스트 그린", tag: "ash forest green hair" },
+        { ko: "밝은 올리브 그린", tag: "light olive green hair" },
+        { ko: "어두운 올리브 그린", tag: "dark olive green hair" },
+        { ko: "창백한 올리브 그린", tag: "pale olive green hair" },
+        { ko: "딥 올리브 그린", tag: "deep olive green hair" },
+        { ko: "비비드 올리브 그린", tag: "vivid olive green hair" },
+        { ko: "차분한 올리브 그린", tag: "muted olive green hair" },
+        { ko: "형광 올리브 그린", tag: "neon olive green hair" },
+        { ko: "애쉬 올리브 그린", tag: "ash olive green hair" },
+        { ko: "밝은 제이드", tag: "light jade hair" },
+        { ko: "어두운 제이드", tag: "dark jade hair" },
+        { ko: "창백한 제이드", tag: "pale jade hair" },
+        { ko: "딥 제이드", tag: "deep jade hair" },
+        { ko: "비비드 제이드", tag: "vivid jade hair" },
+        { ko: "차분한 제이드", tag: "muted jade hair" },
+        { ko: "형광 제이드", tag: "neon jade hair" },
+        { ko: "파스텔 제이드", tag: "pastel jade hair" },
+        { ko: "애쉬 제이드", tag: "ash jade hair" },
+        { ko: "밝은 아쿠아", tag: "light aqua hair" },
+        { ko: "어두운 아쿠아", tag: "dark aqua hair" },
+        { ko: "창백한 아쿠아", tag: "pale aqua hair" },
+        { ko: "딥 아쿠아", tag: "deep aqua hair" },
+        { ko: "비비드 아쿠아", tag: "vivid aqua hair" },
+        { ko: "차분한 아쿠아", tag: "muted aqua hair" },
+        { ko: "형광 아쿠아", tag: "neon aqua hair" },
+        { ko: "파스텔 아쿠아", tag: "pastel aqua hair" },
+        { ko: "애쉬 아쿠아", tag: "ash aqua hair" },
+        { ko: "밝은 아쿠아마린", tag: "light aquamarine hair" },
+        { ko: "어두운 아쿠아마린", tag: "dark aquamarine hair" },
+        { ko: "창백한 아쿠아마린", tag: "pale aquamarine hair" },
+        { ko: "딥 아쿠아마린", tag: "deep aquamarine hair" },
+        { ko: "비비드 아쿠아마린", tag: "vivid aquamarine hair" },
+        { ko: "차분한 아쿠아마린", tag: "muted aquamarine hair" },
+        { ko: "형광 아쿠아마린", tag: "neon aquamarine hair" },
+        { ko: "파스텔 아쿠아마린", tag: "pastel aquamarine hair" },
+        { ko: "애쉬 아쿠아마린", tag: "ash aquamarine hair" },
+        { ko: "밝은 시안", tag: "light cyan hair" },
+        { ko: "어두운 시안", tag: "dark cyan hair" },
+        { ko: "창백한 시안", tag: "pale cyan hair" },
+        { ko: "딥 시안", tag: "deep cyan hair" },
+        { ko: "비비드 시안", tag: "vivid cyan hair" },
+        { ko: "차분한 시안", tag: "muted cyan hair" },
+        { ko: "형광 시안", tag: "neon cyan hair" },
+        { ko: "파스텔 시안", tag: "pastel cyan hair" },
+        { ko: "애쉬 시안", tag: "ash cyan hair" },
+        { ko: "밝은 터코이즈", tag: "light turquoise hair" },
+        { ko: "어두운 터코이즈", tag: "dark turquoise hair" },
+        { ko: "창백한 터코이즈", tag: "pale turquoise hair" },
+        { ko: "딥 터코이즈", tag: "deep turquoise hair" },
+        { ko: "비비드 터코이즈", tag: "vivid turquoise hair" },
+        { ko: "차분한 터코이즈", tag: "muted turquoise hair" },
+        { ko: "형광 터코이즈", tag: "neon turquoise hair" },
+        { ko: "파스텔 터코이즈", tag: "pastel turquoise hair" },
+        { ko: "애쉬 터코이즈", tag: "ash turquoise hair" },
+        { ko: "밝은 세룰리안", tag: "light cerulean hair" },
+        { ko: "어두운 세룰리안", tag: "dark cerulean hair" },
+        { ko: "창백한 세룰리안", tag: "pale cerulean hair" },
+        { ko: "딥 세룰리안", tag: "deep cerulean hair" },
+        { ko: "비비드 세룰리안", tag: "vivid cerulean hair" },
+        { ko: "차분한 세룰리안", tag: "muted cerulean hair" },
+        { ko: "형광 세룰리안", tag: "neon cerulean hair" },
+        { ko: "파스텔 세룰리안", tag: "pastel cerulean hair" },
+        { ko: "애쉬 세룰리안", tag: "ash cerulean hair" },
+        { ko: "밝은 틸", tag: "light teal hair" },
+        { ko: "어두운 틸", tag: "dark teal hair" },
+        { ko: "창백한 틸", tag: "pale teal hair" },
+        { ko: "딥 틸", tag: "deep teal hair" },
+        { ko: "비비드 틸", tag: "vivid teal hair" },
+        { ko: "차분한 틸", tag: "muted teal hair" },
+        { ko: "형광 틸", tag: "neon teal hair" },
+        { ko: "파스텔 틸", tag: "pastel teal hair" },
+        { ko: "애쉬 틸", tag: "ash teal hair" },
+        { ko: "밝은 스카이 블루", tag: "light sky blue hair" },
+        { ko: "어두운 스카이 블루", tag: "dark sky blue hair" },
+        { ko: "창백한 스카이 블루", tag: "pale sky blue hair" },
+        { ko: "딥 스카이 블루", tag: "deep sky blue hair" },
+        { ko: "비비드 스카이 블루", tag: "vivid sky blue hair" },
+        { ko: "차분한 스카이 블루", tag: "muted sky blue hair" },
+        { ko: "형광 스카이 블루", tag: "neon sky blue hair" },
+        { ko: "파스텔 스카이 블루", tag: "pastel sky blue hair" },
+        { ko: "애쉬 스카이 블루", tag: "ash sky blue hair" },
+        { ko: "밝은 아주르", tag: "light azure hair" },
+        { ko: "어두운 아주르", tag: "dark azure hair" },
+        { ko: "창백한 아주르", tag: "pale azure hair" },
+        { ko: "딥 아주르", tag: "deep azure hair" },
+        { ko: "비비드 아주르", tag: "vivid azure hair" },
+        { ko: "차분한 아주르", tag: "muted azure hair" },
+        { ko: "형광 아주르", tag: "neon azure hair" },
+        { ko: "파스텔 아주르", tag: "pastel azure hair" },
+        { ko: "애쉬 아주르", tag: "ash azure hair" },
+        { ko: "밝은 사파이어", tag: "light sapphire hair" },
+        { ko: "어두운 사파이어", tag: "dark sapphire hair" },
+        { ko: "창백한 사파이어", tag: "pale sapphire hair" },
+        { ko: "딥 사파이어", tag: "deep sapphire hair" },
+        { ko: "비비드 사파이어", tag: "vivid sapphire hair" },
+        { ko: "차분한 사파이어", tag: "muted sapphire hair" },
+        { ko: "형광 사파이어", tag: "neon sapphire hair" },
+        { ko: "파스텔 사파이어", tag: "pastel sapphire hair" },
+        { ko: "애쉬 사파이어", tag: "ash sapphire hair" },
+        { ko: "밝은 코발트 블루", tag: "light cobalt blue hair" },
+        { ko: "어두운 코발트 블루", tag: "dark cobalt blue hair" },
+        { ko: "창백한 코발트 블루", tag: "pale cobalt blue hair" },
+        { ko: "딥 코발트 블루", tag: "deep cobalt blue hair" },
+        { ko: "비비드 코발트 블루", tag: "vivid cobalt blue hair" },
+        { ko: "차분한 코발트 블루", tag: "muted cobalt blue hair" },
+        { ko: "형광 코발트 블루", tag: "neon cobalt blue hair" },
+        { ko: "파스텔 코발트 블루", tag: "pastel cobalt blue hair" },
+        { ko: "애쉬 코발트 블루", tag: "ash cobalt blue hair" },
+        { ko: "밝은 로열 블루", tag: "light royal blue hair" },
+        { ko: "어두운 로열 블루", tag: "dark royal blue hair" },
+        { ko: "창백한 로열 블루", tag: "pale royal blue hair" },
+        { ko: "딥 로열 블루", tag: "deep royal blue hair" },
+        { ko: "비비드 로열 블루", tag: "vivid royal blue hair" },
+        { ko: "차분한 로열 블루", tag: "muted royal blue hair" },
+        { ko: "형광 로열 블루", tag: "neon royal blue hair" },
+        { ko: "파스텔 로열 블루", tag: "pastel royal blue hair" },
+        { ko: "애쉬 로열 블루", tag: "ash royal blue hair" },
+        { ko: "밝은 울트라마린", tag: "light ultramarine hair" },
+        { ko: "어두운 울트라마린", tag: "dark ultramarine hair" },
+        { ko: "딥 울트라마린", tag: "deep ultramarine hair" },
+        { ko: "차분한 울트라마린", tag: "muted ultramarine hair" },
+        { ko: "애쉬 울트라마린", tag: "ash ultramarine hair" },
+        { ko: "밝은 데님", tag: "light denim hair" },
+        { ko: "어두운 데님", tag: "dark denim hair" },
+        { ko: "창백한 데님", tag: "pale denim hair" },
+        { ko: "딥 데님", tag: "deep denim hair" },
+        { ko: "비비드 데님", tag: "vivid denim hair" },
+        { ko: "차분한 데님", tag: "muted denim hair" },
+        { ko: "형광 데님", tag: "neon denim hair" },
+        { ko: "파스텔 데님", tag: "pastel denim hair" },
+        { ko: "애쉬 데님", tag: "ash denim hair" },
+        { ko: "밝은 네이비", tag: "light navy blue hair" },
+        { ko: "어두운 네이비", tag: "dark navy blue hair" },
+        { ko: "딥 네이비", tag: "deep navy blue hair" },
+        { ko: "차분한 네이비", tag: "muted navy blue hair" },
+        { ko: "애쉬 네이비", tag: "ash navy blue hair" },
+        { ko: "밝은 미드나잇 블루", tag: "light midnight blue hair" },
+        { ko: "어두운 미드나잇 블루", tag: "dark midnight blue hair" },
+        { ko: "딥 미드나잇 블루", tag: "deep midnight blue hair" },
+        { ko: "차분한 미드나잇 블루", tag: "muted midnight blue hair" },
+        { ko: "애쉬 미드나잇 블루", tag: "ash midnight blue hair" },
+        { ko: "밝은 페리윙클", tag: "light periwinkle hair" },
+        { ko: "어두운 페리윙클", tag: "dark periwinkle hair" },
+        { ko: "창백한 페리윙클", tag: "pale periwinkle hair" },
+        { ko: "딥 페리윙클", tag: "deep periwinkle hair" },
+        { ko: "비비드 페리윙클", tag: "vivid periwinkle hair" },
+        { ko: "차분한 페리윙클", tag: "muted periwinkle hair" },
+        { ko: "형광 페리윙클", tag: "neon periwinkle hair" },
+        { ko: "파스텔 페리윙클", tag: "pastel periwinkle hair" },
+        { ko: "애쉬 페리윙클", tag: "ash periwinkle hair" },
+        { ko: "밝은 인디고", tag: "light indigo hair" },
+        { ko: "어두운 인디고", tag: "dark indigo hair" },
+        { ko: "딥 인디고", tag: "deep indigo hair" },
+        { ko: "차분한 인디고", tag: "muted indigo hair" },
+        { ko: "애쉬 인디고", tag: "ash indigo hair" },
+        { ko: "밝은 라일락", tag: "light lilac hair" },
+        { ko: "어두운 라일락", tag: "dark lilac hair" },
+        { ko: "창백한 라일락", tag: "pale lilac hair" },
+        { ko: "딥 라일락", tag: "deep lilac hair" },
+        { ko: "비비드 라일락", tag: "vivid lilac hair" },
+        { ko: "차분한 라일락", tag: "muted lilac hair" },
+        { ko: "형광 라일락", tag: "neon lilac hair" },
+        { ko: "파스텔 라일락", tag: "pastel lilac hair" },
+        { ko: "애쉬 라일락", tag: "ash lilac hair" },
+        { ko: "밝은 오키드 퍼플", tag: "light orchid purple hair" },
+        { ko: "어두운 오키드 퍼플", tag: "dark orchid purple hair" },
+        { ko: "창백한 오키드 퍼플", tag: "pale orchid purple hair" },
+        { ko: "딥 오키드 퍼플", tag: "deep orchid purple hair" },
+        { ko: "비비드 오키드 퍼플", tag: "vivid orchid purple hair" },
+        { ko: "차분한 오키드 퍼플", tag: "muted orchid purple hair" },
+        { ko: "형광 오키드 퍼플", tag: "neon orchid purple hair" },
+        { ko: "파스텔 오키드 퍼플", tag: "pastel orchid purple hair" },
+        { ko: "애쉬 오키드 퍼플", tag: "ash orchid purple hair" },
+        { ko: "밝은 라벤더", tag: "light lavender hair" },
+        { ko: "어두운 라벤더", tag: "dark lavender hair" },
+        { ko: "창백한 라벤더", tag: "pale lavender hair" },
+        { ko: "딥 라벤더", tag: "deep lavender hair" },
+        { ko: "비비드 라벤더", tag: "vivid lavender hair" },
+        { ko: "차분한 라벤더", tag: "muted lavender hair" },
+        { ko: "형광 라벤더", tag: "neon lavender hair" },
+        { ko: "파스텔 라벤더", tag: "pastel lavender hair" },
+        { ko: "애쉬 라벤더", tag: "ash lavender hair" },
+        { ko: "밝은 모브", tag: "light mauve hair" },
+        { ko: "어두운 모브", tag: "dark mauve hair" },
+        { ko: "창백한 모브", tag: "pale mauve hair" },
+        { ko: "딥 모브", tag: "deep mauve hair" },
+        { ko: "비비드 모브", tag: "vivid mauve hair" },
+        { ko: "차분한 모브", tag: "muted mauve hair" },
+        { ko: "형광 모브", tag: "neon mauve hair" },
+        { ko: "파스텔 모브", tag: "pastel mauve hair" },
+        { ko: "애쉬 모브", tag: "ash mauve hair" },
+        { ko: "밝은 아메시스트", tag: "light amethyst hair" },
+        { ko: "어두운 아메시스트", tag: "dark amethyst hair" },
+        { ko: "창백한 아메시스트", tag: "pale amethyst hair" },
+        { ko: "딥 아메시스트", tag: "deep amethyst hair" },
+        { ko: "비비드 아메시스트", tag: "vivid amethyst hair" },
+        { ko: "차분한 아메시스트", tag: "muted amethyst hair" },
+        { ko: "형광 아메시스트", tag: "neon amethyst hair" },
+        { ko: "파스텔 아메시스트", tag: "pastel amethyst hair" },
+        { ko: "애쉬 아메시스트", tag: "ash amethyst hair" },
+        { ko: "밝은 바이올렛", tag: "light violet hair" },
+        { ko: "어두운 바이올렛", tag: "dark violet hair" },
+        { ko: "창백한 바이올렛", tag: "pale violet hair" },
+        { ko: "딥 바이올렛", tag: "deep violet hair" },
+        { ko: "비비드 바이올렛", tag: "vivid violet hair" },
+        { ko: "차분한 바이올렛", tag: "muted violet hair" },
+        { ko: "형광 바이올렛", tag: "neon violet hair" },
+        { ko: "파스텔 바이올렛", tag: "pastel violet hair" },
+        { ko: "애쉬 바이올렛", tag: "ash violet hair" },
+        { ko: "밝은 보라", tag: "light purple hair" },
+        { ko: "어두운 보라", tag: "dark purple hair" },
+        { ko: "창백한 보라", tag: "pale purple hair" },
+        { ko: "딥 보라", tag: "deep purple hair" },
+        { ko: "비비드 보라", tag: "vivid purple hair" },
+        { ko: "차분한 보라", tag: "muted purple hair" },
+        { ko: "형광 보라", tag: "neon purple hair" },
+        { ko: "파스텔 보라", tag: "pastel purple hair" },
+        { ko: "애쉬 보라", tag: "ash purple hair" },
+        { ko: "밝은 플럼 퍼플", tag: "light plum hair" },
+        { ko: "어두운 플럼 퍼플", tag: "dark plum hair" },
+        { ko: "딥 플럼 퍼플", tag: "deep plum hair" },
+        { ko: "차분한 플럼 퍼플", tag: "muted plum hair" },
+        { ko: "애쉬 플럼 퍼플", tag: "ash plum hair" },
+        { ko: "밝은 에그플랜트", tag: "light eggplant hair" },
+        { ko: "어두운 에그플랜트", tag: "dark eggplant hair" },
+        { ko: "딥 에그플랜트", tag: "deep eggplant hair" },
+        { ko: "차분한 에그플랜트", tag: "muted eggplant hair" },
+        { ko: "애쉬 에그플랜트", tag: "ash eggplant hair" },
+        { ko: "밝은 살몬 핑크", tag: "light salmon pink hair" },
+        { ko: "어두운 살몬 핑크", tag: "dark salmon pink hair" },
+        { ko: "창백한 살몬 핑크", tag: "pale salmon pink hair" },
+        { ko: "딥 살몬 핑크", tag: "deep salmon pink hair" },
+        { ko: "비비드 살몬 핑크", tag: "vivid salmon pink hair" },
+        { ko: "차분한 살몬 핑크", tag: "muted salmon pink hair" },
+        { ko: "파스텔 살몬 핑크", tag: "pastel salmon pink hair" },
+        { ko: "애쉬 살몬 핑크", tag: "ash salmon pink hair" },
+        { ko: "밝은 로즈 골드", tag: "light rose gold hair" },
+        { ko: "어두운 로즈 골드", tag: "dark rose gold hair" },
+        { ko: "창백한 로즈 골드", tag: "pale rose gold hair" },
+        { ko: "딥 로즈 골드", tag: "deep rose gold hair" },
+        { ko: "비비드 로즈 골드", tag: "vivid rose gold hair" },
+        { ko: "차분한 로즈 골드", tag: "muted rose gold hair" },
+        { ko: "형광 로즈 골드", tag: "neon rose gold hair" },
+        { ko: "파스텔 로즈 골드", tag: "pastel rose gold hair" },
+        { ko: "밝은 분홍", tag: "light pink hair" },
+        { ko: "어두운 분홍", tag: "dark pink hair" },
+        { ko: "창백한 분홍", tag: "pale pink hair" },
+        { ko: "딥 분홍", tag: "deep pink hair" },
+        { ko: "비비드 분홍", tag: "vivid pink hair" },
+        { ko: "차분한 분홍", tag: "muted pink hair" },
+        { ko: "형광 분홍", tag: "neon pink hair" },
+        { ko: "파스텔 분홍", tag: "pastel pink hair" },
+        { ko: "애쉬 분홍", tag: "ash pink hair" },
+        { ko: "밝은 로즈 핑크", tag: "light rose pink hair" },
+        { ko: "어두운 로즈 핑크", tag: "dark rose pink hair" },
+        { ko: "창백한 로즈 핑크", tag: "pale rose pink hair" },
+        { ko: "딥 로즈 핑크", tag: "deep rose pink hair" },
+        { ko: "비비드 로즈 핑크", tag: "vivid rose pink hair" },
+        { ko: "차분한 로즈 핑크", tag: "muted rose pink hair" },
+        { ko: "형광 로즈 핑크", tag: "neon rose pink hair" },
+        { ko: "파스텔 로즈 핑크", tag: "pastel rose pink hair" },
+        { ko: "애쉬 로즈 핑크", tag: "ash rose pink hair" },
+        { ko: "밝은 체리스", tag: "light cerise hair" },
+        { ko: "어두운 체리스", tag: "dark cerise hair" },
+        { ko: "창백한 체리스", tag: "pale cerise hair" },
+        { ko: "딥 체리스", tag: "deep cerise hair" },
+        { ko: "비비드 체리스", tag: "vivid cerise hair" },
+        { ko: "차분한 체리스", tag: "muted cerise hair" },
+        { ko: "형광 체리스", tag: "neon cerise hair" },
+        { ko: "파스텔 체리스", tag: "pastel cerise hair" },
+        { ko: "애쉬 체리스", tag: "ash cerise hair" },
+        { ko: "밝은 핫 핑크", tag: "light hot pink hair" },
+        { ko: "어두운 핫 핑크", tag: "dark hot pink hair" },
+        { ko: "창백한 핫 핑크", tag: "pale hot pink hair" },
+        { ko: "딥 핫 핑크", tag: "deep hot pink hair" },
+        { ko: "비비드 핫 핑크", tag: "vivid hot pink hair" },
+        { ko: "차분한 핫 핑크", tag: "muted hot pink hair" },
+        { ko: "형광 핫 핑크", tag: "neon hot pink hair" },
+        { ko: "파스텔 핫 핑크", tag: "pastel hot pink hair" },
+        { ko: "애쉬 핫 핑크", tag: "ash hot pink hair" },
+        { ko: "밝은 푸시아", tag: "light fuchsia hair" },
+        { ko: "어두운 푸시아", tag: "dark fuchsia hair" },
+        { ko: "창백한 푸시아", tag: "pale fuchsia hair" },
+        { ko: "딥 푸시아", tag: "deep fuchsia hair" },
+        { ko: "비비드 푸시아", tag: "vivid fuchsia hair" },
+        { ko: "차분한 푸시아", tag: "muted fuchsia hair" },
+        { ko: "형광 푸시아", tag: "neon fuchsia hair" },
+        { ko: "파스텔 푸시아", tag: "pastel fuchsia hair" },
+        { ko: "애쉬 푸시아", tag: "ash fuchsia hair" },
+        { ko: "밝은 마젠타", tag: "light magenta hair" },
+        { ko: "어두운 마젠타", tag: "dark magenta hair" },
+        { ko: "창백한 마젠타", tag: "pale magenta hair" },
+        { ko: "딥 마젠타", tag: "deep magenta hair" },
+        { ko: "비비드 마젠타", tag: "vivid magenta hair" },
+        { ko: "차분한 마젠타", tag: "muted magenta hair" },
+        { ko: "형광 마젠타", tag: "neon magenta hair" },
+        { ko: "파스텔 마젠타", tag: "pastel magenta hair" },
+        { ko: "애쉬 마젠타", tag: "ash magenta hair" },
+        { ko: "밝은 탠", tag: "light tan hair" },
+        { ko: "어두운 탠", tag: "dark tan hair" },
+        { ko: "창백한 탠", tag: "pale tan hair" },
+        { ko: "딥 탠", tag: "deep tan hair" },
+        { ko: "차분한 탠", tag: "muted tan hair" },
+        { ko: "밝은 카키", tag: "light khaki hair" },
+        { ko: "어두운 카키", tag: "dark khaki hair" },
+        { ko: "창백한 카키", tag: "pale khaki hair" },
+        { ko: "딥 카키", tag: "deep khaki hair" },
+        { ko: "차분한 카키", tag: "muted khaki hair" },
+        { ko: "밝은 오커", tag: "light ochre hair" },
+        { ko: "어두운 오커", tag: "dark ochre hair" },
+        { ko: "창백한 오커", tag: "pale ochre hair" },
+        { ko: "딥 오커", tag: "deep ochre hair" },
+        { ko: "비비드 오커", tag: "vivid ochre hair" },
+        { ko: "차분한 오커", tag: "muted ochre hair" },
+        { ko: "애쉬 오커", tag: "ash ochre hair" },
+        { ko: "밝은 어번", tag: "light auburn hair" },
+        { ko: "어두운 어번", tag: "dark auburn hair" },
+        { ko: "딥 어번", tag: "deep auburn hair" },
+        { ko: "차분한 어번", tag: "muted auburn hair" },
+        { ko: "애쉬 어번", tag: "ash auburn hair" },
+        { ko: "밝은 체스트넛", tag: "light chestnut hair" },
+        { ko: "어두운 체스트넛", tag: "dark chestnut hair" },
+        { ko: "창백한 체스트넛", tag: "pale chestnut hair" },
+        { ko: "딥 체스트넛", tag: "deep chestnut hair" },
+        { ko: "차분한 체스트넛", tag: "muted chestnut hair" },
+        { ko: "밝은 갈색", tag: "light brown hair" },
+        { ko: "어두운 갈색", tag: "dark brown hair" },
+        { ko: "창백한 갈색", tag: "pale brown hair" },
+        { ko: "딥 갈색", tag: "deep brown hair" },
+        { ko: "차분한 갈색", tag: "muted brown hair" },
+        { ko: "밝은 마호가니", tag: "light mahogany hair" },
+        { ko: "어두운 마호가니", tag: "dark mahogany hair" },
+        { ko: "창백한 마호가니", tag: "pale mahogany hair" },
+        { ko: "딥 마호가니", tag: "deep mahogany hair" },
+        { ko: "차분한 마호가니", tag: "muted mahogany hair" },
+        { ko: "밝은 세피아 브라운", tag: "light sepia hair" },
+        { ko: "어두운 세피아 브라운", tag: "dark sepia hair" },
+        { ko: "창백한 세피아 브라운", tag: "pale sepia hair" },
+        { ko: "딥 세피아 브라운", tag: "deep sepia hair" },
+        { ko: "차분한 세피아 브라운", tag: "muted sepia hair" },
+        { ko: "밝은 초콜릿", tag: "light chocolate hair" },
+        { ko: "어두운 초콜릿", tag: "dark chocolate hair" },
+        { ko: "창백한 초콜릿", tag: "pale chocolate hair" },
+        { ko: "딥 초콜릿", tag: "deep chocolate hair" },
+        { ko: "차분한 초콜릿", tag: "muted chocolate hair" },
+        { ko: "밝은 브루넷", tag: "light brunette hair" },
+        { ko: "어두운 브루넷", tag: "dark brunette hair" },
+        { ko: "창백한 브루넷", tag: "pale brunette hair" },
+        { ko: "딥 브루넷", tag: "deep brunette hair" },
+        { ko: "차분한 브루넷", tag: "muted brunette hair" },
+        { ko: "창백한 스노우 화이트", tag: "pale snow white hair" },
+        { ko: "차분한 스노우 화이트", tag: "muted snow white hair" },
+        { ko: "창백한 앨러배스터", tag: "pale alabaster hair" },
+        { ko: "차분한 앨러배스터", tag: "muted alabaster hair" },
+        { ko: "창백한 하얀색", tag: "pale white hair" },
+        { ko: "차분한 하얀색", tag: "muted white hair" },
+        { ko: "창백한 은색", tag: "pale silver hair" },
+        { ko: "차분한 은색", tag: "muted silver hair" },
+        { ko: "밝은 애쉬", tag: "light ash hair" },
+        { ko: "어두운 애쉬", tag: "dark ash hair" },
+        { ko: "창백한 애쉬", tag: "pale ash hair" },
+        { ko: "딥 애쉬", tag: "deep ash hair" },
+        { ko: "차분한 애쉬", tag: "muted ash hair" },
+        { ko: "밝은 회색", tag: "light grey hair" },
+        { ko: "어두운 회색", tag: "dark grey hair" },
+        { ko: "창백한 회색", tag: "pale grey hair" },
+        { ko: "딥 회색", tag: "deep grey hair" },
+        { ko: "차분한 회색", tag: "muted grey hair" },
+        { ko: "밝은 슬레이트", tag: "light slate hair" },
+        { ko: "어두운 슬레이트", tag: "dark slate hair" },
+        { ko: "창백한 슬레이트", tag: "pale slate hair" },
+        { ko: "딥 슬레이트", tag: "deep slate hair" },
+        { ko: "차분한 슬레이트", tag: "muted slate hair" },
+        { ko: "밝은 차콜", tag: "light charcoal hair" },
+        { ko: "어두운 차콜", tag: "dark charcoal hair" },
+        { ko: "창백한 차콜", tag: "pale charcoal hair" },
+        { ko: "딥 차콜", tag: "deep charcoal hair" },
+        { ko: "차분한 차콜", tag: "muted charcoal hair" },
+        { ko: "붉은색", tag: "red hair" },
+        { ko: "짙은 붉은색", tag: "dark red hair" },
+        { ko: "파랑", tag: "blue hair" },
+        { ko: "하늘색", tag: "light blue hair" },
+        { ko: "남색", tag: "dark blue hair" },
+        { ko: "딸기 금발", tag: "strawberry blonde hair" },
+        { ko: "민트", tag: "mint green hair" },
+        { ko: "청흑색", tag: "black hair, blue-black hair" }
+    ],
 
-        const combined = [];
+    // ---- 눈 색상 ----
+    eyeColorSingle: [
+        { ko: "적안", tag: "red eyes" },
+        { ko: "루비 적안", tag: "ruby eyes" },
+        { ko: "크림슨", tag: "crimson eyes" },
+        { ko: "버건디", tag: "burgundy eyes" },
+        { ko: "오렌지", tag: "orange eyes" },
+        { ko: "앰버 (호박색)", tag: "amber eyes" },
+        { ko: "금안", tag: "golden eyes" },
+        { ko: "옐로우", tag: "yellow eyes" },
+        { ko: "초록", tag: "green eyes" },
+        { ko: "에메랄드", tag: "emerald eyes" },
+        { ko: "올리브 그린", tag: "olive green eyes" },
+        { ko: "민트", tag: "mint eyes" },
+        { ko: "아쿠아", tag: "aqua eyes" },
+        { ko: "시안", tag: "cyan eyes" },
+        { ko: "터코이즈", tag: "turquoise eyes" },
+        { ko: "벽안 (블루)", tag: "blue eyes" },
+        { ko: "사파이어", tag: "sapphire eyes" },
+        { ko: "코발트 블루", tag: "cobalt blue eyes" },
+        { ko: "네이비", tag: "navy blue eyes" },
+        { ko: "인디고", tag: "indigo eyes" },
+        { ko: "라벤더", tag: "lavender eyes" },
+        { ko: "자안 (퍼플)", tag: "purple eyes" },
+        { ko: "바이올렛", tag: "violet eyes" },
+        { ko: "아메시스트", tag: "amethyst eyes" },
+        { ko: "분홍", tag: "pink eyes" },
+        { ko: "로즈 핑크", tag: "rose pink eyes" },
+        { ko: "마젠타", tag: "magenta eyes" },
+        { ko: "헤이즐", tag: "hazel eyes" },
+        { ko: "브라운 (갈색)", tag: "brown eyes" },
+        { ko: "체스트넛 (밤색)", tag: "chestnut eyes" },
+        { ko: "회안 (그레이)", tag: "grey eyes" },
+        { ko: "은색", tag: "silver eyes" },
+        { ko: "백안 (하얀색)", tag: "white eyes" },
+        { ko: "흑안 (검은색)", tag: "black eyes" },
+        { ko: "밝은 적안", tag: "light red eyes" },
+        { ko: "어두운 적안", tag: "dark red eyes" },
+        { ko: "창백한 적안", tag: "pale red eyes" },
+        { ko: "딥 적안", tag: "deep red eyes" },
+        { ko: "비비드 적안", tag: "vivid red eyes" },
+        { ko: "차분한 적안", tag: "muted red eyes" },
+        { ko: "형광 적안", tag: "neon red eyes" },
+        { ko: "파스텔 적안", tag: "pastel red eyes" },
+        { ko: "애쉬 적안", tag: "ash red eyes" },
+        { ko: "밝은 루비 적안", tag: "light ruby eyes" },
+        { ko: "어두운 루비 적안", tag: "dark ruby eyes" },
+        { ko: "창백한 루비 적안", tag: "pale ruby eyes" },
+        { ko: "딥 루비 적안", tag: "deep ruby eyes" },
+        { ko: "비비드 루비 적안", tag: "vivid ruby eyes" },
+        { ko: "차분한 루비 적안", tag: "muted ruby eyes" },
+        { ko: "형광 루비 적안", tag: "neon ruby eyes" },
+        { ko: "애쉬 루비 적안", tag: "ash ruby eyes" },
+        { ko: "밝은 크림슨", tag: "light crimson eyes" },
+        { ko: "어두운 크림슨", tag: "dark crimson eyes" },
+        { ko: "창백한 크림슨", tag: "pale crimson eyes" },
+        { ko: "딥 크림슨", tag: "deep crimson eyes" },
+        { ko: "비비드 크림슨", tag: "vivid crimson eyes" },
+        { ko: "차분한 크림슨", tag: "muted crimson eyes" },
+        { ko: "형광 크림슨", tag: "neon crimson eyes" },
+        { ko: "애쉬 크림슨", tag: "ash crimson eyes" },
+        { ko: "밝은 버건디", tag: "light burgundy eyes" },
+        { ko: "어두운 버건디", tag: "dark burgundy eyes" },
+        { ko: "딥 버건디", tag: "deep burgundy eyes" },
+        { ko: "차분한 버건디", tag: "muted burgundy eyes" },
+        { ko: "애쉬 버건디", tag: "ash burgundy eyes" },
+        { ko: "밝은 오렌지", tag: "light orange eyes" },
+        { ko: "어두운 오렌지", tag: "dark orange eyes" },
+        { ko: "창백한 오렌지", tag: "pale orange eyes" },
+        { ko: "딥 오렌지", tag: "deep orange eyes" },
+        { ko: "비비드 오렌지", tag: "vivid orange eyes" },
+        { ko: "차분한 오렌지", tag: "muted orange eyes" },
+        { ko: "형광 오렌지", tag: "neon orange eyes" },
+        { ko: "파스텔 오렌지", tag: "pastel orange eyes" },
+        { ko: "애쉬 오렌지", tag: "ash orange eyes" },
+        { ko: "밝은 앰버 (호박색)", tag: "light amber eyes" },
+        { ko: "어두운 앰버 (호박색)", tag: "dark amber eyes" },
+        { ko: "창백한 앰버 (호박색)", tag: "pale amber eyes" },
+        { ko: "딥 앰버 (호박색)", tag: "deep amber eyes" },
+        { ko: "비비드 앰버 (호박색)", tag: "vivid amber eyes" },
+        { ko: "차분한 앰버 (호박색)", tag: "muted amber eyes" },
+        { ko: "애쉬 앰버 (호박색)", tag: "ash amber eyes" },
+        { ko: "밝은 금안", tag: "light golden eyes" },
+        { ko: "어두운 금안", tag: "dark golden eyes" },
+        { ko: "창백한 금안", tag: "pale golden eyes" },
+        { ko: "딥 금안", tag: "deep golden eyes" },
+        { ko: "비비드 금안", tag: "vivid golden eyes" },
+        { ko: "차분한 금안", tag: "muted golden eyes" },
+        { ko: "형광 금안", tag: "neon golden eyes" },
+        { ko: "파스텔 금안", tag: "pastel golden eyes" },
+        { ko: "밝은 옐로우", tag: "light yellow eyes" },
+        { ko: "어두운 옐로우", tag: "dark yellow eyes" },
+        { ko: "창백한 옐로우", tag: "pale yellow eyes" },
+        { ko: "딥 옐로우", tag: "deep yellow eyes" },
+        { ko: "비비드 옐로우", tag: "vivid yellow eyes" },
+        { ko: "차분한 옐로우", tag: "muted yellow eyes" },
+        { ko: "형광 옐로우", tag: "neon yellow eyes" },
+        { ko: "파스텔 옐로우", tag: "pastel yellow eyes" },
+        { ko: "밝은 초록", tag: "light green eyes" },
+        { ko: "어두운 초록", tag: "dark green eyes" },
+        { ko: "창백한 초록", tag: "pale green eyes" },
+        { ko: "딥 초록", tag: "deep green eyes" },
+        { ko: "비비드 초록", tag: "vivid green eyes" },
+        { ko: "차분한 초록", tag: "muted green eyes" },
+        { ko: "형광 초록", tag: "neon green eyes" },
+        { ko: "파스텔 초록", tag: "pastel green eyes" },
+        { ko: "애쉬 초록", tag: "ash green eyes" },
+        { ko: "밝은 에메랄드", tag: "light emerald eyes" },
+        { ko: "어두운 에메랄드", tag: "dark emerald eyes" },
+        { ko: "창백한 에메랄드", tag: "pale emerald eyes" },
+        { ko: "딥 에메랄드", tag: "deep emerald eyes" },
+        { ko: "비비드 에메랄드", tag: "vivid emerald eyes" },
+        { ko: "차분한 에메랄드", tag: "muted emerald eyes" },
+        { ko: "형광 에메랄드", tag: "neon emerald eyes" },
+        { ko: "파스텔 에메랄드", tag: "pastel emerald eyes" },
+        { ko: "애쉬 에메랄드", tag: "ash emerald eyes" },
+        { ko: "밝은 올리브 그린", tag: "light olive green eyes" },
+        { ko: "어두운 올리브 그린", tag: "dark olive green eyes" },
+        { ko: "창백한 올리브 그린", tag: "pale olive green eyes" },
+        { ko: "딥 올리브 그린", tag: "deep olive green eyes" },
+        { ko: "비비드 올리브 그린", tag: "vivid olive green eyes" },
+        { ko: "차분한 올리브 그린", tag: "muted olive green eyes" },
+        { ko: "형광 올리브 그린", tag: "neon olive green eyes" },
+        { ko: "애쉬 올리브 그린", tag: "ash olive green eyes" },
+        { ko: "밝은 민트", tag: "light mint eyes" },
+        { ko: "어두운 민트", tag: "dark mint eyes" },
+        { ko: "창백한 민트", tag: "pale mint eyes" },
+        { ko: "딥 민트", tag: "deep mint eyes" },
+        { ko: "비비드 민트", tag: "vivid mint eyes" },
+        { ko: "차분한 민트", tag: "muted mint eyes" },
+        { ko: "형광 민트", tag: "neon mint eyes" },
+        { ko: "파스텔 민트", tag: "pastel mint eyes" },
+        { ko: "애쉬 민트", tag: "ash mint eyes" },
+        { ko: "밝은 아쿠아", tag: "light aqua eyes" },
+        { ko: "어두운 아쿠아", tag: "dark aqua eyes" },
+        { ko: "창백한 아쿠아", tag: "pale aqua eyes" },
+        { ko: "딥 아쿠아", tag: "deep aqua eyes" },
+        { ko: "비비드 아쿠아", tag: "vivid aqua eyes" },
+        { ko: "차분한 아쿠아", tag: "muted aqua eyes" },
+        { ko: "형광 아쿠아", tag: "neon aqua eyes" },
+        { ko: "파스텔 아쿠아", tag: "pastel aqua eyes" },
+        { ko: "애쉬 아쿠아", tag: "ash aqua eyes" },
+        { ko: "밝은 시안", tag: "light cyan eyes" },
+        { ko: "어두운 시안", tag: "dark cyan eyes" },
+        { ko: "창백한 시안", tag: "pale cyan eyes" },
+        { ko: "딥 시안", tag: "deep cyan eyes" },
+        { ko: "비비드 시안", tag: "vivid cyan eyes" },
+        { ko: "차분한 시안", tag: "muted cyan eyes" },
+        { ko: "형광 시안", tag: "neon cyan eyes" },
+        { ko: "파스텔 시안", tag: "pastel cyan eyes" },
+        { ko: "애쉬 시안", tag: "ash cyan eyes" },
+        { ko: "밝은 터코이즈", tag: "light turquoise eyes" },
+        { ko: "어두운 터코이즈", tag: "dark turquoise eyes" },
+        { ko: "창백한 터코이즈", tag: "pale turquoise eyes" },
+        { ko: "딥 터코이즈", tag: "deep turquoise eyes" },
+        { ko: "비비드 터코이즈", tag: "vivid turquoise eyes" },
+        { ko: "차분한 터코이즈", tag: "muted turquoise eyes" },
+        { ko: "형광 터코이즈", tag: "neon turquoise eyes" },
+        { ko: "파스텔 터코이즈", tag: "pastel turquoise eyes" },
+        { ko: "애쉬 터코이즈", tag: "ash turquoise eyes" },
+        { ko: "밝은 벽안 (블루)", tag: "light blue eyes" },
+        { ko: "어두운 벽안 (블루)", tag: "dark blue eyes" },
+        { ko: "창백한 벽안 (블루)", tag: "pale blue eyes" },
+        { ko: "딥 벽안 (블루)", tag: "deep blue eyes" },
+        { ko: "비비드 벽안 (블루)", tag: "vivid blue eyes" },
+        { ko: "차분한 벽안 (블루)", tag: "muted blue eyes" },
+        { ko: "형광 벽안 (블루)", tag: "neon blue eyes" },
+        { ko: "파스텔 벽안 (블루)", tag: "pastel blue eyes" },
+        { ko: "애쉬 벽안 (블루)", tag: "ash blue eyes" },
+        { ko: "밝은 사파이어", tag: "light sapphire eyes" },
+        { ko: "어두운 사파이어", tag: "dark sapphire eyes" },
+        { ko: "창백한 사파이어", tag: "pale sapphire eyes" },
+        { ko: "딥 사파이어", tag: "deep sapphire eyes" },
+        { ko: "비비드 사파이어", tag: "vivid sapphire eyes" },
+        { ko: "차분한 사파이어", tag: "muted sapphire eyes" },
+        { ko: "형광 사파이어", tag: "neon sapphire eyes" },
+        { ko: "파스텔 사파이어", tag: "pastel sapphire eyes" },
+        { ko: "애쉬 사파이어", tag: "ash sapphire eyes" },
+        { ko: "밝은 코발트 블루", tag: "light cobalt blue eyes" },
+        { ko: "어두운 코발트 블루", tag: "dark cobalt blue eyes" },
+        { ko: "창백한 코발트 블루", tag: "pale cobalt blue eyes" },
+        { ko: "딥 코발트 블루", tag: "deep cobalt blue eyes" },
+        { ko: "비비드 코발트 블루", tag: "vivid cobalt blue eyes" },
+        { ko: "차분한 코발트 블루", tag: "muted cobalt blue eyes" },
+        { ko: "형광 코발트 블루", tag: "neon cobalt blue eyes" },
+        { ko: "파스텔 코발트 블루", tag: "pastel cobalt blue eyes" },
+        { ko: "애쉬 코발트 블루", tag: "ash cobalt blue eyes" },
+        { ko: "밝은 네이비", tag: "light navy blue eyes" },
+        { ko: "어두운 네이비", tag: "dark navy blue eyes" },
+        { ko: "딥 네이비", tag: "deep navy blue eyes" },
+        { ko: "차분한 네이비", tag: "muted navy blue eyes" },
+        { ko: "애쉬 네이비", tag: "ash navy blue eyes" },
+        { ko: "밝은 인디고", tag: "light indigo eyes" },
+        { ko: "어두운 인디고", tag: "dark indigo eyes" },
+        { ko: "딥 인디고", tag: "deep indigo eyes" },
+        { ko: "차분한 인디고", tag: "muted indigo eyes" },
+        { ko: "애쉬 인디고", tag: "ash indigo eyes" },
+        { ko: "밝은 라벤더", tag: "light lavender eyes" },
+        { ko: "어두운 라벤더", tag: "dark lavender eyes" },
+        { ko: "창백한 라벤더", tag: "pale lavender eyes" },
+        { ko: "딥 라벤더", tag: "deep lavender eyes" },
+        { ko: "비비드 라벤더", tag: "vivid lavender eyes" },
+        { ko: "차분한 라벤더", tag: "muted lavender eyes" },
+        { ko: "형광 라벤더", tag: "neon lavender eyes" },
+        { ko: "파스텔 라벤더", tag: "pastel lavender eyes" },
+        { ko: "애쉬 라벤더", tag: "ash lavender eyes" },
+        { ko: "밝은 자안 (퍼플)", tag: "light purple eyes" },
+        { ko: "어두운 자안 (퍼플)", tag: "dark purple eyes" },
+        { ko: "창백한 자안 (퍼플)", tag: "pale purple eyes" },
+        { ko: "딥 자안 (퍼플)", tag: "deep purple eyes" },
+        { ko: "비비드 자안 (퍼플)", tag: "vivid purple eyes" },
+        { ko: "차분한 자안 (퍼플)", tag: "muted purple eyes" },
+        { ko: "형광 자안 (퍼플)", tag: "neon purple eyes" },
+        { ko: "파스텔 자안 (퍼플)", tag: "pastel purple eyes" },
+        { ko: "애쉬 자안 (퍼플)", tag: "ash purple eyes" },
+        { ko: "밝은 바이올렛", tag: "light violet eyes" },
+        { ko: "어두운 바이올렛", tag: "dark violet eyes" },
+        { ko: "창백한 바이올렛", tag: "pale violet eyes" },
+        { ko: "딥 바이올렛", tag: "deep violet eyes" },
+        { ko: "비비드 바이올렛", tag: "vivid violet eyes" },
+        { ko: "차분한 바이올렛", tag: "muted violet eyes" },
+        { ko: "형광 바이올렛", tag: "neon violet eyes" },
+        { ko: "파스텔 바이올렛", tag: "pastel violet eyes" },
+        { ko: "애쉬 바이올렛", tag: "ash violet eyes" },
+        { ko: "밝은 아메시스트", tag: "light amethyst eyes" },
+        { ko: "어두운 아메시스트", tag: "dark amethyst eyes" },
+        { ko: "창백한 아메시스트", tag: "pale amethyst eyes" },
+        { ko: "딥 아메시스트", tag: "deep amethyst eyes" },
+        { ko: "비비드 아메시스트", tag: "vivid amethyst eyes" },
+        { ko: "차분한 아메시스트", tag: "muted amethyst eyes" },
+        { ko: "형광 아메시스트", tag: "neon amethyst eyes" },
+        { ko: "파스텔 아메시스트", tag: "pastel amethyst eyes" },
+        { ko: "애쉬 아메시스트", tag: "ash amethyst eyes" },
+        { ko: "밝은 분홍", tag: "light pink eyes" },
+        { ko: "어두운 분홍", tag: "dark pink eyes" },
+        { ko: "창백한 분홍", tag: "pale pink eyes" },
+        { ko: "딥 분홍", tag: "deep pink eyes" },
+        { ko: "비비드 분홍", tag: "vivid pink eyes" },
+        { ko: "차분한 분홍", tag: "muted pink eyes" },
+        { ko: "형광 분홍", tag: "neon pink eyes" },
+        { ko: "파스텔 분홍", tag: "pastel pink eyes" },
+        { ko: "애쉬 분홍", tag: "ash pink eyes" },
+        { ko: "밝은 로즈 핑크", tag: "light rose pink eyes" },
+        { ko: "어두운 로즈 핑크", tag: "dark rose pink eyes" },
+        { ko: "창백한 로즈 핑크", tag: "pale rose pink eyes" },
+        { ko: "딥 로즈 핑크", tag: "deep rose pink eyes" },
+        { ko: "비비드 로즈 핑크", tag: "vivid rose pink eyes" },
+        { ko: "차분한 로즈 핑크", tag: "muted rose pink eyes" },
+        { ko: "형광 로즈 핑크", tag: "neon rose pink eyes" },
+        { ko: "파스텔 로즈 핑크", tag: "pastel rose pink eyes" },
+        { ko: "애쉬 로즈 핑크", tag: "ash rose pink eyes" },
+        { ko: "밝은 마젠타", tag: "light magenta eyes" },
+        { ko: "어두운 마젠타", tag: "dark magenta eyes" },
+        { ko: "창백한 마젠타", tag: "pale magenta eyes" },
+        { ko: "딥 마젠타", tag: "deep magenta eyes" },
+        { ko: "비비드 마젠타", tag: "vivid magenta eyes" },
+        { ko: "차분한 마젠타", tag: "muted magenta eyes" },
+        { ko: "형광 마젠타", tag: "neon magenta eyes" },
+        { ko: "파스텔 마젠타", tag: "pastel magenta eyes" },
+        { ko: "애쉬 마젠타", tag: "ash magenta eyes" },
+        { ko: "밝은 헤이즐", tag: "light hazel eyes" },
+        { ko: "어두운 헤이즐", tag: "dark hazel eyes" },
+        { ko: "창백한 헤이즐", tag: "pale hazel eyes" },
+        { ko: "딥 헤이즐", tag: "deep hazel eyes" },
+        { ko: "차분한 헤이즐", tag: "muted hazel eyes" },
+        { ko: "밝은 브라운 (갈색)", tag: "light brown eyes" },
+        { ko: "어두운 브라운 (갈색)", tag: "dark brown eyes" },
+        { ko: "창백한 브라운 (갈색)", tag: "pale brown eyes" },
+        { ko: "딥 브라운 (갈색)", tag: "deep brown eyes" },
+        { ko: "차분한 브라운 (갈색)", tag: "muted brown eyes" },
+        { ko: "밝은 체스트넛 (밤색)", tag: "light chestnut eyes" },
+        { ko: "어두운 체스트넛 (밤색)", tag: "dark chestnut eyes" },
+        { ko: "창백한 체스트넛 (밤색)", tag: "pale chestnut eyes" },
+        { ko: "딥 체스트넛 (밤색)", tag: "deep chestnut eyes" },
+        { ko: "차분한 체스트넛 (밤색)", tag: "muted chestnut eyes" },
+        { ko: "밝은 회안 (그레이)", tag: "light grey eyes" },
+        { ko: "어두운 회안 (그레이)", tag: "dark grey eyes" },
+        { ko: "창백한 회안 (그레이)", tag: "pale grey eyes" },
+        { ko: "딥 회안 (그레이)", tag: "deep grey eyes" },
+        { ko: "차분한 회안 (그레이)", tag: "muted grey eyes" },
+        { ko: "창백한 은색", tag: "pale silver eyes" },
+        { ko: "차분한 은색", tag: "muted silver eyes" },
+        { ko: "창백한 백안 (하얀색)", tag: "pale white eyes" },
+        { ko: "차분한 백안 (하얀색)", tag: "muted white eyes" },
+        { ko: "틸 눈", tag: "teal eyes" }
+    ],
 
-        baseColors.forEach((c) => combined.push(c));
-
-        baseColors.forEach((c) => {
-            modifiers.forEach((m) => {
-                const baseTagName = c.tag.replace(/ hair$/, "");
-                const newKo = `${m.ko} ${c.ko}`;
-                const newTag = `${m.prefix} ${baseTagName} hair`;
-                combined.push({ ko: newKo, tag: newTag });
-            });
-        });
-
-        return combined;
-    })(),
-
-    eyeColorSingle: (() => {
-        const baseColors = [
-            { ko: "적안", tag: "red eyes" },
-            { ko: "루비 적안", tag: "ruby eyes" },
-            { ko: "크림슨", tag: "crimson eyes" },
-            { ko: "버건디", tag: "burgundy eyes" },
-            { ko: "오렌지", tag: "orange eyes" },
-            { ko: "앰버 (호박색)", tag: "amber eyes" },
-            { ko: "금안", tag: "golden eyes" },
-            { ko: "옐로우", tag: "yellow eyes" },
-            { ko: "초록", tag: "green eyes" },
-            { ko: "에메랄드", tag: "emerald eyes" },
-            { ko: "올리브 그린", tag: "olive green eyes" },
-            { ko: "민트", tag: "mint eyes" },
-            { ko: "아쿠아", tag: "aqua eyes" },
-            { ko: "시안", tag: "cyan eyes" },
-            { ko: "터코이즈", tag: "turquoise eyes" },
-            { ko: "벽안 (블루)", tag: "blue eyes" },
-            { ko: "사파이어", tag: "sapphire eyes" },
-            { ko: "코발트 블루", tag: "cobalt blue eyes" },
-            { ko: "네이비", tag: "navy blue eyes" },
-            { ko: "인디고", tag: "indigo eyes" },
-            { ko: "라벤더", tag: "lavender eyes" },
-            { ko: "자안 (퍼플)", tag: "purple eyes" },
-            { ko: "바이올렛", tag: "violet eyes" },
-            { ko: "아메시스트", tag: "amethyst eyes" },
-            { ko: "분홍", tag: "pink eyes" },
-            { ko: "로즈 핑크", tag: "rose pink eyes" },
-            { ko: "마젠타", tag: "magenta eyes" },
-            { ko: "헤이즐", tag: "hazel eyes" },
-            { ko: "브라운 (갈색)", tag: "brown eyes" },
-            { ko: "체스트넛 (밤색)", tag: "chestnut eyes" },
-            { ko: "회안 (그레이)", tag: "grey eyes" },
-            { ko: "은색", tag: "silver eyes" },
-            { ko: "백안 (하얀색)", tag: "white eyes" },
-            { ko: "흑안 (검은색)", tag: "black eyes" }
-        ];
-
-        const modifiers = [
-            { ko: "밝은", prefix: "light" },
-            { ko: "어두운", prefix: "dark" },
-            { ko: "창백한", prefix: "pale" },
-            { ko: "딥", prefix: "deep" },
-            { ko: "비비드", prefix: "vivid" },
-            { ko: "탁한", prefix: "dull" },
-            { ko: "차분한", prefix: "muted" },
-            { ko: "형광", prefix: "neon" },
-            { ko: "파스텔", prefix: "pastel" },
-            { ko: "애쉬", prefix: "ash" }
-        ];
-
-        const combined = [];
-
-        baseColors.forEach((c) => combined.push(c));
-
-        baseColors.forEach((c) => {
-            modifiers.forEach((m) => {
-                const baseTagName = c.tag.replace(/ eyes$/, "");
-                const newKo = `${m.ko} ${c.ko}`;
-                const newTag = `${m.prefix} ${baseTagName} eyes`;
-                combined.push({ ko: newKo, tag: newTag });
-            });
-        });
-
-        return combined;
-    })(),
-
+    // ---- 헤어 패턴 (needsColor: 필요한 보조 색 개수) ----
     hairPatterns: [
         { ko: "투톤", tag: "two-tone hair", needsColor: 1 },
         { ko: "다색(멀티컬러)", tag: "multicolored hair", needsColor: 2 },
@@ -336,22 +1307,13 @@ const DB = {
         { ko: "안쪽 투톤(시크릿)", tag: "colored inner hair", needsColor: 1 },
         { ko: "끝부분 염색", tag: "colored tips", needsColor: 1 },
         { ko: "그라데이션", tag: "gradient hair", needsColor: 1 },
-        { ko: "뿌리 염색", tag: "{color} roots", needsColor: 1 },
-        { ko: "무지갯빛", tag: "iridescent hair", needsColor: 0 },
-        { ko: "형광빛", tag: "fluorescent hair", needsColor: 0 },
-        { ko: "발광 헤어", tag: "glowing hair", needsColor: 0 }
+        { ko: "뿌리 염색", tag: "colored roots", needsColor: 1 },
+        { ko: "무지갯빛", tag: "rainbow hair", needsColor: 0 },
+        { ko: "발광 헤어", tag: "glowing hair", needsColor: 0 },
+        { ko: "앞머리만 다른 색", tag: "streaked hair, colored bangs", needsColor: 1 }
     ],
 
-    eyePatterns: [
-        { ko: "다색 홍채", tag: "multicolored eyes" },
-        { ko: "그라데이션", tag: "gradient eyes" },
-        { ko: "무지갯빛", tag: "iridescent eyes" },
-        { ko: "형광빛", tag: "fluorescent eyes" },
-        { ko: "발광", tag: "glowing eyes" },
-        { ko: "투톤 홍채", tag: "two-tone eyes" },
-        { ko: "줄무늬 홍채", tag: "striped eyes" }
-    ],
-
+    // ---- 눈매 ----
     eyeShape: [
         { ko: "츠리메 (매서운 눈)", tag: "tsurime, sharp eyes" },
         { ko: "타레메 (처진 눈)", tag: "tareme, droopy eyes, gentle eyes" },
@@ -359,37 +1321,80 @@ const DB = {
         { ko: "아몬드형 눈", tag: "almond shaped eyes" },
         { ko: "지토메 (시큰둥한 눈)", tag: "jitome" },
         { ko: "찢어진 눈", tag: "slanted eyes" },
-        { ko: "치켜올라간 눈", tag: "unturned eyes" },
+        { ko: "치켜올라간 눈", tag: "upturned eyes" },
         { ko: "삼백안", tag: "sanpaku" },
-        { ko: "사백안", tag: "yokume, sanpaku" },
-
+        { ko: "사백안", tag: "sanpaku, small pupils" },
         { ko: "반개안 (나른한 눈)", tag: "half-closed eyes" },
         { ko: "졸린 눈", tag: "sleepy eyes, tired eyes" },
         { ko: "멍한 눈", tag: "dazed eyes, blank eyes" },
         { ko: "권태로운 눈", tag: "bored eyes, lazy eyes" },
         { ko: "무기력한 눈", tag: "droopy eyes, heavy eyelids" },
-
-        { ko: "사나운 눈빛", tag: "fierce eyes, aggressive eyes" },
+        { ko: "사나운 눈빛", tag: "fierce eyes, glaring" },
         { ko: "광기 어린 눈", tag: "crazy eyes, insane eyes, wide-eyed" },
         { ko: "차가운 눈빛", tag: "cold eyes, piercing eyes" },
         { ko: "노려보는 눈", tag: "glaring eyes, sharp gaze" },
-        { ko: "오만한 눈", tag: "arrogant eyes, looking down" },
-
-        { ko: "겁먹은 눈", tag: "scared eyes, fearful eyes" },
+        { ko: "오만한 눈", tag: "half-closed eyes, looking down" },
+        { ko: "겁먹은 눈", tag: "scared, wide-eyed" },
         { ko: "촉촉한 눈", tag: "watery eyes, tearful eyes" },
         { ko: "처연한 눈", tag: "sad eyes, sorrowful eyes" },
-        { ko: "퇴폐적인 눈", tag: " melancholic eyes, gloomy eyes" },
-
-        { ko: "실눈", tag: "closed eyes, happy, slit-like eyes" },
+        { ko: "퇴폐적인 눈", tag: "sad eyes, gloomy" },
+        { ko: "실눈", tag: "closed eyes, ^_^" },
         { ko: "의심스러운 눈", tag: "squinting, suspicious eyes" },
         { ko: "공허한 눈", tag: "empty eyes, dead eyes" },
         { ko: "초롱초롱한 눈", tag: "sparkling eyes, starry eyes" },
-        { ko: "영민한 눈", tag: "bright eyes, attentive eyes" }
+        { ko: "영민한 눈", tag: "bright eyes, sparkling eyes" },
+        { ko: "눈꼬리 올라간 눈", tag: "upturned eyes" },
+        { ko: "가늘게 뜬 눈", tag: "narrowed eyes" },
+        { ko: "큰 눈", tag: "large eyes" },
+        { ko: "작은 눈", tag: "small eyes" },
+        { ko: "눈 밑 다크서클", tag: "eyebags" },
+        { ko: "짙은 쌍꺼풀", tag: "eyelashes, long eyelashes" },
+        { ko: "사연 있는 눈", tag: "sad eyes, looking away" },
+        { ko: "눈빛 맑음", tag: "clear eyes, bright pupils" },
+        { ko: "텅 빈 눈빛", tag: "empty eyes" },
+        { ko: "눈 밑 점", tag: "tear mole, mole under eye" },
+        { ko: "눈매 날카로움", tag: "sharp eyes, tsurime" },
+        { ko: "눈이 반쯤 감김", tag: "half-closed eyes" },
+        { ko: "눈이 반짝임", tag: "sparkling eyes, bright pupils" },
+        { ko: "밝은 동공", tag: "bright pupils" },
+        { ko: "흰자 없음", tag: "no sclera" },
+        { ko: "눈 밑 붉은 라인", tag: "red eyeliner, makeup" },
+        { ko: "속눈썹 짙은 눈", tag: "thick eyelashes" },
+        { ko: "멍한 시선", tag: "blank eyes" },
+        { ko: "고양이 눈", tag: "cat eyes, slanted eyes" },
+        { ko: "여우상", tag: "fox eyes, sharp eyes" },
+        { ko: "강아지상", tag: "puppy eyes, droopy eyes, round eyes" },
+        { ko: "사슴 눈", tag: "large eyes, gentle eyes, big eyes" },
+        { ko: "속쌍꺼풀 눈", tag: "narrow eyes, eyelashes" },
+        { ko: "무쌍 눈", tag: "narrow eyes, no eyelashes" },
+        { ko: "눈꼬리 처진 눈", tag: "tareme, droopy eyes" },
+        { ko: "눈꼬리 치켜 올림", tag: "tsurime, upturned eyes" },
+        { ko: "눈 밑이 처진 눈", tag: "eyebags, tired eyes" },
+        { ko: "깊은 눈", tag: "deep eyes, shadow over eyes" },
+        { ko: "초점 없는 눈", tag: "blank eyes, empty eyes" },
+        { ko: "반쯤 풀린 눈", tag: "half-closed eyes, sleepy eyes" },
+        { ko: "눈웃음 눈", tag: "closed eyes, smile" },
+        { ko: "가늘고 긴 눈", tag: "narrow eyes, long eyelashes" },
+        { ko: "두꺼운 아이라인 눈", tag: "eyeliner, thick eyelashes" },
+        { ko: "눈 크기 비대칭", tag: "uneven eyes" },
+        { ko: "휘둥그레한 눈", tag: "wide-eyed, shocked" },
+        { ko: "피곤에 지친 눈", tag: "tired eyes, eyebags" },
+        { ko: "꿰뚫어 보는 눈", tag: "piercing eyes, sharp gaze" },
+        { ko: "순한 눈", tag: "gentle eyes, soft eyes" },
+        { ko: "장난스러운 눈", tag: "playful eyes, half-closed eyes" },
+        { ko: "차갑게 가라앉은 눈", tag: "cold eyes, expressionless" },
+        { ko: "눈동자가 작은 눈", tag: "small pupils, sanpaku" },
+        { ko: "눈동자가 큰 눈", tag: "large pupils, dilated pupils" },
+        { ko: "진한 속눈썹 눈", tag: "long eyelashes, thick eyelashes" },
+        { ko: "짧은 눈썹 눈", tag: "short eyebrows" },
+        { ko: "흉터 있는 눈", tag: "scar across eye, scar on face" },
+        { ko: "눈두덩이 짙은 눈", tag: "eyeshadow, heavy eyelids" }
     ],
 
+    // ---- 눈썹 ----
     eyebrows: [
         { ko: "일자 눈썹", tag: "straight eyebrows" },
-        { ko: "아치형 눈썹", tag: "soft eyebrows" },
+        { ko: "아치형 눈썹", tag: "arched eyebrows" },
         { ko: "치켜올린 눈썹", tag: "raised eyebrows" },
         { ko: "한쪽 치켜올림", tag: "raised eyebrow" },
         { ko: "비대칭 눈썹", tag: "cocked eyebrow" },
@@ -400,60 +1405,96 @@ const DB = {
         { ko: "스크래치", tag: "eyebrow cut" },
         { ko: "흉터 눈썹", tag: "scar across eyebrow" },
         { ko: "날카로운 눈썹", tag: "sharp eyebrows" },
-        { ko: "송충이 눈썹", tag: "very thick eyebrows" },
-        { ko: "처진 눈썹", tag: "droopy eyebrows" },
-        { ko: "얇은 눈썹", tag: "thin eyebrows" }
+        { ko: "송충이 눈썹", tag: "thick eyebrows" },
+        { ko: "처진 눈썹", tag: "sad eyebrows" },
+        { ko: "얇은 눈썹", tag: "thin eyebrows" },
+        { ko: "짧고 굵은 눈썹", tag: "short eyebrows, thick eyebrows" },
+        { ko: "끝이 올라간 눈썹", tag: "upturned eyebrows, sharp eyebrows" },
+        { ko: "곡선 눈썹", tag: "arched eyebrows" },
+        { ko: "눈썹 사이 좁은 눈썹", tag: "furrowed brow, v-shaped eyebrows" },
+        { ko: "옅은 눈썹", tag: "thin eyebrows, light eyebrows" },
+        { ko: "짙은 일자눈썹", tag: "thick eyebrows, straight eyebrows" },
+        { ko: "안쪽만 올라간 눈썹 (곤란)", tag: "raised inner eyebrows, worried" },
+        { ko: "눈썹 갈라짐", tag: "eyebrow cut, scar" },
+        { ko: "눈썹 피어싱", tag: "eyebrow piercing" },
+        { ko: "눈썹 위 흉터", tag: "scar across eyebrow" },
+        { ko: "사선 눈썹", tag: "slanted eyebrows" },
+        { ko: "역팔자 눈썹", tag: "angry eyebrows, furrowed brow" }
     ],
 
+    // ---- 동공/홍채 (일반) ----
     pupilNormal: [
         { ko: "기본 동공", tag: "round pupils" },
         { ko: "반사광 동공", tag: "detailed pupils, eye reflection" },
         { ko: "초롱초롱한 동공", tag: "sparkling eyes, detailed pupils" },
         { ko: "맑은 홍채", tag: "clear eyes, detailed pupils" },
-
         { ko: "그라데이션 홍채", tag: "gradient eyes" },
         { ko: "투톤 홍채", tag: "two-tone eyes" },
         { ko: "다색 홍채", tag: "multicolored eyes" },
         { ko: "링 홍채", tag: "ringed eyes" },
-        { ko: "소용돌이 홍채", tag: "squiggle eyes" },
+        { ko: "소용돌이 홍채", tag: "spiral eyes" },
         { ko: "줄무늬 홍채", tag: "striped eyes" },
         { ko: "무지개 홍채", tag: "iridescent eyes" },
-
         { ko: "단색 원형", tag: "solid circle eyes" },
         { ko: "텅 빈 눈", tag: "empty eyes" },
         { ko: "죽은 눈", tag: "dead eyes, empty eyes" },
         { ko: "광기 어린 눈", tag: "crazy eyes, insane eyes" },
         { ko: "눈물 고인 눈", tag: "watery eyes, glossy eyes" },
-        { ko: "대시(-) 눈", tag: "dashed eyes" }
+        { ko: "대시(-) 눈", tag: "-_-" },
+        { ko: "또렷한 동공", tag: "detailed pupils, bright pupils" },
+        { ko: "작은 동공", tag: "small pupils" },
+        { ko: "큰 동공", tag: "large pupils" },
+        { ko: "하이라이트 두 개", tag: "eye reflection, sparkling eyes" },
+        { ko: "별빛 하이라이트", tag: "sparkling eyes, star-shaped highlights" },
+        { ko: "눈동자 안 링", tag: "ringed eyes" },
+        { ko: "흐릿한 홍채", tag: "blurry eyes, glossy eyes" },
+        { ko: "깊은 홍채 + 그라데이션", tag: "gradient eyes, detailed eyes" },
+        { ko: "하이라이트 없는 눈", tag: "empty eyes, no highlights" },
+        { ko: "눈동자 안 은하수", tag: "starry eyes, galaxy eyes" },
+        { ko: "금속성 홍채", tag: "metallic eyes, shiny pupils" },
+        { ko: "투명한 홍채", tag: "clear eyes, light eyes" }
     ],
 
+    // ---- 동공/홍채 (특이 모양) ----
     pupilSpecial: [
         { ko: "세로 고양이 동공", tag: "slit pupils" },
         { ko: "가로 동공", tag: "horizontal pupils" },
-        { ko: "토끼 모양 동공", tag: "rabbit-shaped pupils" },
+        { ko: "토끼 모양 동공", tag: "symbol-shaped pupils, rabbit" },
         { ko: "나비 모양 동공", tag: "butterfly-shaped pupils" },
         { ko: "두족류(문어 등) 눈동자", tag: "cephalopod eyes" },
-
         { ko: "십자(+) 모양 동공", tag: "cross-shaped pupils" },
         { ko: "X자 모양 동공", tag: "x-shaped pupils" },
         { ko: "별 모양 동공", tag: "star-shaped pupils" },
         { ko: "하트 모양 동공", tag: "heart-shaped pupils" },
         { ko: "다이아몬드 모양 동공", tag: "diamond-shaped pupils" },
         { ko: "삼각형 모양 동공", tag: "triangle-shaped pupils" },
-        { ko: "눈송이 모양 동공", tag: "snowflakes-shaped pupils" },
+        { ko: "눈송이 모양 동공", tag: "snowflake-shaped pupils" },
         { ko: "꽃 모양 동공", tag: "flower-shaped pupils" },
         { ko: "클로버 모양 동공", tag: "clover-shaped pupils" },
         { ko: "빛나는 발광 동공", tag: "glowing pupils, glowing eyes" },
         { ko: "시계 모양 동공", tag: "clock eyes" },
         { ko: "조준선 모양 동공", tag: "crosshair pupils" },
         { ko: "전기 볼트 모양 동공", tag: "lightning bolt-shaped pupils" },
-        { ko: "방사능 심볼 동공", tag: "radiation symbol-shaped pupils" },
+        { ko: "방사능 심볼 동공", tag: "symbol-shaped pupils, radiation symbol" },
         { ko: "해골 모양 동공", tag: "skull-shaped pupils" },
         { ko: "양쪽이 서로 다른 동공", tag: "mismatched pupils" },
         { ko: "수축된 동공 (경직/공포)", tag: "constricted pupils" },
-        { ko: "확대된 동공 (흥분/매료)", tag: "dilated pupils" }
+        { ko: "확대된 동공 (흥분/매료)", tag: "dilated pupils" },
+        { ko: "눈 속 시계바늘", tag: "clock eyes, clock pupils" },
+        { ko: "달 모양 동공", tag: "crescent-shaped pupils, moon" },
+        { ko: "태양 모양 동공", tag: "sun-shaped pupils" },
+        { ko: "불꽃 모양 동공", tag: "flame-shaped pupils" },
+        { ko: "나선 동공 (최면)", tag: "spiral eyes, hypnosis" },
+        { ko: "음표 동공", tag: "musical note-shaped pupils" },
+        { ko: "십자 별 동공", tag: "star-shaped pupils, cross" },
+        { ko: "다이아 스페이드 동공", tag: "spade-shaped pupils" },
+        { ko: "거미줄 동공", tag: "spider web, web-shaped pupils" },
+        { ko: "톱니 동공", tag: "gear-shaped pupils" },
+        { ko: "물방울 동공", tag: "water drop-shaped pupils" },
+        { ko: "용 눈 (세로+금빛)", tag: "slit pupils, golden eyes, dragon eyes" }
     ],
 
+    // ---- 표정 ----
     expression: [
         { ko: "무표정 (시선)", tag: "expressionless, looking at viewer" },
         { ko: "옅은 미소", tag: "light smile" },
@@ -464,11 +1505,10 @@ const DB = {
         { ko: "으쓱 미소", tag: "smirk" },
         { ko: "고양이 입 (:3)", tag: "cat smile, :3" },
         { ko: "물결 미소", tag: "wavy mouth, smile" },
-        { ko: "웃음 참기", tag: "stifled laugh, holding back laughter" },
+        { ko: "웃음 참기", tag: "suppressed laughter, covering own mouth" },
         { ko: "킥킥 웃음", tag: "giggling, laughing" },
         { ko: "기쁨의 눈물", tag: "happy tears, crying with a smile" },
         { ko: "매우 신남", tag: "excited, very happy, joyful" },
-
         { ko: "무표정", tag: "expressionless, blank face" },
         { ko: "멍함", tag: "blank stare, vacant eyes" },
         { ko: "둔감 / 맹함", tag: "clueless, innocent" },
@@ -484,13 +1524,11 @@ const DB = {
         { ko: "최면 / 몽롱", tag: "drugged, hypnosis, trance" },
         { ko: "술 취함", tag: "drunk, flushed face, dizzy" },
         { ko: "수면", tag: "sleeping, asleep" },
-
         { ko: "자신감", tag: "confident, smug" },
         { ko: "단호한 결의", tag: "determined, resolute" },
         { ko: "고도의 집중", tag: "concentrating, focused" },
         { ko: "입술 핥기", tag: "licking lips, satisfied" },
         { ko: "감탄 / 벌린 입", tag: "open mouth, surprised, awe" },
-
         { ko: "비웃음 (스머크)", tag: "smirk, mocking" },
         { ko: "거만함", tag: "smug, arrogant smile" },
         { ko: "도야가오 (뿌듯)", tag: "doyagao, smug expression" },
@@ -498,11 +1536,9 @@ const DB = {
         { ko: "장난스러운 미소", tag: "v-shaped eyebrows, smile" },
         { ko: "메롱 (:p)", tag: "stuck out tongue, :p" },
         { ko: "장난기 고양이 입", tag: "cat smile, playful" },
-
         { ko: "혼란 / 어리둥절", tag: "confused, puzzled" },
         { ko: "말문 막힘 / 의문", tag: "questioning, speechless" },
         { ko: "호기심", tag: "curious, inquisitive" },
-
         { ko: "걱정 / 불안", tag: "worried, anxious" },
         { ko: "두려움 / 무력감", tag: "distress, fearful" },
         { ko: "긴장", tag: "nervous, tense" },
@@ -515,7 +1551,6 @@ const DB = {
         { ko: "난처함", tag: "furrowed brow, troubled" },
         { ko: "재채기", tag: "sneezing" },
         { ko: "기침", tag: "coughing" },
-
         { ko: "수줍음", tag: "shy, bashful" },
         { ko: "설렘 / 당황", tag: "flustered, blushing, flustered expression" },
         { ko: "부끄러움", tag: "embarrassed, shy smile" },
@@ -523,13 +1558,12 @@ const DB = {
         { ko: "수줍은 곁눈질", tag: "looking to the side, shy glance" },
         { ko: "수줍은 홍조", tag: "blush, shy cheeks" },
         { ko: "난처한 물결 입", tag: "wavy mouth, troubled" },
-        { ko: "츤데레", tag: "tsundere, annoyed yet blushing" },
+        { ko: "츤데레", tag: "tsundere, annoyed, blush" },
         { ko: "어색함", tag: "awkward, speechless" },
         { ko: "깜짝 놀람", tag: "surprised, wide-eyed, parted lips" },
-        { ko: "창백해짐", tag: "turn pale, frightened" },
+        { ko: "창백해짐", tag: "pale face, frightened" },
         { ko: "손가락 꼼지락", tag: "fidgeting, nervous gesture" },
         { ko: "불쾌 / 당황", tag: "open mouth, displeased" },
-
         { ko: "슬픔", tag: "sad, sorrowful" },
         { ko: "우울함", tag: "depressed, gloomy" },
         { ko: "쓸쓸함 / 외로움", tag: "lonely, desolate" },
@@ -551,7 +1585,6 @@ const DB = {
         { ko: "개그 눈물방울", tag: "teardrop, anime tears" },
         { ko: "코믹 우울", tag: "gloom, comical sad" },
         { ko: "시무룩 (:c)", tag: "frown, :c" },
-
         { ko: "혐오 / 경멸", tag: "disgust, contempt" },
         { ko: "질투", tag: "jealous, envious" },
         { ko: "일그러진 얼굴", tag: "grimace, distorted face" },
@@ -570,17 +1603,225 @@ const DB = {
         { ko: "격노", tag: "furious, enraged" },
         { ko: "고함 / 분노", tag: "shouting, yelling, angry mouth" },
         { ko: "눈 가늘게 뜸", tag: "squinting, narrowing eyes" },
-        { ko: "불만 가득 다문 입", tag: "pursed lips, displeased" },
+        { ko: "불만 가득 다문 입", tag: "pursed lips, frown" },
         { ko: "게스가오 (사악함)", tag: "gesugao, evil grin, sadistic smile" },
-        { ko: "얀데레", tag: "yandere, psycho smile" },
+        { ko: "얀데레", tag: "yandere, crazy smile" },
         { ko: "광기", tag: "crazy, insane, unhinged" },
         { ko: "풀린 광기 눈", tag: "crazy eyes, wild eyes" },
         { ko: "광기 미소", tag: "crazy smile, maniacal smile" },
         { ko: "사악한 눈초리", tag: "evil eyes, sinister gaze" },
         { ko: "비열한 미소", tag: "evil smile, wicked grin" },
-        { ko: "섬뜩한 이빨 미소", tag: "evil grin, showing teeth, sinister smile" }
+        { ko: "섬뜩한 이빨 미소", tag: "evil grin, evil smile, teeth" },
+        { ko: "살짝 웃음", tag: "slight smile" },
+        { ko: "미소 + 홍조", tag: "smile, blush" },
+        { ko: "눈웃음", tag: "closed eyes, smile" },
+        { ko: "수줍은 눈웃음", tag: "smile, closed eyes, blush" },
+        { ko: "당당한 미소", tag: "confident smile" },
+        { ko: "피곤한 미소", tag: "tired smile, half-closed eyes" },
+        { ko: "놀란 입", tag: "open mouth, surprised" },
+        { ko: "입 삐죽", tag: "pout" },
+        { ko: "흐뭇한 미소", tag: "satisfied smile" },
+        { ko: "의미심장한 미소", tag: "knowing smile, smirk" },
+        { ko: "울먹이는 얼굴", tag: "teary eyes, trembling" },
+        { ko: "멍하게 입 벌림", tag: "open mouth, blank stare" },
+        { ko: "눈 내리깐 표정", tag: "downcast eyes" },
+        { ko: "차분한 표정", tag: "calm, serious" },
+        { ko: "결의에 찬 눈", tag: "determined, looking at viewer" },
+        { ko: "분노 표정", tag: "angry, clenched teeth" },
+        { ko: "이를 악뭄", tag: "clenched teeth, glaring" },
+        { ko: "부끄러워 얼굴 가림", tag: "covering face, blush, embarrassed" },
+        { ko: "얼굴 붉힘", tag: "blush, embarrassed" },
+        { ko: "눈물 한 방울", tag: "single tear, tears" },
+        { ko: "아련한 미소", tag: "sad smile, looking away" },
+        { ko: "한쪽 입꼬리만 올림", tag: "smirk, half smile" },
+        { ko: "크게 웃음", tag: "laughing, open mouth, ^_^" },
+        { ko: "놀라서 얼어붙음", tag: "shocked, wide-eyed, open mouth" },
+        { ko: "졸린 얼굴", tag: "sleepy, half-closed eyes, drowsy" },
+        { ko: "집중하는 얼굴", tag: "focused, serious" },
+        { ko: "꿈꾸는 표정", tag: "dreamy, smile, closed eyes" },
+        { ko: "이마를 찌푸린 미소", tag: "wry smile, furrowed brow" },
+        { ko: "입꼬리 경련", tag: "twitching smile, nervous smile" },
+        { ko: "멍하니 웃음", tag: "blank smile, open mouth" },
+        { ko: "잠꼬대 미소", tag: "sleeping, smile" },
+        { ko: "쓴웃음", tag: "wry smile, sweatdrop" },
+        { ko: "억지 미소", tag: "forced smile, sweatdrop" },
+        { ko: "눈물 머금은 미소", tag: "smile, tears, teary eyes" },
+        { ko: "달콤한 미소", tag: "soft smile, blush, closed eyes" },
+        { ko: "낮게 깔린 웃음", tag: "low smile, shadowed face" },
+        { ko: "오싹한 미소", tag: "creepy smile, wide-eyed" },
+        { ko: "자포자기한 얼굴", tag: "resigned, tired eyes" },
+        { ko: "공허한 미소", tag: "empty smile, empty eyes" },
+        { ko: "승리의 표정", tag: "triumphant, grin, clenched fist" },
+        { ko: "감동한 얼굴", tag: "moved, teary eyes, smile" },
+        { ko: "수치로 얼굴 붉힘", tag: "embarrassed, full-face blush" },
+        { ko: "입을 삐죽 내밈", tag: "pout, blush" },
+        { ko: "무섭게 노려봄", tag: "glaring, scowl, shadow over eyes" },
+        { ko: "만족스런 한숨", tag: "contented, sigh, closed eyes" },
+        { ko: "무심한 반쯤 감은 눈", tag: "expressionless, half-closed eyes" },
+        { ko: "놀랐다가 안도", tag: "relieved, smile, sweat" },
+        { ko: "비장한 얼굴", tag: "serious, determined, clenched teeth" },
+        { ko: "눈을 가늘게 뜬 웃음", tag: "narrowed eyes, smile" },
+        { ko: "활짝 웃는 눈웃음", tag: "^_^, open mouth, happy" },
+        { ko: "어이없는 표정", tag: "jitome, disbelief, deadpan" },
+        { ko: "뭔가 숨기는 미소", tag: "nervous smile, looking away, sweatdrop" },
+        { ko: "들뜬 표정", tag: "excited, sparkling eyes, open mouth" },
+        { ko: "멍한 입 벌림", tag: "vacant stare, open mouth" },
+        { ko: "눈 질끈 감음", tag: "eyes closed, clenched teeth, wince" },
+        { ko: "씩 웃는 얼굴", tag: "grin, smirk, looking at viewer" },
+        { ko: "울기 직전", tag: "about to cry, teary eyes, trembling" },
+        { ko: "활짝 웃는 얼굴", tag: "smile, open mouth, happy" },
+        { ko: "함박웃음", tag: "big smile, closed eyes, teeth" },
+        { ko: "수줍은 미소", tag: "shy smile, blush, looking away" },
+        { ko: "장난스러운 윙크", tag: "wink, one eye closed, smile" },
+        { ko: "혀 내밀기", tag: "tongue out, :p" },
+        { ko: "메롱", tag: "akanbe, tongue out, one eye closed" },
+        { ko: "씩 웃기", tag: "smirk, half-closed eyes" },
+        { ko: "의미심장한 웃음", tag: "knowing smile, mysterious smile" },
+        { ko: "음흉한 웃음", tag: "evil smile, shadow over eyes" },
+        { ko: "광기 어린 웃음", tag: "crazy smile, wide eyes, open mouth" },
+        { ko: "냉소", tag: "cold smile, sneer" },
+        { ko: "비웃음", tag: "sneer, smirk, looking down" },
+        { ko: "부드러운 미소", tag: "gentle smile, soft smile" },
+        { ko: "쓸쓸한 미소", tag: "sad smile, looking away" },
+        { ko: "눈물 젖은 미소", tag: "crying, smile, tears" },
+        { ko: "참는 울음", tag: "trying not to cry, tears, trembling lips" },
+        { ko: "펑펑 우는 얼굴", tag: "crying, streaming tears, open mouth" },
+        { ko: "소리 없이 우는 얼굴", tag: "silent tears, expressionless, tears" },
+        { ko: "눈가가 붉어진", tag: "teary eyes, red eyes, blush" },
+        { ko: "울먹이는", tag: "teary eyes, trembling, quivering lip" },
+        { ko: "볼에 눈물 한 줄", tag: "single tear, tear on cheek" },
+        { ko: "슬픈 얼굴", tag: "sad, downcast eyes, frown" },
+        { ko: "절망한 얼굴", tag: "despair, empty eyes, shaded face" },
+        { ko: "충격 받은 얼굴", tag: "shocked, wide eyes, pupils shrinking" },
+        { ko: "얼어붙은 얼굴", tag: "frozen, wide eyes, pale" },
+        { ko: "놀란 얼굴", tag: "surprised, open mouth, raised eyebrows" },
+        { ko: "깜짝 놀람", tag: "startled, :o, wide eyes" },
+        { ko: "겁먹은 얼굴", tag: "scared, trembling, wide eyes, sweat" },
+        { ko: "공포에 질린", tag: "terrified, shaking, tears" },
+        { ko: "소름 돋은", tag: "goosebumps, shivering, pale" },
+        { ko: "식은땀", tag: "cold sweat, nervous, sweatdrop" },
+        { ko: "당황한 얼굴", tag: "embarrassed, flustered, sweatdrop, blush" },
+        { ko: "당황해서 얼굴 빨개짐", tag: "flustered, full-face blush, wavy mouth" },
+        { ko: "부끄러움", tag: "embarrassed, blush, covering face" },
+        { ko: "귀까지 빨개진", tag: "blush, red ears, looking away" },
+        { ko: "쑥스러운 웃음", tag: "embarrassed smile, scratching cheek" },
+        { ko: "설렘", tag: "blush, fluttering, heart, smile" },
+        { ko: "두근거리는 눈빛", tag: "sparkling eyes, blush, parted lips" },
+        { ko: "반한 눈빛", tag: "heart-shaped pupils, blush, smile" },
+        { ko: "하트 눈", tag: "heart eyes, in love" },
+        { ko: "넋 나간 얼굴", tag: "dazed, blank stare, open mouth" },
+        { ko: "멍한 얼굴", tag: "blank stare, vacant expression" },
+        { ko: "무표정", tag: "expressionless, closed mouth" },
+        { ko: "무심한 얼굴", tag: "indifferent, half-closed eyes, deadpan" },
+        { ko: "졸린 얼굴", tag: "sleepy, half-closed eyes, yawning" },
+        { ko: "하품", tag: "yawning, covering mouth, tears" },
+        { ko: "꾸벅꾸벅 조는", tag: "drowsy, nodding off, eyes closed" },
+        { ko: "깊이 잠든", tag: "sleeping, closed eyes, peaceful" },
+        { ko: "피곤한 얼굴", tag: "tired, bags under eyes, sigh" },
+        { ko: "지친 얼굴", tag: "exhausted, messy hair, dark circles" },
+        { ko: "한숨", tag: "sigh, looking down" },
+        { ko: "짜증 난 얼굴", tag: "annoyed, frown, furrowed brow" },
+        { ko: "못마땅한 얼굴", tag: "disapproving, frown, crossed arms" },
+        { ko: "토라진 얼굴", tag: "sulking, pout, looking away" },
+        { ko: "뾰로통", tag: "pout, puffed cheeks" },
+        { ko: "볼 부풀림", tag: "puffed cheeks, annoyed" },
+        { ko: "화난 얼굴", tag: "angry, furrowed brow, clenched teeth" },
+        { ko: "분노", tag: "rage, glaring, veins, clenched teeth" },
+        { ko: "이를 악문", tag: "clenched teeth, glaring" },
+        { ko: "눈 부릅뜬", tag: "wide eyes, glaring, shaded face" },
+        { ko: "노려봄", tag: "glaring, sharp eyes" },
+        { ko: "째려봄", tag: "side glance, glaring, narrowed eyes" },
+        { ko: "싸늘한 시선", tag: "cold stare, narrowed eyes, expressionless" },
+        { ko: "경멸의 눈빛", tag: "contempt, looking down, narrowed eyes" },
+        { ko: "역겨워하는", tag: "disgust, grimace, tongue out" },
+        { ko: "찡그린 얼굴", tag: "grimace, wincing" },
+        { ko: "고통스러운 표정", tag: "pain, wince, clenched teeth, sweat" },
+        { ko: "괴로운 표정", tag: "anguish, furrowed brow, closed eyes" },
+        { ko: "이마 짚기", tag: "hand on forehead, tired" },
+        { ko: "눈 질끈 감음", tag: "eyes closed, wince" },
+        { ko: "눈을 가림", tag: "covering eyes, hand over face" },
+        { ko: "얼굴을 감싼", tag: "covering face, hands on face" },
+        { ko: "입 가린 웃음", tag: "hand over mouth, laughing" },
+        { ko: "킥킥 웃는", tag: "giggling, hand over mouth" },
+        { ko: "크게 웃는", tag: "laughing, open mouth, closed eyes" },
+        { ko: "폭소", tag: "laughing, tears of laughter, open mouth" },
+        { ko: "배꼽 잡고 웃음", tag: "laughing, holding stomach, tears" },
+        { ko: "웃음 참는", tag: "trying not to laugh, puffed cheeks" },
+        { ko: "어이없는 웃음", tag: "nervous laugh, sweatdrop, wry smile" },
+        { ko: "허탈한 웃음", tag: "hollow smile, tired eyes, sweatdrop" },
+        { ko: "쓴웃음", tag: "wry smile, closed eyes" },
+        { ko: "자조적인 웃음", tag: "self-deprecating smile, looking down" },
+        { ko: "의기양양", tag: "smug, proud, confident smile" },
+        { ko: "자신만만한 얼굴", tag: "confident, smirk, raised eyebrow" },
+        { ko: "도발적인 표정", tag: "provocative smile, raised eyebrow, tongue out" },
+        { ko: "눈썹 치켜올림", tag: "raised eyebrow, smirk" },
+        { ko: "의심하는 눈초리", tag: "suspicious, narrowed eyes, raised eyebrow" },
+        { ko: "궁금한 얼굴", tag: "curious, head tilt, parted lips" },
+        { ko: "고개 갸웃", tag: "head tilt, confused, ?" },
+        { ko: "혼란스러운", tag: "confused, ?, sweatdrop" },
+        { ko: "곤란한 얼굴", tag: "troubled, worried, furrowed brow" },
+        { ko: "걱정스러운 얼굴", tag: "worried, concerned, raised eyebrows" },
+        { ko: "불안한 눈빛", tag: "anxious, trembling eyes, sweat" },
+        { ko: "초조한 얼굴", tag: "nervous, biting lip, sweat" },
+        { ko: "입술 깨무는", tag: "biting lip, nervous" },
+        { ko: "손톱 깨무는", tag: "nail biting, nervous" },
+        { ko: "결의에 찬 얼굴", tag: "determined, serious, clenched fist" },
+        { ko: "비장한 얼굴", tag: "serious, resolute, sharp eyes" },
+        { ko: "진지한 얼굴", tag: "serious, focused, closed mouth" },
+        { ko: "집중한 얼굴", tag: "focused, narrowed eyes, concentrated" },
+        { ko: "날카로운 눈매", tag: "sharp eyes, intense gaze" },
+        { ko: "깊은 눈빛", tag: "deep eyes, gentle gaze" },
+        { ko: "그윽한 눈빛", tag: "intense gaze, soft eyes, half-closed eyes" },
+        { ko: "몽롱한 눈빛", tag: "dazed, hazy eyes, half-closed eyes" },
+        { ko: "초점 없는 눈", tag: "empty eyes, blank eyes" },
+        { ko: "빛 잃은 눈", tag: "dead eyes, shadow over eyes" },
+        { ko: "어두운 얼굴", tag: "shaded face, dark expression" },
+        { ko: "그늘진 얼굴", tag: "shadow on face, looking down" },
+        { ko: "섬뜩한 웃음", tag: "creepy smile, shadowed face, glowing eyes" },
+        { ko: "광기", tag: "yandere, insane smile, wide eyes, empty eyes" },
+        { ko: "얀데레 미소", tag: "yandere, smile, empty eyes, blush" },
+        { ko: "눈물과 웃음", tag: "laughing, crying, tears" },
+        { ko: "희열", tag: "ecstatic, flushed, wide smile" },
+        { ko: "황홀한 얼굴", tag: "blissful, closed eyes, smile, blush" },
+        { ko: "감격한 얼굴", tag: "moved, teary eyes, smile, hand on chest" },
+        { ko: "감동의 눈물", tag: "happy tears, smile, hands clasped" },
+        { ko: "안도의 미소", tag: "relieved smile, sigh, eyes closed" },
+        { ko: "편안한 얼굴", tag: "relaxed, peaceful, soft smile" },
+        { ko: "평온한 얼굴", tag: "serene, calm, closed eyes" },
+        { ko: "따뜻한 눈빛", tag: "warm smile, gentle eyes" },
+        { ko: "그리운 눈빛", tag: "nostalgic, wistful, soft smile" },
+        { ko: "쓸쓸한 눈빛", tag: "lonely, downcast eyes, quiet" },
+        { ko: "외로운 얼굴", tag: "lonely, sad eyes, looking away" },
+        { ko: "애처로운 눈빛", tag: "pleading eyes, teary, sad" },
+        { ko: "간절한 눈빛", tag: "pleading, looking up, teary eyes" },
+        { ko: "애교 있는 표정", tag: "aegyo, cute, tilted head, smile" },
+        { ko: "심술궂은 얼굴", tag: "mischievous grin, narrowed eyes" },
+        { ko: "장난기 가득한", tag: "playful, grin, teasing" },
+        { ko: "짓궂은 웃음", tag: "teasing smile, tongue out, one eye closed" },
+        { ko: "놀리는 표정", tag: "teasing, smirk, tongue out" },
+        { ko: "깜찍한 브이", tag: "v, smile, wink" },
+        { ko: "기합 넣은 얼굴", tag: "determined, fist, yelling" },
+        { ko: "고함 지르는", tag: "yelling, shouting, open mouth" },
+        { ko: "비명", tag: "screaming, open mouth, tears" },
+        { ko: "숨찬 얼굴", tag: "panting, sweat, flushed" },
+        { ko: "땀 흘리는", tag: "sweat, tired smile, flushed" },
+        { ko: "열 오른 얼굴", tag: "flushed, fever, hazy eyes" },
+        { ko: "멍하니 올려다봄", tag: "looking up, blank stare, parted lips" },
+        { ko: "입 벌리고 멍하니", tag: "open mouth, blank stare" },
+        { ko: "볼에 손 짚고", tag: "hand on own cheek, smile" },
+        { ko: "턱 괴고", tag: "chin rest, looking at viewer, bored" },
+        { ko: "지루한 얼굴", tag: "bored, half-closed eyes, chin rest" },
+        { ko: "무기력한 얼굴", tag: "apathetic, tired, expressionless" },
+        { ko: "체념한 얼굴", tag: "resigned, sigh, closed eyes" },
+        { ko: "실망한 얼굴", tag: "disappointed, downcast eyes, frown" },
+        { ko: "상처받은 얼굴", tag: "hurt, teary eyes, trembling" },
+        { ko: "배신당한 얼굴", tag: "betrayed, shocked, wide eyes, trembling" },
+        { ko: "허탈한 얼굴", tag: "vacant, blank stare, slack jaw" },
+        { ko: "후회하는 얼굴", tag: "regret, looking down, clenched fist" },
+        { ko: "죄책감", tag: "guilt, looking away, downcast eyes" }
     ],
 
+    // ---- 수인 (귀/꼬리/날개) ----
     kemonomimi: [
         { ko: "고양이 귀 & 꼬리", tag: "cat ears, cat tail" },
         { ko: "흑표범 귀 & 꼬리", tag: "black panther ears, panther tail" },
@@ -592,7 +1833,6 @@ const DB = {
         { ko: "사막여우 귀 & 꼬리", tag: "fennec fox ears, fennec tail" },
         { ko: "너구리 귀 & 꼬리", tag: "raccoon ears, raccoon tail" },
         { ko: "붉은 판다 귀 & 꼬리", tag: "red panda ears, red panda tail" },
-
         { ko: "토끼 귀 & 꼬리", tag: "rabbit ears, rabbit tail" },
         { ko: "쥐 귀 & 꼬리", tag: "mouse ears, mouse tail" },
         { ko: "다람쥐 귀 & 꼬리", tag: "squirrel ears, squirrel tail" },
@@ -606,7 +1846,6 @@ const DB = {
         { ko: "말 귀 & 꼬리", tag: "horse ears, horse tail" },
         { ko: "사슴 뿔 & 꼬리", tag: "antlers, deer tail" },
         { ko: "박쥐 귀 & 날개", tag: "bat ears, bat wings" },
-
         { ko: "새 날개 & 깃털 귀", tag: "bird wings, feathered wings, bird ears" },
         { ko: "까마귀 날개 & 깃털", tag: "crow wings, black feathers" },
         { ko: "백조 날개 & 깃털", tag: "swan wings, white feathers" },
@@ -615,7 +1854,6 @@ const DB = {
         { ko: "상어 지느러미 & 꼬리", tag: "shark fin, shark tail" },
         { ko: "인어 꼬리", tag: "mermaid tail" },
         { ko: "문어 촉수", tag: "tentacles, octopus tentacles" },
-
         { ko: "치타 귀 & 꼬리", tag: "cheetah ears, cheetah tail, spotted" },
         { ko: "스라소니 귀 & 꼬리", tag: "lynx ears, ear tufts, bobtail" },
         { ko: "하이에나 귀 & 갈기", tag: "hyena ears, hyena tail" },
@@ -657,9 +1895,132 @@ const DB = {
         { ko: "가오리 날개 지느러미", tag: "manta ray wings, stingray tail" },
         { ko: "해마 꼬리 & 지느러미", tag: "seahorse tail, fin ears" },
         { ko: "금붕어 지느러미 꼬리", tag: "goldfish tail, flowing fins" },
-        { ko: "장어 / 곰치 꼬리", tag: "eel tail, aquatic fins" }
+        { ko: "장어 / 곰치 꼬리", tag: "eel tail, aquatic fins" },
+        { ko: "두루미 날개 & 깃", tag: "crane wings, white feathers, red crest" },
+        { ko: "앵무새 깃털 & 날개", tag: "parrot wings, colorful feathers" },
+        { ko: "제비 꼬리 & 날개", tag: "swallow wings, forked tail" },
+        { ko: "나비 날개 & 더듬이", tag: "butterfly wings, antennae" },
+        { ko: "올빼미 깃털 귀", tag: "owl ears, feather ears" },
+        { ko: "작은 뿔 + 고양이 귀", tag: "cat ears, small horns" },
+        { ko: "용 뿔 & 꼬리", tag: "dragon horns, dragon tail" },
+        { ko: "여우 귀 & 아홉 꼬리", tag: "fox ears, multiple tails, kitsune" },
+        { ko: "토끼 귀 + 솜 꼬리", tag: "rabbit ears, fluffy tail" },
+        { ko: "늑대 귀 + 긴 꼬리", tag: "wolf ears, long tail, fur trim" },
+        { ko: "사슴 귀 & 작은 뿔", tag: "deer ears, antlers" },
+        { ko: "고양이 귀 + 두 갈래 꼬리", tag: "cat ears, multiple tails, nekomata" },
+        { ko: "양 귀 & 곱슬 뿔", tag: "sheep ears, curled horns" },
+        { ko: "낙타 귀 & 꼬리", tag: "camel ears, tail" },
+        { ko: "블랙캣 귀 & 꼬리", tag: "black cat ears, black cat tail" },
+        { ko: "샴 고양이 귀", tag: "cat ears, siamese cat tail" },
+        { ko: "삼색 고양이 귀 & 꼬리", tag: "calico cat ears, cat tail" },
+        { ko: "너구리 귀 + 둥근 꼬리", tag: "tanuki ears, raccoon tail" },
+        { ko: "북극여우 귀 & 꼬리", tag: "arctic fox ears, white fox tail" },
+        { ko: "눈표범 귀 & 꼬리", tag: "snow leopard ears, long tail" },
+        { ko: "하이에나 갈기", tag: "hyena ears, hyena tail, mane" },
+        { ko: "박쥐 날개 + 뿔", tag: "bat wings, small horns, pointy ears" },
+        { ko: "나방 날개 + 더듬이", tag: "moth wings, antennae" },
+        { ko: "사슴 뿔 + 꽃 장식", tag: "antlers, deer ears, flowers on antlers" },
+        { ko: "곰 귀 + 짧은 꼬리", tag: "bear ears, short tail" },
+        { ko: "흰토끼 귀 + 솜 꼬리", tag: "white rabbit ears, fluffy tail" },
+        { ko: "쥐 귀 & 가는 꼬리", tag: "mouse ears, thin tail" },
+        { ko: "오리 날개 + 꼬리깃", tag: "duck wings, tail feathers" },
+        { ko: "공작 꼬리 + 깃털 귀", tag: "peacock feathers, feathered tail" },
+        { ko: "뱀 눈 + 혀", tag: "snake pupils, forked tongue, scales" },
+        { ko: "도마뱀 꼬리 + 비늘", tag: "lizard tail, scales" },
+        { ko: "해마 지느러미 꼬리", tag: "seahorse tail, fins" },
+        { ko: "가오리 지느러미 + 꼬리", tag: "stingray tail, fin ears" },
+        { ko: "백조 날개", tag: "swan wings, white wings" },
+        { ko: "올빼미 얼굴 깃털 + 날개", tag: "owl ears, feathered wings" },
+        { ko: "갈매기 날개", tag: "seagull wings, white feathers" },
+        { ko: "독수리 눈 + 날개", tag: "eagle wings, hawk eyes" },
+        { ko: "고양이 귀 + 꼬리 (검정)", tag: "black cat ears, black cat tail" },
+        { ko: "고양이 귀 + 꼬리 (흰색)", tag: "white cat ears, white cat tail" },
+        { ko: "고양이 귀 + 꼬리 (삼색)", tag: "calico cat ears, calico cat tail" },
+        { ko: "고양이 귀 + 꼬리 (얼룩)", tag: "tabby cat ears, striped tail" },
+        { ko: "고양이 귀 + 꼬리 (회색)", tag: "grey cat ears, grey tail" },
+        { ko: "고양이 귀 + 꼬리 (주황)", tag: "orange cat ears, orange tail" },
+        { ko: "고양이 귀 + 꼬리 (샴)", tag: "siamese cat ears, dark tipped tail" },
+        { ko: "접힌 귀 고양이", tag: "scottish fold, folded cat ears, cat tail" },
+        { ko: "고양이 귀 + 수염", tag: "cat ears, whiskers, cat tail" },
+        { ko: "표범 귀 + 꼬리", tag: "leopard ears, spotted tail" },
+        { ko: "치타 귀 + 꼬리", tag: "cheetah ears, spotted tail" },
+        { ko: "호랑이 귀 + 꼬리", tag: "tiger ears, striped tail" },
+        { ko: "사자 귀 + 갈기", tag: "lion ears, mane, tufted tail" },
+        { ko: "흑표범 귀 + 꼬리", tag: "black panther ears, black tail" },
+        { ko: "스라소니 귀 (털 끝)", tag: "lynx ears, tufted ears, short tail" },
+        { ko: "늑대 귀 + 꼬리", tag: "wolf ears, wolf tail" },
+        { ko: "회색 늑대 귀 + 꼬리", tag: "grey wolf ears, fluffy tail" },
+        { ko: "흰 늑대 귀 + 꼬리", tag: "white wolf ears, white tail" },
+        { ko: "검은 늑대 귀 + 꼬리", tag: "black wolf ears, black tail" },
+        { ko: "개 귀 + 꼬리", tag: "dog ears, dog tail" },
+        { ko: "접힌 개 귀", tag: "floppy ears, dog tail" },
+        { ko: "시바견 귀 + 꼬리", tag: "shiba inu ears, curled tail" },
+        { ko: "허스키 귀 + 꼬리", tag: "husky ears, fluffy tail" },
+        { ko: "골든 리트리버 귀 + 꼬리", tag: "golden retriever ears, feathered tail" },
+        { ko: "여우 귀 + 꼬리", tag: "fox ears, fox tail" },
+        { ko: "붉은 여우 귀 + 꼬리", tag: "red fox ears, fluffy tail" },
+        { ko: "은여우 귀 + 꼬리", tag: "silver fox ears, silver tail" },
+        { ko: "흰 여우 귀 + 꼬리", tag: "white fox ears, white tail" },
+        { ko: "구미호", tag: "kitsune, multiple tails, fox ears" },
+        { ko: "사막여우 귀", tag: "fennec fox ears, large ears" },
+        { ko: "너구리 귀 + 꼬리", tag: "tanuki ears, raccoon tail" },
+        { ko: "라쿤 귀 + 줄무늬 꼬리", tag: "raccoon ears, ringed tail" },
+        { ko: "토끼 귀 (서있는)", tag: "rabbit ears, bunny tail" },
+        { ko: "토끼 귀 (처진)", tag: "lop ears, rabbit tail" },
+        { ko: "흰 토끼 귀", tag: "white rabbit ears, fluffy tail" },
+        { ko: "회색 토끼 귀", tag: "grey rabbit ears" },
+        { ko: "쥐 귀 + 꼬리", tag: "mouse ears, mouse tail" },
+        { ko: "다람쥐 귀 + 꼬리", tag: "squirrel ears, large fluffy tail" },
+        { ko: "햄스터 귀", tag: "hamster ears, round ears" },
+        { ko: "고슴도치 가시", tag: "hedgehog ears, spiked hair" },
+        { ko: "곰 귀 + 꼬리", tag: "bear ears, bear tail" },
+        { ko: "판다 귀", tag: "panda ears, black and white" },
+        { ko: "북극곰 귀", tag: "polar bear ears, white fur" },
+        { ko: "사슴 뿔 + 귀", tag: "antlers, deer ears, deer tail" },
+        { ko: "순록 뿔", tag: "reindeer antlers, antlers" },
+        { ko: "산양 뿔 + 귀", tag: "goat horns, goat ears" },
+        { ko: "양 뿔 + 곱슬머리", tag: "sheep horns, sheep ears, curly hair" },
+        { ko: "소 뿔 + 귀", tag: "cow ears, cow horns, cow tail" },
+        { ko: "말 귀 + 꼬리", tag: "horse ears, horse tail" },
+        { ko: "유니콘 뿔", tag: "unicorn horn, horse ears, long tail" },
+        { ko: "당나귀 귀", tag: "donkey ears, long ears" },
+        { ko: "돼지 귀 + 꼬리", tag: "pig ears, curly tail" },
+        { ko: "하이에나 귀", tag: "hyena ears, spotted tail" },
+        { ko: "박쥐 귀 + 날개", tag: "bat ears, bat wings" },
+        { ko: "올빼미 깃 귀 + 날개", tag: "owl ears, feathered wings" },
+        { ko: "독수리 날개", tag: "eagle wings, brown feathers" },
+        { ko: "매 날개", tag: "falcon wings, feathered tail" },
+        { ko: "까마귀 날개", tag: "crow wings, black feathers" },
+        { ko: "백조 날개", tag: "swan wings, white feathers" },
+        { ko: "공작 꼬리 깃", tag: "peacock feathers, tail feathers" },
+        { ko: "앵무새 깃", tag: "parrot wings, colorful feathers" },
+        { ko: "참새 날개", tag: "sparrow wings, small wings" },
+        { ko: "닭 볏", tag: "rooster comb, feathers" },
+        { ko: "오리 날개", tag: "duck wings, short tail" },
+        { ko: "뱀 눈 + 혀", tag: "snake eyes, forked tongue" },
+        { ko: "뱀 꼬리", tag: "snake tail, lamia" },
+        { ko: "도마뱀 꼬리", tag: "lizard tail, scales" },
+        { ko: "악어 꼬리 + 비늘", tag: "crocodile tail, scales" },
+        { ko: "용 뿔 + 꼬리", tag: "dragon horns, dragon tail" },
+        { ko: "용 날개 + 비늘", tag: "dragon wings, scales, dragon tail" },
+        { ko: "공룡 꼬리", tag: "dinosaur tail, scales" },
+        { ko: "인어 귀 지느러미", tag: "fish tail, fin ears" },
+        { ko: "상어 이빨 + 꼬리", tag: "shark tail, sharp teeth" },
+        { ko: "물고기 지느러미", tag: "fins, fish scales" },
+        { ko: "거북 등껍질", tag: "turtle shell, green skin" },
+        { ko: "문어 촉수", tag: "octopus tentacles" },
+        { ko: "해파리 머리카락", tag: "jellyfish hair, translucent" },
+        { ko: "달팽이 더듬이", tag: "snail antennae" },
+        { ko: "나비 날개 + 더듬이", tag: "butterfly wings, antennae" },
+        { ko: "나방 날개 + 더듬이", tag: "moth wings, antennae, fluffy" },
+        { ko: "잠자리 날개", tag: "dragonfly wings, transparent wings" },
+        { ko: "벌 날개 + 더듬이", tag: "bee wings, antennae, fuzzy" },
+        { ko: "무당벌레 날개", tag: "ladybug wings, red wings" },
+        { ko: "전갈 꼬리", tag: "scorpion tail" },
+        { ko: "거미 다리", tag: "spider legs, extra eyes" }
     ],
 
+    // ---- 인외 종족/컨셉 ----
     nonhuman: [
         { ko: "엘프 귀", tag: "pointy ears, elf" },
         { ko: "하프 엘프", tag: "half-elf, pointy ears" },
@@ -667,14 +2028,12 @@ const DB = {
         { ko: "나비 요정", tag: "butterfly wings, antennae, fairy" },
         { ko: "물의 정령", tag: "water spirit, translucent, aquatic, fins" },
         { ko: "불의 정령", tag: "fire spirit, flaming hair, embers" },
-
         { ko: "천사", tag: "halo, angel wings, white wings" },
         { ko: "치천사 (다중 날개·눈)", tag: "seraphim, multiple wings, biblically accurate angel" },
         { ko: "타락천사", tag: "fallen angel, black wings, broken halo" },
         { ko: "악마", tag: "demon horns, demon tail, demon wings" },
-        { ko: "서큐버스 / 인큐버스", tag: "succubus, demon horns, heart-tipped tail, bat wings" },
+        { ko: "서큐버스 / 인큐버스", tag: "succubus, demon horns, heart-tipped tail, bat wings", adult: true },
         { ko: "발키리", tag: "valkyrie, winged headwear, feathered wings" },
-
         { ko: "흡혈귀", tag: "vampire, fangs, pale skin" },
         { ko: "유령 / 고스트", tag: "ghost, translucent, floating, will-o'-the-wisp" },
         { ko: "강시", tag: "jiangshi, ofuda on forehead, pale skin" },
@@ -684,7 +2043,6 @@ const DB = {
         { ko: "구체관절 인형", tag: "ball-jointed doll, doll joints, porcelain skin" },
         { ko: "마리오네트", tag: "marionette, strings, doll joints" },
         { ko: "해골 / 리치", tag: "skeleton, skull, skeletal parts" },
-
         { ko: "오니", tag: "oni, oni horns, fangs" },
         { ko: "외뿔 오니", tag: "single horn, oni, fangs" },
         { ko: "텐구", tag: "tengu, black wings, crow wings" },
@@ -703,7 +2061,6 @@ const DB = {
         { ko: "켄타우로스", tag: "centaur, horse body" },
         { ko: "오크 / 트롤", tag: "orc, tusks, pointy ears" },
         { ko: "고블린", tag: "goblin, large pointy ears" },
-
         { ko: "사이클롭스 (외눈)", tag: "cyclops, one-eyed, single eye" },
         { ko: "다중 눈 (제3의 눈)", tag: "third eye, extra eyes, multiple eyes" },
         { ko: "다중 팔", tag: "multiple arms, four arms, extra arms" },
@@ -761,9 +2118,166 @@ const DB = {
         { ko: "거울 / 유리 파편 인간", tag: "shattered glass body, mirror fragments, reflective" },
         { ko: "잉크 / 수묵화 인간", tag: "ink body, dripping black ink, painterly silhouette" },
         { ko: "빛의 실루엣 (발광체)", tag: "light being, glowing white silhouette, blinding aura" },
-        { ko: "어비스 / 심연 크리처", tag: "void creature, pitch black limbs, multiple glowing eyes" }
+        { ko: "어비스 / 심연 크리처", tag: "void creature, pitch black limbs, multiple glowing eyes" },
+        { ko: "요괴 (카파)", tag: "kappa, plate on head, green skin" },
+        { ko: "츠쿠모가미 (물건 요괴)", tag: "tsukumogami, object spirit" },
+        { ko: "유령 소녀 (투명)", tag: "ghost, translucent, floating" },
+        { ko: "광대 인형 (피에로)", tag: "harlequin, jester, face paint" },
+        { ko: "정령 (식물)", tag: "plant girl, leaf hair, flowers on head" },
+        { ko: "야수화 (반수)", tag: "beast, claws, fangs, fur" },
+        { ko: "우주 고래 인간", tag: "space whale, galaxy skin" },
+        { ko: "사신의 하인", tag: "grim reaper, scythe, black cloak" },
+        { ko: "지옥의 문지기", tag: "demon, chains, horns, glowing eyes" },
+        { ko: "구름 요정", tag: "cloud fairy, white hair, floating" },
+        { ko: "눈의 여왕", tag: "snow queen, ice crown, pale skin, frost" },
+        { ko: "불새", tag: "phoenix, flame wings, orange feathers" },
+        { ko: "뇌우 정령", tag: "thunder spirit, lightning, glowing eyes" },
+        { ko: "호박 등불 요괴", tag: "jack-o'-lantern, halloween, pumpkin" },
+        { ko: "정령 (바람)", tag: "wind spirit, floating hair, translucent clothes" },
+        { ko: "정령 (땅)", tag: "earth spirit, rock fragments, moss, flowers" },
+        { ko: "정령 (빛)", tag: "light spirit, glowing, halo, white aura" },
+        { ko: "정령 (어둠)", tag: "dark spirit, shadow, glowing red eyes, black aura" },
+        { ko: "인어", tag: "mermaid, fins, scales, seashell" },
+        { ko: "세이렌", tag: "siren, fins, pearls, singing" },
+        { ko: "늑대인간", tag: "werewolf, wolf ears, claws, fangs, fur" },
+        { ko: "고양이 수인 (완전 변이)", tag: "catgirl, fur, paw pads, cat tail, cat ears" },
+        { ko: "마녀", tag: "witch, witch hat, black cloak, broom" },
+        { ko: "마법사 제자", tag: "apprentice wizard, robe, star staff, hat" },
+        { ko: "흡혈귀 군주", tag: "vampire, red eyes, pale skin, fangs, gothic" },
+        { ko: "신관 (성스러운)", tag: "priest, holy symbol, white robes, halo" },
+        { ko: "수호 정령", tag: "guardian spirit, shimmering aura, floating particles" },
+        { ko: "목석 정령 (나무)", tag: "tree spirit, bark skin, leaves, branches in hair" },
+        { ko: "눈사람 요정", tag: "snow fairy, white hair, snowflakes, ice" },
+        { ko: "재의 존재", tag: "ash person, grey skin, embers, smoke" },
+        { ko: "노을의 화신", tag: "sunset avatar, orange glow, gradient hair" },
+        { ko: "밤의 여왕", tag: "queen of night, starry cloak, moon crown" },
+        { ko: "호수의 정령", tag: "lake spirit, water hair, ripples, aquatic" },
+        { ko: "거울 속 존재", tag: "mirror being, reflective, shattered glass, symmetrical" },
+        { ko: "그림자 시종", tag: "shadow servant, silhouette, red eyes" },
+        { ko: "계절의 정령 (봄)", tag: "spring spirit, flower crown, petals, green dress" },
+        { ko: "계절의 정령 (겨울)", tag: "winter spirit, ice crystals, white coat, frost" },
+        { ko: "종이 정령", tag: "paper spirit, origami, paper cranes" },
+        { ko: "램프의 정령", tag: "genie, floating, golden jewelry, magic lamp" },
+        { ko: "정원의 요정", tag: "garden fairy, wings, flowers, leaf dress" },
+        { ko: "서리 거인", tag: "frost giant, tall, ice horns, pale blue skin" },
+        { ko: "엘프", tag: "elf, pointy ears, long ears" },
+        { ko: "하이 엘프", tag: "high elf, pointy ears, tall, elegant" },
+        { ko: "다크 엘프", tag: "dark elf, pointy ears, dark skin, white hair" },
+        { ko: "숲 엘프", tag: "wood elf, pointy ears, leaves, bow" },
+        { ko: "하프 엘프", tag: "half-elf, slightly pointy ears" },
+        { ko: "드워프", tag: "dwarf, short, beard, stocky" },
+        { ko: "호빗", tag: "halfling, short, barefoot, curly hair" },
+        { ko: "노움", tag: "gnome, small, pointed hat" },
+        { ko: "오크", tag: "orc, green skin, tusks, muscular" },
+        { ko: "하프 오크", tag: "half-orc, tusks, muscular, green skin" },
+        { ko: "고블린", tag: "goblin, green skin, pointy ears, big nose" },
+        { ko: "트롤", tag: "troll, large, grey skin, tusks" },
+        { ko: "오우거", tag: "ogre, large, muscular, tusks" },
+        { ko: "거인", tag: "giant, very tall, muscular" },
+        { ko: "악마", tag: "demon, horns, demon tail, red eyes" },
+        { ko: "악마 (붉은 피부)", tag: "demon, red skin, horns, tail" },
+        { ko: "서큐버스", tag: "succubus, horns, wings, tail", adult: true },
+        { ko: "인큐버스", tag: "incubus, horns, wings, tail" },
+        { ko: "마왕", tag: "demon lord, horns, cape, dark aura" },
+        { ko: "마족 귀족", tag: "demon noble, horns, pointed ears, elegant" },
+        { ko: "타락한 천사", tag: "fallen angel, black wings, halo, broken halo" },
+        { ko: "천사", tag: "angel, white wings, halo" },
+        { ko: "대천사", tag: "archangel, many wings, halo, glowing" },
+        { ko: "작은 천사", tag: "cherub, small wings, halo" },
+        { ko: "사신", tag: "grim reaper, black robe, scythe, skull" },
+        { ko: "죽음의 여신", tag: "goddess of death, black dress, skull, pale" },
+        { ko: "저승사자", tag: "reaper, black hat, black suit, pale" },
+        { ko: "유령", tag: "ghost, translucent, floating, pale" },
+        { ko: "원혼", tag: "vengeful spirit, long black hair, white dress, pale" },
+        { ko: "좀비", tag: "zombie, pale skin, stitches, torn clothes" },
+        { ko: "강시", tag: "jiangshi, talisman, qing dynasty outfit, pale" },
+        { ko: "미라", tag: "mummy, bandages, ancient" },
+        { ko: "리치", tag: "lich, skull, dark robe, glowing eyes" },
+        { ko: "해골 전사", tag: "skeleton, bones, armor" },
+        { ko: "뱀파이어", tag: "vampire, fangs, red eyes, pale skin" },
+        { ko: "뱀파이어 귀족", tag: "vampire, noble, cape, fangs, red eyes" },
+        { ko: "늑대인간", tag: "werewolf, wolf ears, claws, fangs" },
+        { ko: "수인 (완전 수인형)", tag: "furry, animal ears, fur, tail, snout" },
+        { ko: "구미호", tag: "kumiho, nine tails, fox ears, fox fire" },
+        { ko: "설녀", tag: "yuki-onna, white kimono, pale skin, snow" },
+        { ko: "오니", tag: "oni, horns, red skin, tusks" },
+        { ko: "요괴", tag: "yokai, strange, ghostly flames" },
+        { ko: "텐구", tag: "tengu, long nose, red face, feather fan, wings" },
+        { ko: "갓파", tag: "kappa, green skin, water plate, shell" },
+        { ko: "여우 요괴", tag: "kitsune, fox ears, fox fire, shrine" },
+        { ko: "너구리 요괴", tag: "bakeneko, tanuki, transformation, leaf" },
+        { ko: "시키가미", tag: "shikigami, paper, talisman, floating" },
+        { ko: "츠쿠모가미", tag: "tsukumogami, living object, possessed tool" },
+        { ko: "인형 (구체관절)", tag: "doll joints, ball-jointed doll, porcelain skin" },
+        { ko: "자동인형", tag: "automaton, clockwork, mechanical joints" },
+        { ko: "안드로이드", tag: "android, mechanical joints, panels, glowing eyes" },
+        { ko: "사이보그", tag: "cyborg, mechanical arm, cybernetics, implants" },
+        { ko: "로봇 소녀", tag: "robot girl, joints, mechanical parts" },
+        { ko: "골렘", tag: "golem, stone body, glowing runes" },
+        { ko: "슬라임", tag: "slime girl, translucent, gel body, blue" },
+        { ko: "정령", tag: "spirit, floating, glowing, ethereal" },
+        { ko: "불의 정령", tag: "fire spirit, flames, ember, orange glow" },
+        { ko: "물의 정령", tag: "water spirit, water, droplets, aquatic" },
+        { ko: "바람의 정령", tag: "wind spirit, floating hair, swirling wind" },
+        { ko: "땅의 정령", tag: "earth spirit, rocks, moss, flowers" },
+        { ko: "번개 정령", tag: "lightning spirit, electricity, sparks, glowing" },
+        { ko: "얼음 정령", tag: "ice spirit, ice crystals, frost, pale blue" },
+        { ko: "빛의 정령", tag: "light spirit, glowing, halo, white aura" },
+        { ko: "어둠의 정령", tag: "dark spirit, shadow, red eyes, black aura" },
+        { ko: "나무 정령", tag: "dryad, leaves, bark, vines, flowers" },
+        { ko: "꽃 정령", tag: "flower fairy, petals, vines, small wings" },
+        { ko: "요정", tag: "fairy, small wings, glowing, tiny" },
+        { ko: "빛나는 요정", tag: "fairy, glowing wings, sparkling dust" },
+        { ko: "숲의 요정", tag: "forest fairy, leaves, wings, moss" },
+        { ko: "세이렌", tag: "siren, fins, singing, pearls" },
+        { ko: "심해 괴물 소녀", tag: "deep sea, bioluminescent, tentacles, dark skin" },
+        { ko: "해파리 소녀", tag: "jellyfish girl, translucent, glowing, tentacles" },
+        { ko: "드래곤 소녀", tag: "dragon girl, dragon horns, scales, dragon tail" },
+        { ko: "용인", tag: "dragonborn, scales, horns, tail" },
+        { ko: "리자드맨", tag: "lizardfolk, scales, tail, reptile eyes" },
+        { ko: "뱀 인간", tag: "lamia, snake lower body, scales" },
+        { ko: "거미 인간", tag: "arachne, spider legs, many eyes" },
+        { ko: "켄타우로스", tag: "centaur, horse body, humanoid upper body" },
+        { ko: "파우누스", tag: "faun, goat legs, horns, pointed ears" },
+        { ko: "하피", tag: "harpy, wings for arms, talons, feathers" },
+        { ko: "인조 천사", tag: "artificial angel, mechanical wings, halo, cybernetic" },
+        { ko: "마녀", tag: "witch, witch hat, magic, broom" },
+        { ko: "마법사", tag: "mage, robes, staff, magic circle" },
+        { ko: "저주받은 존재", tag: "cursed, dark markings, glowing eyes, chains" },
+        { ko: "신", tag: "god, glowing, halo, ethereal, divine" },
+        { ko: "여신", tag: "goddess, glowing, halo, white dress, divine" },
+        { ko: "신수", tag: "divine beast, glowing, mythical creature" },
+        { ko: "불사조", tag: "phoenix, flames, feathered wings, fire" },
+        { ko: "봉황", tag: "fenghuang, bird wings, colorful feathers" },
+        { ko: "기린", tag: "qilin, horns, scales, gold" },
+        { ko: "용왕", tag: "dragon king, crown, scales, robes" },
+        { ko: "별의 아이", tag: "star child, glowing eyes, galaxy hair, constellation" },
+        { ko: "달의 정령", tag: "moon spirit, crescent moon, silver hair, glowing" },
+        { ko: "태양의 화신", tag: "sun avatar, golden glow, flames, halo" },
+        { ko: "밤하늘의 존재", tag: "night sky, starry hair, galaxy, constellation" },
+        { ko: "그림자 존재", tag: "shadow being, black silhouette, red eyes" },
+        { ko: "거울 존재", tag: "mirror being, reflective, shattered glass" },
+        { ko: "이형의 존재", tag: "eldritch, tentacles, many eyes, strange" },
+        { ko: "공허의 존재", tag: "void, black hole, dark energy, empty" },
+        { ko: "시간의 존재", tag: "time, clock motif, hourglass, gears" },
+        { ko: "꿈의 존재", tag: "dream spirit, floating, pastel, clouds" },
+        { ko: "악몽의 존재", tag: "nightmare, dark mist, red eyes, claws" },
+        { ko: "인형술사", tag: "puppet master, strings, marionette" },
+        { ko: "허수아비", tag: "scarecrow, straw, patches, stitched" },
+        { ko: "호박 머리", tag: "pumpkin head, jack-o'-lantern, scarecrow" },
+        { ko: "눈사람", tag: "snowman, snow body, carrot nose" },
+        { ko: "설인", tag: "yeti, white fur, large, ice" },
+        { ko: "버섯 요정", tag: "mushroom girl, mushroom hat, spores, forest" },
+        { ko: "식물 소녀", tag: "plant girl, vines, leaves, flowers" },
+        { ko: "이끼 정령", tag: "moss spirit, green, forest, small" },
+        { ko: "돌 정령", tag: "stone spirit, rock skin, cracks, glowing" },
+        { ko: "보석 인간", tag: "crystal person, gem skin, translucent, glowing" },
+        { ko: "금속 인간", tag: "metal skin, silver, reflective, mechanical" },
+        { ko: "유리 인간", tag: "glass body, transparent, fragile, cracks" },
+        { ko: "도자기 인형", tag: "porcelain doll, cracked skin, doll joints" }
     ],
 
+    // ---- 여성 의상 세트 ----
     outfitSetFemale: [
         { ko: "프레피 교복", tag: "school uniform, blazer, pleated skirt, collared shirt, ribbon" },
         { ko: "세라복", tag: "seifuku, sailor collar, pleated skirt" },
@@ -773,7 +2287,6 @@ const DB = {
         { ko: "마법학교 로브", tag: "wizard school uniform, robe, emblem badge, scarf" },
         { ko: "테니스 룩", tag: "tennis outfit, polo shirt, pleated sports skirt, visor cap" },
         { ko: "치어리더 복", tag: "cheerleader uniform, pleated skirt, cropped top, pom-poms" },
-
         { ko: "오버핏 후드 & 카고", tag: "oversized hoodie, cargo pants, sneakers" },
         { ko: "니트 & 미니스커트", tag: "knit sweater, miniskirt, knee-high socks" },
         { ko: "크롭탑 & 청바지", tag: "crop top, high-waist denim jeans, belt" },
@@ -785,21 +2298,19 @@ const DB = {
         { ko: "아웃도어 / 등산복", tag: "outdoor clothing, puffer jacket, hiking pants, backpack" },
         { ko: "겨울 코트 & 목도리", tag: "wool coat, scarf, turtleneck sweater, winter fashion" },
         { ko: "한겨울 롱패딩", tag: "long padded jacket, winter scarf, beanie, cold weather" },
-        { ko: "비키니 & 시스루 가운", tag: "bikini, sheer cover-up, summer beachwear, sun hat" },
+        { ko: "비키니 & 시스루 가운", tag: "bikini, sheer cover-up, summer beachwear, sun hat", adult: true },
         { ko: "여름 선드레스", tag: "sun dress, floral pattern, straw hat, sandals" },
         { ko: "루즈핏 홈웨어", tag: "loungewear, loose t-shirt, sweatpants, barefoot" },
-        { ko: "슬립 나이트웨어", tag: "nightwear, slip dress, lace trim, cozy pajamas" },
+        { ko: "슬립 나이트웨어", tag: "nightwear, slip dress, lace trim, cozy pajamas", adult: true },
         { ko: "동물 파자마 (키구루미)", tag: "animal pajamas, kigurumi, cat hoodie, fluffy" },
-
         { ko: "고딕 로리타", tag: "gothic lolita, frilled dress, lace trim, choker" },
         { ko: "스위트 로리타", tag: "sweet lolita, pastel dress, frills, apron" },
         { ko: "클래식 메이드", tag: "maid apron, maid dress, frilled headpiece" },
         { ko: "사이버 메이드", tag: "cyber maid, futuristic maid dress, glowing trim, apron" },
         { ko: "아이돌 무대의상", tag: "idol stage outfit, flashy dress, frills, ribbon, microphone" },
         { ko: "록스타 패션", tag: "rockstar fashion, ripped jeans, studded jacket, electric guitar" },
-        { ko: "서커스 곡예사", tag: "circus acrobat, colorful leotard, ruffled collar, top hat" },
+        { ko: "서커스 곡예사", tag: "circus acrobat, colorful leotard, ruffled collar, top hat", adult: true },
         { ko: "지하돌 다크 룩", tag: "underground idol, dark stage outfit, garter belts, ribbons" },
-
         { ko: "팔라딘 갑옷", tag: "plate armor, ornate armor, cape, gauntlets, holy knight" },
         { ko: "발키리 갑옷", tag: "valkyrie armor, winged helmet, metal breastplate, cape" },
         { ko: "마법소녀 복장", tag: "magical girl, magical dress, frills, bow, magical wand" },
@@ -817,11 +2328,10 @@ const DB = {
         { ko: "해적 선장 코트", tag: "pirate captain coat, tricorn hat, pirate shirt, boots" },
         { ko: "고스트 브라이드", tag: "ghost bride, tattered wedding dress, veil, withered bouquet" },
         { ko: "뱀파이어 고딕 드레스", tag: "vampire queen, ornate gothic dress, high collar, corset" },
-        { ko: "서큐버스 드레스", tag: "succubus dress, tight red dress, cutout, heart motifs" },
+        { ko: "서큐버스 드레스", tag: "succubus dress, tight red dress, cutout, heart motifs", adult: true },
         { ko: "천상의 여신 로브", tag: "goddess dress, toga, white flowing robe, gold accessories" },
         { ko: "요정 여왕 드레스", tag: "fairy queen, dress made of petals and leaves, glowing crown" },
         { ko: "머메이드 비즈 룩", tag: "mermaid aesthetic, pearl-encrusted top, fish scale pattern skirt" },
-
         { ko: "기모노 / 유카타", tag: "kimono, wide sleeves, obi sash, floral print" },
         { ko: "온천 유카타", tag: "onsen yukata, traditional Japanese robe, wooden geta sandals" },
         { ko: "치파오", tag: "cheongsam, qipao, slit skirt, hair bun" },
@@ -831,7 +2341,6 @@ const DB = {
         { ko: "인도 사리", tag: "traditional Indian sari, draped silk fabric, gold embroidery" },
         { ko: "플라멩코 드레스", tag: "flamenco dress, ruffled tiered skirt, rose in hair" },
         { ko: "오니 전통 복장", tag: "oni traditional outfit, tiger-skin pattern skirt, thick rope belt" },
-
         { ko: "오피스 팬츠 수트", tag: "tailored suit jacket, pants, dress shirt, office lady" },
         { ko: "오피스 스커트 정장", tag: "suit jacket, pencil skirt, blouse, stockings" },
         { ko: "마피아 핀스트라이프 수트", tag: "mafia boss, pinstripe suit, fedora hat, red tie, sharp dress" },
@@ -841,7 +2350,6 @@ const DB = {
         { ko: "스튜어디스 제복", tag: "airline stewardess uniform, neckscarf, blazer" },
         { ko: "사서 앤틱 룩", tag: "librarian outfit, cardigan, pleated skirt, round glasses" },
         { ko: "카페 바리스타", tag: "cafe barista uniform, striped apron, white shirt, neat skirt" },
-
         { ko: "테크웨어 스트릿", tag: "techwear, tactical jacket, straps, cargo pants, futuristic" },
         { ko: "사이버펑크 네온 룩", tag: "cyberpunk, glowing jacket, futuristic outfit, crop top" },
         { ko: "사이버 닌자 슈트", tag: "cyber ninja, futuristic bodysuit, glowing lines, face mask" },
@@ -880,7 +2388,6 @@ const DB = {
         { ko: "펜싱 유니폼", tag: "fencing uniform, white jacket, protective mask, padded pants" },
         { ko: "피크닉 체크 원피스", tag: "picnic dress, gingham pattern, sun hat, basket with fruits" },
         { ko: "안드로이드 메이드", tag: "android maid, mechanical joints visible, sleek maid uniform, glowing core" },
-
         { ko: "지뢰계 (지로케이) 룩", tag: "jirai kei, black and pink blouse, frills, platform shoes, ribbons" },
         { ko: "양산형 걸리쉬 룩", tag: "ryousangata, pastel blouse, tweed skirt, big ribbon, lace" },
         {
@@ -896,7 +2403,11 @@ const DB = {
         { ko: "다크 아카데미아", tag: "dark academia, tweed blazer, turtleneck, plaid trousers, vintage satchel" },
         { ko: "코티지코어 드레스", tag: "cottagecore, puff-sleeve linen dress, corset belt, woven basket" },
         { ko: "페어리 그런지", tag: "fairy grunge, tattered lace top, layered maxi skirt, distressed knit" },
-        { ko: "사이키델릭 레이브 룩", tag: "rave outfit, holographic crop top, neon fishnet, platform boots" },
+        {
+            ko: "사이키델릭 레이브 룩",
+            tag: "rave outfit, holographic crop top, neon fishnet, platform boots",
+            adult: true
+        },
         {
             ko: "하라주쿠 데코라 패션",
             tag: "decora kei, colorful layered clothes, countless hair clips, bright accessories"
@@ -904,8 +2415,12 @@ const DB = {
         { ko: "갸루 교복 (루즈삭스)", tag: "kogal, loose cardigan, short plaid skirt, loose socks, loafers" },
         { ko: "스카잔 양아치 룩", tag: "sukajan, embroidered souvenir jacket, sarashi chest wrap, baggy pants" },
         { ko: "모터사이클 라이더 룩", tag: "biker outfit, cropped leather jacket, racing pants, motorcycle helmet" },
-        { ko: "레이싱걸 코스튬", tag: "race queen, sleek bodysuit, jacket, high boots, checkered flag motif" },
-        { ko: "바니걸 코스튬", tag: "bunny girl, strapless leotard, rabbit ears, cuffs, pantyhose" },
+        {
+            ko: "레이싱걸 코스튬",
+            tag: "race queen, sleek bodysuit, jacket, high boots, checkered flag motif",
+            adult: true
+        },
+        { ko: "바니걸 코스튬", tag: "bunny girl, strapless leotard, rabbit ears, cuffs, pantyhose", adult: true },
         { ko: "카지노 딜러 복장", tag: "casino dealer, fitted waistcoat, bow tie, rolled-up sleeves, visor" },
         { ko: "마술사 연미복", tag: "stage magician, tailcoat, top hat, bow tie, white gloves, cape" },
         {
@@ -913,7 +2428,11 @@ const DB = {
             tag: "evening gown, off-shoulder velvet dress, opera gloves, diamond jewelry"
         },
         { ko: "웨딩 드레스", tag: "wedding dress, white lace gown, bridal veil, bouquet" },
-        { ko: "칵테일 파티 미니드레스", tag: "cocktail dress, satin slip dress, strappy heels, clutch bag" },
+        {
+            ko: "칵테일 파티 미니드레스",
+            tag: "cocktail dress, satin slip dress, strappy heels, clutch bag",
+            adult: true
+        },
         { ko: "로코코 궁정 드레스", tag: "rococo dress, pannier wide skirt, ornate bows, pastel silk, corset" },
         { ko: "르네상스 귀족 드레스", tag: "renaissance gown, square neckline, velvet sleeves, gold embroidery" },
         { ko: "고대 그리스 키톤", tag: "ancient Greek chiton, draped white fabric, golden laurel wreath, sandals" },
@@ -929,13 +2448,18 @@ const DB = {
         { ko: "바이킹 여전사 갑옷", tag: "viking shieldmaiden, chainmail, fur-trimmed cloak, leather bracers" },
         { ko: "서부 개척시대 카우걸", tag: "cowgirl outfit, cowboy hat, fringed suede vest, denim shorts, boots" },
         { ko: "1920년대 플래퍼 드레스", tag: "flapper dress, fringed beaded dress, feather headband, pearl strands" },
-        { ko: "1950년대 핀업 걸 룩", tag: "1950s pin-up, polka dot halterneck dress, flared skirt, headscarf" },
+        {
+            ko: "1950년대 핀업 걸 룩",
+            tag: "1950s pin-up, polka dot halterneck dress, flared skirt, headscarf",
+            adult: true
+        },
         { ko: "무협 협객 도복", tag: "wuxia martial artist, flowing hanfu robes, bracers, waist sash, sword" },
         { ko: "선녀 천의 무복", tag: "celestial maiden, flowing silk ribbons, translucent hanfu, hair ornaments" },
         { ko: "무녀복 (미코)", tag: "miko outfit, white kosode top, red hakama pants, hair ribbon" },
         {
             ko: "쿠노이치 닌자 복장",
-            tag: "kunoichi, sleeveless ninja tunic, fishnet armor, thigh-high bandages, scarf"
+            tag: "kunoichi, sleeveless ninja tunic, fishnet armor, thigh-high bandages, scarf",
+            adult: true
         },
         { ko: "사무라이 하카마 아머", tag: "female samurai, hakama pants, chest armor plate, katana at waist" },
         { ko: "음양사 카리기누", tag: "onmyoji outfit, traditional Japanese kariginu robe, eboshi hat, talismans" },
@@ -946,7 +2470,7 @@ const DB = {
             ko: "아이돌 치어 댄서 룩",
             tag: "k-pop stage outfit, asymmetrical crop top, pleated micro skirt, chain belt"
         },
-        { ko: "수영복 (학교 스쿨미즈)", tag: "school swimsuit, navy one-piece swimsuit, name tag" },
+        { ko: "수영복 (학교 스쿨미즈)", tag: "school swimsuit, navy one-piece swimsuit, name tag", adult: true },
         { ko: "래쉬가드 & 보드숏", tag: "rash guard, surf shorts, sporty beachwear" },
         { ko: "스쿠버 다이빙 웻슈트", tag: "wetsuit, diving suit, goggles on forehead, sleek neoprene" },
         { ko: "승마 기수 복장", tag: "equestrian outfit, tailored riding jacket, white breeches, tall riding boots" },
@@ -963,7 +2487,7 @@ const DB = {
         { ko: "기관사 / 역무원 제복", tag: "train conductor uniform, double-breasted coat, gold buttons, peaked cap" },
         { ko: "성가대 / 합창단 가운", tag: "choir robe, pleated ceremonial gown, white collar" },
         { ko: "졸업식 학사모 & 가운", tag: "graduation gown, mortarboard cap, tassel, holding diploma" },
-        { ko: "온천 타월 한 장", tag: "towel wrap, bath towel around body, damp hair, steam" },
+        { ko: "온천 타월 한 장", tag: "towel wrap, bath towel around body, damp hair, steam", adult: true },
         { ko: "남자친구 셔츠 (보이프렌드 핏)", tag: "boyfriend shirt, oversized white button-up shirt, bare legs" },
         { ko: "아방가르드 런웨이 드레스", tag: "avant-garde fashion, sculptural asymmetrical dress, metallic fabric" },
         { ko: "종말의 수녀 (전투 수녀)", tag: "battle nun, armored habit, slit skirt, rosary, tactical belt" },
@@ -981,7 +2505,11 @@ const DB = {
             tag: "y2k fashion, rhinestone baby tee, low-rise wide cargo jeans, chunky sneakers"
         },
         { ko: "사이키델릭 홀로그램 룩", tag: "psychedelic style, iridescent holographic crop top, metallic skirt" },
-        { ko: "페어리그런지 레이어드 룩", tag: "fairy grunge, distressed lace slip dress, knitted shrug, leg warmers" },
+        {
+            ko: "페어리그런지 레이어드 룩",
+            tag: "fairy grunge, distressed lace slip dress, knitted shrug, leg warmers",
+            adult: true
+        },
         { ko: "데코라 프릴 스트릿", tag: "decora kei, multicolored layered shirts, tutu skirt, hair clips overload" },
         {
             ko: "지뢰계 블랙 프릴 원피스",
@@ -996,27 +2524,43 @@ const DB = {
         { ko: "그런지 락스타 메쉬룩", tag: "grunge rock, distressed mesh top, band t-shirt, plaid skirt" },
         { ko: "보호시크 자수 가운", tag: "boho chic, embroidered long kaftan dress, fringe vest, layered necklaces" },
         { ko: "프렌치 시크 스트라이프", tag: "french chic, navy striped tee, cropped straight jeans, ballet flats" },
-        { ko: "어반 미니멀 슬립원피스", tag: "urban minimal, satin midi slip dress, minimalist blazer, mules" },
+        {
+            ko: "어반 미니멀 슬립원피스",
+            tag: "urban minimal, satin midi slip dress, minimalist blazer, mules",
+            adult: true
+        },
         { ko: "소프트 웜 패딩 점퍼", tag: "puffer jacket, soft pastel puffer coat, fleece sweatpants, beanie" },
         { ko: "포근한 모헤어 가디건", tag: "mohair cardigan, fluffy knit sweater, wool skirt, tights" },
         { ko: "벨벳 윈터 캐주얼", tag: "velvet tracksuit, plush hoodie, matching sweatpants, sneakers" },
         { ko: "테디베어 플리스 코트", tag: "teddy bear coat, oversized fluffy fleece jacket, turtleneck, boots" },
         { ko: "체크 패턴 블레이저", tag: "plaid blazer, turtleneck knit, straight slacks, loafers" },
         { ko: "트위드 자켓 & 스커트", tag: "tweed jacket, matching skirt, pearl buttons, classy chic" },
-        { ko: "언발란스 컷아웃 원피스", tag: "cutout dress, asymmetric shoulder design, fitted bodycon dress" },
-        { ko: "새틴 홀터넥 드레스", tag: "halterneck dress, glossy satin fabric, minimalist evening style" },
+        {
+            ko: "언발란스 컷아웃 원피스",
+            tag: "cutout dress, asymmetric shoulder design, fitted bodycon dress",
+            adult: true
+        },
+        {
+            ko: "새틴 홀터넥 드레스",
+            tag: "halterneck dress, glossy satin fabric, minimalist evening style",
+            adult: true
+        },
         { ko: "오프숄더 리브드 니트", tag: "off-shoulder ribbed sweater, denim mini skirt, knee boots" },
         { ko: "크롭 후드집업 셋업", tag: "cropped zip-up hoodie, high-waist sweat shorts, sporty sneakers" },
         { ko: "와이드 슬랙스 오피스룩", tag: "wide-leg slacks, tailored sleeveless top, minimalist belt" },
         { ko: "핀스트라이프 베스트 셋업", tag: "pinstripe waistcoat, matching trousers, smart formal look" },
-        { ko: "시스루 레이스 블라우스", tag: "sheer lace blouse, bralette underneath, high-waist denim" },
+        { ko: "시스루 레이스 블라우스", tag: "sheer lace blouse, bralette underneath, high-waist denim", adult: true },
         { ko: "새미오버핏 코튼 셔츠", tag: "cotton button-down shirt, rolled sleeves, bicycle shorts" },
         { ko: "플리츠 롱스커트 셋업", tag: "pleated midi skirt, matching loose knit top, cozy aesthetic" },
         { ko: "언발란스 캐스케이드 스커트", tag: "cascade skirt, asymmetrical hem dress, futuristic chic" },
         { ko: "메탈릭 실버 파티룩", tag: "metallic silver dress, shiny fabric, futuristic party style" },
         { ko: "페이턴트 레더 코트", tag: "patent leather trench coat, glossy finish, dark edgy fashion" },
         { ko: "스포티 테니스 스커트룩", tag: "tennis skirt, cropped athletic polo, white sneakers" },
-        { ko: "러블리 뷔스티에 원피ส", tag: "bustier dress, floral print layered over basic t-shirt, casual" },
+        {
+            ko: "러블리 뷔스티에 원피스",
+            tag: "bustier dress, floral print layered over basic t-shirt, casual",
+            adult: true
+        },
         { ko: "카라 플레어 미니원피스", tag: "collared flare mini dress, retro 60s mood, white boots" },
         { ko: "스트랩 크로스 바디 자켓", tag: "strappy techwear jacket, asymmetrical crop top, cargo pants" },
         { ko: "네온 컬러 포인트 스트릿", tag: "neon green accents, black windbreaker, joggers, sneakers" },
@@ -1036,9 +2580,540 @@ const DB = {
         { ko: "스트링 조거팬츠 힙합룩", tag: "string joggers, oversized graphic hoodie, bucket hat" },
         { ko: "리넨 서머 캐주얼 셋업", tag: "linen crop top, matching linen wide pants, summer vacation look" },
         { ko: "시폰 랩 미디 원피스", tag: "chiffon wrap dress, floral print, light summer breeze style" },
-        { ko: "어반 스트릿 후드 원피스", tag: "oversized hoodie dress, long socks, platform sneakers" }
+        { ko: "어반 스트릿 후드 원피스", tag: "oversized hoodie dress, long socks, platform sneakers" },
+        { ko: "체크 스커트 교복 + 카디건", tag: "school uniform, plaid skirt, cardigan, loose socks" },
+        { ko: "세일러복 + 겨울 코트", tag: "serafuku, duffle coat, scarf, pleated skirt" },
+        { ko: "교복 + 후드 겉옷", tag: "school uniform, hoodie, pleated skirt, bag" },
+        { ko: "체육복 + 반바지", tag: "gym uniform, gym shorts, ponytail" },
+        { ko: "무릎 아래 롱스커트 교복", tag: "school uniform, long skirt, cardigan, ribbon" },
+        { ko: "정장 블라우스 + 와이드 팬츠", tag: "blouse, wide-leg pants, belt, office lady" },
+        { ko: "스웨터 + 데님 스커트", tag: "sweater, denim skirt, knee socks, sneakers" },
+        { ko: "후드집업 + 레깅스", tag: "zip-up hoodie, leggings, sneakers, casual" },
+        { ko: "원피스 + 가디건", tag: "dress, cardigan, bag, casual" },
+        { ko: "셔츠 원피스", tag: "shirt dress, belt, sandals" },
+        { ko: "점프수트", tag: "jumpsuit, belt, sneakers" },
+        { ko: "트렌치코트 + 부츠", tag: "trench coat, boots, scarf" },
+        { ko: "패딩 코트 + 목도리", tag: "padded coat, scarf, earmuffs, mittens" },
+        { ko: "니트 원피스 + 롱부츠", tag: "knit dress, thigh boots, scarf" },
+        { ko: "레인코트", tag: "raincoat, yellow raincoat, boots, umbrella" },
+        { ko: "농구 유니폼", tag: "basketball uniform, jersey, shorts, sneakers" },
+        { ko: "테니스 스커트 룩", tag: "tennis outfit, tennis skirt, visor" },
+        { ko: "유도복", tag: "judo uniform, white gi, black belt" },
+        { ko: "검도 도복", tag: "kendo uniform, hakama, bogu" },
+        { ko: "궁도복", tag: "kyudo, yugake, hakama, bow" },
+        { ko: "승무원 제복", tag: "flight attendant uniform, neck scarf, pencil skirt" },
+        { ko: "사무라이 걸 갑옷", tag: "samurai armor, kabuto, katana, hakama" },
+        { ko: "마법사 로브 (별무늬)", tag: "wizard robe, star pattern, hat, staff" },
+        { ko: "약초학자 코트", tag: "herbalist, long coat, pouches, vials, hat" },
+        { ko: "기사 갑옷 + 망토", tag: "knight, plate armor, cape, gauntlets, sword" },
+        { ko: "용병 레더 아머", tag: "mercenary, leather armor, belts, bandages, boots" },
+        { ko: "성녀 로브", tag: "saint, white robe, gold trim, staff, headdress" },
+        { ko: "마도 기사단 제복", tag: "magic knight uniform, cape, emblem, gloves" },
+        { ko: "사냥꾼 코트 + 장화", tag: "hunter, long coat, boots, hood, bow" },
+        { ko: "집시 드레스", tag: "gypsy dress, layered skirt, coins, bangles, scarf" },
+        { ko: "요정 드레스", tag: "fairy dress, wings, flowers, short dress" },
+        { ko: "마녀 로브 + 빗자루", tag: "witch outfit, witch hat, cape, broom" },
+        { ko: "종군 의무관", tag: "medic uniform, red cross, armband, bag" },
+        { ko: "용사 장비", tag: "adventurer, light armor, cape, sword, belt" },
+        { ko: "승려복 (사찰)", tag: "buddhist monk robe, prayer beads, bald" },
+        { ko: "수녀 + 베일", tag: "nun, habit, veil, rosary" },
+        { ko: "사이버 스트릿 재킷", tag: "cyberpunk, glowing jacket, headphones, shorts" },
+        { ko: "우주 정비사 점프수트", tag: "space mechanic, jumpsuit, goggles, tools" },
+        { ko: "비행기 조종사 재킷", tag: "pilot jacket, aviator goggles, scarf, flight suit" },
+        { ko: "군장교 정복", tag: "military officer uniform, peaked cap, gloves, medals" },
+        { ko: "해군 세일러 제복", tag: "sailor uniform, navy, neckerchief, cap" },
+        { ko: "재즈 클럽 드레스", tag: "1920s dress, jazz club, feather boa, pearls" },
+        { ko: "한복 저고리 + 치마", tag: "hanbok, jeogori, chima, hair ornament" },
+        { ko: "당의 / 궁중 한복", tag: "court hanbok, ornate, gold embroidery, hairpiece" },
+        { ko: "차이나 드레스 + 단발", tag: "cheongsam, short hair, mandarin collar, embroidery" },
+        { ko: "히잡 + 롱 드레스", tag: "hijab, long dress, modest clothing" },
+        { ko: "스페인 전통 의상", tag: "spanish dress, lace mantilla, fan" },
+        { ko: "러시아 전통 의상", tag: "russian folk dress, kokoshnik, embroidery" },
+        { ko: "북유럽 전통 앞치마 드레스", tag: "dirndl, apron, braid, lace" },
+        { ko: "인디언 전통 의상", tag: "native american style, fringe dress, feathers, beads" },
+        { ko: "웨이트리스 유니폼", tag: "waitress, apron, name tag, tray" },
+        { ko: "서점 직원 앞치마", tag: "bookstore clerk, apron, cardigan, glasses" },
+        { ko: "미술관 큐레이터 정장", tag: "curator, blazer, skirt, clipboard, glasses" },
+        { ko: "꽃집 앞치마", tag: "florist, apron, flowers, rolled sleeves" },
+        { ko: "농장 작업복", tag: "farmer, overalls, straw hat, gloves, boots" },
+        { ko: "스키복", tag: "ski suit, ski goggles, beanie, gloves" },
+        { ko: "스노보드 룩", tag: "snowboard outfit, goggles, beanie, jacket" },
+        { ko: "세일러복 + 카디건 + 루즈삭스", tag: "serafuku, cardigan, loose socks, pleated skirt" },
+        { ko: "블레이저 교복 + 리본", tag: "school uniform, blazer, ribbon, plaid skirt" },
+        { ko: "교복 + 머플러 + 코트", tag: "school uniform, scarf, coat, black pantyhose" },
+        { ko: "여름 교복 + 반팔 블라우스", tag: "summer uniform, short sleeves, blouse, skirt" },
+        { ko: "체육복 + 저지", tag: "track jacket, sportswear, shorts" },
+        { ko: "수영부 스쿨 수영복 + 파카", tag: "school swimsuit, parka, wet hair, towel", adult: true },
+        { ko: "치어리더 유니폼", tag: "cheerleader, pom poms, pleated skirt, crop top" },
+        { ko: "농구부 유니폼", tag: "basketball uniform, jersey, headband" },
+        { ko: "배구부 유니폼 + 무릎보호대", tag: "volleyball uniform, knee pads, shorts" },
+        { ko: "축구 매니저 트레이닝복", tag: "track jacket, whistle, clipboard" },
+        { ko: "육상 유니폼", tag: "track uniform, running shoes, shorts, sports bra" },
+        { ko: "요가복", tag: "yoga pants, sports bra, hair tie" },
+        { ko: "발레 레오타드 + 레그워머", tag: "ballet, tutu, leg warmers, pointe shoes" },
+        { ko: "피겨 스케이팅 드레스", tag: "figure skating dress, ice skates, sparkle" },
+        { ko: "스키복", tag: "ski suit, goggles, beanie" },
+        { ko: "등산복 + 배낭", tag: "hiking outfit, backpack, windbreaker, boots" },
+        { ko: "캠핑 플리스 + 비니", tag: "fleece jacket, beanie, outdoors, cargo pants" },
+        { ko: "캐주얼 후드티 + 청바지", tag: "hoodie, jeans, sneakers" },
+        { ko: "오버사이즈 스웨트셔츠", tag: "oversized sweatshirt, shorts, bare legs" },
+        { ko: "니트 스웨터 + 체크 스커트", tag: "knit sweater, plaid skirt, tights" },
+        { ko: "터틀넥 + 롱스커트", tag: "turtleneck, long skirt, boots" },
+        { ko: "카디건 + 원피스", tag: "cardigan, sundress, bag" },
+        { ko: "셔츠 + 멜빵 스커트", tag: "shirt, suspender skirt, ribbon" },
+        { ko: "점퍼스커트 + 블라우스", tag: "pinafore dress, blouse, bow" },
+        { ko: "카페 앞치마 + 셔츠", tag: "apron, waitress, name tag" },
+        { ko: "메이드복 (클래식)", tag: "maid, maid headdress, apron, long dress" },
+        { ko: "메이드복 (빅토리안)", tag: "victorian maid, long sleeves, frills, apron" },
+        { ko: "집사 정장 (여성)", tag: "butler, tailcoat, white gloves, bow tie" },
+        { ko: "고딕 롤리타", tag: "gothic lolita, frills, black dress, headdress" },
+        { ko: "클래식 롤리타", tag: "classic lolita, frills, bonnet, petticoat" },
+        { ko: "스위트 롤리타", tag: "sweet lolita, pastel, bows, frills" },
+        { ko: "펑크 롤리타", tag: "punk lolita, chains, platform shoes, plaid" },
+        { ko: "펑크 재킷 + 체크 스커트", tag: "punk, leather jacket, plaid skirt, studs, boots" },
+        { ko: "가죽 라이더 재킷 + 데님 쇼츠", tag: "leather jacket, denim shorts, boots" },
+        { ko: "스트리트웨어 + 캡모자", tag: "streetwear, cap, baggy pants, oversized jacket" },
+        { ko: "테크웨어 + 마스크", tag: "techwear, mask, cargo pants, straps" },
+        { ko: "사이버펑크 재킷", tag: "cyberpunk, neon jacket, visor, bodysuit" },
+        { ko: "우주복 (헬멧 없이)", tag: "spacesuit, bodysuit, patches, boots" },
+        { ko: "파일럿 수트", tag: "pilot suit, flight jacket, gloves" },
+        { ko: "정비공 점프수트", tag: "mechanic jumpsuit, tied at waist, gloves, grease stains" },
+        { ko: "간호사 유니폼", tag: "nurse, nurse cap, white uniform" },
+        { ko: "의사 가운 + 청진기", tag: "lab coat, stethoscope, glasses" },
+        { ko: "과학자 백의 + 고글", tag: "lab coat, safety goggles, gloves" },
+        { ko: "OL 정장 + 펜슬스커트", tag: "office lady, blazer, pencil skirt, blouse" },
+        { ko: "비서 정장", tag: "secretary, suit, glasses, pencil skirt" },
+        { ko: "탐정 코트 + 중절모", tag: "detective, trench coat, fedora" },
+        { ko: "형사 정장", tag: "detective, suit, loose tie, holster" },
+        { ko: "경찰 제복", tag: "police uniform, cap, badge" },
+        { ko: "소방관 방화복", tag: "firefighter, helmet, reflective jacket" },
+        { ko: "군복 + 베레모", tag: "military uniform, beret, boots, jacket" },
+        { ko: "해군 제복", tag: "navy uniform, sailor collar, cap" },
+        { ko: "공군 비행복", tag: "air force uniform, flight jacket, aviator sunglasses" },
+        { ko: "장교 정복 + 망토", tag: "military uniform, cape, epaulettes, peaked cap" },
+        { ko: "기사 갑옷", tag: "knight, plate armor, cape, sword" },
+        { ko: "경갑 + 망토", tag: "light armor, cloak, leather belts, gloves" },
+        { ko: "궁수 의상", tag: "archer, leather armor, quiver, hood, bracers" },
+        { ko: "도적 의상", tag: "rogue, hooded cloak, dagger, leather armor, mask" },
+        { ko: "닌자 복장", tag: "ninja, black outfit, face mask, scarf" },
+        { ko: "암살자 코트", tag: "assassin, hooded coat, daggers, black gloves" },
+        { ko: "마법사 로브 + 뾰족모자", tag: "wizard, robe, pointed hat, staff" },
+        { ko: "마녀 드레스", tag: "witch, witch hat, dress, broom" },
+        { ko: "소서러 드레스 + 지팡이", tag: "sorceress, dress, staff, jewelry" },
+        { ko: "성직자 로브", tag: "cleric, robe, holy symbol, staff" },
+        { ko: "수녀복", tag: "nun, habit, veil, rosary" },
+        { ko: "무녀복", tag: "miko, red hakama, white kimono, hair tie" },
+        { ko: "기모노 + 오비", tag: "kimono, obi, hair ornament, geta" },
+        { ko: "유카타 + 부채", tag: "yukata, fan, hair flower, summer festival" },
+        { ko: "하오리 + 하카마", tag: "haori, hakama, boots, taisho roman" },
+        { ko: "한복", tag: "hanbok, jeogori, chima, norigae" },
+        { ko: "차이나 드레스", tag: "china dress, side slit, hair bun" },
+        { ko: "한푸", tag: "hanfu, flowing sleeves, hairpin, wide sleeves" },
+        { ko: "아오자이", tag: "ao dai, long dress, conical hat" },
+        { ko: "사리", tag: "sari, bindi, jewelry" },
+        { ko: "아라비안 의상", tag: "arabian, veil, jewelry, harem pants" },
+        { ko: "이집트 여왕 의상", tag: "egyptian, gold collar, headdress, eyeliner" },
+        { ko: "그리스 토가 드레스", tag: "greek dress, toga, laurel wreath" },
+        { ko: "로마 튜닉", tag: "roman tunic, sandals, gold belt" },
+        { ko: "바이킹 전사 의상", tag: "viking, fur cloak, braids, leather armor, axe" },
+        { ko: "켈트 드레스", tag: "celtic dress, braids, brooch, long cloak" },
+        { ko: "중세 농민 드레스", tag: "peasant dress, apron, headscarf" },
+        { ko: "중세 귀족 드레스", tag: "medieval gown, long sleeves, circlet" },
+        { ko: "르네상스 드레스", tag: "renaissance dress, corset, puffed sleeves, ruff" },
+        { ko: "로코코 드레스", tag: "rococo, ball gown, wig, fan" },
+        { ko: "빅토리안 드레스", tag: "victorian dress, bustle, gloves, parasol" },
+        { ko: "에드워디안 블라우스 + 스커트", tag: "edwardian, high collar blouse, long skirt, hat" },
+        { ko: "1920년대 플래퍼 드레스", tag: "flapper dress, fringe, headband, pearls" },
+        { ko: "1950년대 푸들 스커트", tag: "1950s, poodle skirt, scarf, retro" },
+        { ko: "1970년대 판탈롱 룩", tag: "1970s, bell bottoms, headband, retro" },
+        { ko: "1980년대 레트로 룩", tag: "80s fashion, leg warmers, big hair, neon" },
+        { ko: "Y2K 룩", tag: "y2k, low rise, butterfly clip, crop top" },
+        { ko: "이브닝 드레스", tag: "evening gown, long dress, gloves, jewelry" },
+        { ko: "볼 가운", tag: "ball gown, tiara, long gloves" },
+        { ko: "웨딩 드레스", tag: "wedding dress, veil, bouquet" },
+        { ko: "칵테일 드레스", tag: "cocktail dress, high heels, clutch" },
+        { ko: "턱시도 (여성)", tag: "tuxedo, bow tie, vest, top hat" },
+        { ko: "슈트 + 넥타이", tag: "suit, necktie, dress shirt, slacks" },
+        { ko: "트렌치코트", tag: "trench coat, belt, boots" },
+        { ko: "롱코트 + 머플러", tag: "long coat, scarf, gloves" },
+        { ko: "퍼 코트", tag: "fur coat, fur trim, boots" },
+        { ko: "패딩 점퍼", tag: "puffer jacket, scarf, earmuffs" },
+        { ko: "레인코트 + 우산", tag: "raincoat, umbrella, rain boots" },
+        { ko: "판초", tag: "poncho, hood, boots" },
+        { ko: "스웨터 드레스", tag: "sweater dress, thigh boots" },
+        { ko: "셔츠 한 장 (남친 셔츠)", tag: "oversized shirt, bare legs, collared shirt" },
+        { ko: "데님 점프수트", tag: "denim overalls, t-shirt, sneakers" },
+        { ko: "카우걸 의상", tag: "cowgirl, cowboy hat, boots, denim vest" },
+        { ko: "해적 의상", tag: "pirate, tricorne hat, corset, boots, cutlass" },
+        { ko: "선원복", tag: "sailor, striped shirt, bandana" },
+        { ko: "광대 의상", tag: "clown, jester hat, ruffled collar, makeup" },
+        { ko: "서커스 단원 의상", tag: "ringmaster, tailcoat, top hat, circus" },
+        { ko: "마술사 의상", tag: "magician, top hat, cape, cards" },
+        { ko: "무대 의상 (아이돌)", tag: "idol costume, stage outfit, microphone, frills" },
+        { ko: "밴드 의상", tag: "band, leather jacket, guitar, ripped jeans" },
+        { ko: "DJ 의상", tag: "dj, headphones, oversized jacket, cap" },
+        { ko: "바텐더 의상", tag: "bartender, vest, shirt, bow tie" },
+        { ko: "셰프 복장", tag: "chef, chef hat, apron, double-breasted jacket" },
+        { ko: "파티셰 앞치마", tag: "apron, chef hat, whisk, flour" },
+        { ko: "꽃집 앞치마", tag: "florist, apron, flowers" },
+        { ko: "농부 작업복", tag: "farmer, straw hat, overalls, boots" },
+        { ko: "정원사 복장", tag: "gardener, apron, gloves, straw hat" },
+        { ko: "어부 복장", tag: "fisherman, rain jacket, boots, hat" },
+        { ko: "대장장이 복장", tag: "blacksmith, apron, gloves, rolled sleeves" },
+        { ko: "연금술사 복장", tag: "alchemist, long coat, goggles, vials" },
+        { ko: "사서 복장", tag: "librarian, glasses, cardigan, long skirt" },
+        { ko: "교사 복장", tag: "teacher, blouse, pencil skirt, glasses, pointer" },
+        { ko: "학자 로브", tag: "scholar, long robe, glasses, scroll" },
+        { ko: "화가 앞치마", tag: "painter, smock, beret, paint stains" },
+        { ko: "사진작가 복장", tag: "photographer, vest, camera, jeans" },
+        { ko: "기자 복장", tag: "reporter, trench coat, notepad, press badge" },
+        { ko: "택배 기사 유니폼", tag: "delivery uniform, cap, box" },
+        { ko: "항공 승무원 유니폼", tag: "flight attendant, uniform, neck scarf, hat" },
+        { ko: "버스 가이드 유니폼", tag: "tour guide, uniform, cap, flag" },
+        { ko: "레이싱 슈트", tag: "racing suit, helmet, gloves" },
+        { ko: "오토바이 라이더 슈트", tag: "riding suit, helmet, gloves, boots" },
+        { ko: "스노보드 복장", tag: "snowboard, goggles, beanie, jacket" },
+        { ko: "서핑 복장", tag: "wetsuit, surfboard, wet hair" },
+        { ko: "다이빙 슈트", tag: "diving suit, goggles, flippers" },
+        { ko: "수영복 + 파레오", tag: "swimsuit, pareo, sun hat", adult: true },
+        { ko: "비치웨어 + 밀짚모자", tag: "sundress, straw hat, sandals" },
+        { ko: "래시가드", tag: "rash guard, shorts, wet hair" },
+        { ko: "네이비 블레이저 교복 + 니삭스", tag: "school uniform, navy blazer, pleated skirt, kneehighs, loafers" },
+        { ko: "흰 세라복 + 남색 카라", tag: "serafuku, white shirt, navy sailor collar, red neckerchief" },
+        { ko: "검은 세라복 + 긴 치마", tag: "serafuku, black serafuku, long skirt, sukeban" },
+        { ko: "교복 + 오버사이즈 후드", tag: "school uniform, oversized hoodie, pleated skirt, sneakers" },
+        { ko: "교복 + 니트 조끼", tag: "school uniform, sweater vest, collared shirt, plaid skirt" },
+        { ko: "교복 + 리본 타이 + 스타킹", tag: "school uniform, bow tie, black thighhighs, pleated skirt" },
+        { ko: "교복 + 반팔 + 넥타이 느슨", tag: "school uniform, short sleeves, loose necktie, untucked shirt" },
+        { ko: "교복 + 롱코트 + 장갑 (겨울)", tag: "school uniform, long coat, gloves, scarf, winter" },
+        { ko: "교복 + 앞치마 (조리실습)", tag: "school uniform, apron, rolled up sleeves, home economics" },
+        { ko: "교복 + 체육 반바지", tag: "gym uniform, gym shorts, name tag, ponytail" },
+        { ko: "학생회장 교복 + 완장", tag: "school uniform, armband, blazer, student council president" },
+        { ko: "갸루 교복", tag: "kogal, school uniform, loose socks, cardigan around waist" },
+        { ko: "마법학교 교복", tag: "wizard school uniform, robe, tie, wand, academy" },
+        { ko: "기숙학교 교복 + 베레모", tag: "academy uniform, beret, cape, plaid skirt" },
+        { ko: "졸업식 정장 + 꽃다발", tag: "graduation, gown, mortarboard, bouquet" },
+        { ko: "치어리더 + 포니테일", tag: "cheerleader, pom poms, ponytail, sneakers" },
+        { ko: "바시티 재킷 + 치마", tag: "varsity jacket, pleated skirt, knee socks" },
+        { ko: "고딕 교복", tag: "school uniform, gothic, black blazer, choker, black thighhighs" },
+        { ko: "펑크 교복 개조", tag: "school uniform, safety pins, studded belt, torn tights" },
+        { ko: "사이버 스트리트웨어", tag: "cyberpunk, cropped jacket, neon trim, cargo pants, visor" },
+        { ko: "사이버 해커", tag: "cyberpunk, hoodie, neon glasses, cables, fingerless gloves" },
+        { ko: "홀로그램 재킷", tag: "futuristic, holographic jacket, translucent, glowing neon" },
+        { ko: "플러그슈트", tag: "plugsuit, bodysuit, hair clips, mecha pilot" },
+        { ko: "메카 파일럿 슈트", tag: "mecha pilot suit, helmet under arm, harness" },
+        { ko: "우주 해적", tag: "space pirate, long coat, tricorne, blaster, glowing neon" },
+        { ko: "우주 정거장 승무원", tag: "futuristic uniform, spacesuit, jumpsuit, patches" },
+        { ko: "안드로이드 메이드", tag: "android, maid, mechanical joints, glowing neon" },
+        { ko: "테크웨어 + 우비", tag: "techwear, waterproof poncho, straps, mask" },
+        { ko: "포스트 아포칼립스 생존자", tag: "post-apocalyptic, scavenger, gas mask, tattered cloak, goggles" },
+        { ko: "사막 스캐빈저", tag: "scavenger, desert scarf, goggles, patched clothes" },
+        { ko: "클락워크 엔지니어", tag: "clockwork, steampunk, goggles, corset vest, gears" },
+        { ko: "네온 레인코트", tag: "transparent raincoat, glowing neon, rain, boots" },
+        { ko: "SF 군복", tag: "futuristic military uniform, armor plates, visor" },
+        { ko: "엑소슈트", tag: "exo-suit, mechanical frame, armor plates" },
+        { ko: "여기사 판금 갑옷", tag: "knight, plate armor, cape, longsword, gauntlets" },
+        { ko: "흑기사 갑옷", tag: "black armor, knight, dark cape, greatsword" },
+        { ko: "발키리 갑옷", tag: "valkyrie, winged helmet, armor, spear, shield" },
+        { ko: "성기사 + 백색 망토", tag: "paladin, silver armor, white cape, holy symbol" },
+        { ko: "전투 수녀", tag: "battle nun, habit, armor plates, mace" },
+        { ko: "엘프 레인저", tag: "archer, green cloak, leather armor, longbow, hood" },
+        { ko: "음유시인", tag: "bard, feathered hat, lute, vest, puffy sleeves" },
+        { ko: "네크로맨서 드레스", tag: "necromancer, black robe, skull ornaments, staff" },
+        { ko: "얼음 마녀", tag: "witch, ice crystals, white robe, frost staff" },
+        { ko: "불의 마법사", tag: "mage, red robe, flame motif, staff" },
+        { ko: "대마법사 로브", tag: "archmage, ornate robe, high collar, floating book" },
+        { ko: "드루이드", tag: "druid, leaf cloak, antler crown, wooden staff" },
+        { ko: "샤먼", tag: "shaman, feathers, beads, fur cloak, bone necklace" },
+        { ko: "엑소시스트", tag: "exorcist, black coat, rosary, talisman" },
+        { ko: "플레이그 닥터", tag: "plague doctor, beak mask, long coat, wide brim hat" },
+        { ko: "뱀파이어 귀족 드레스", tag: "vampire, victorian dress, high collar, red ribbons" },
+        { ko: "빅토리안 상복", tag: "victorian, mourning dress, black veil, lace gloves" },
+        { ko: "연금술사 + 가죽 앞치마", tag: "alchemist, leather apron, goggles, potion belt" },
+        { ko: "해적 선장", tag: "pirate captain, long coat, tricorne hat, cutlass, boots" },
+        { ko: "도적 + 짧은 망토", tag: "thief, assassin, short cape, dagger, leather boots" },
+        { ko: "검투사", tag: "gladiator, leather armor, shoulder guard, short sword" },
+        { ko: "바바리안", tag: "barbarian, fur, leather straps, axe" },
+        { ko: "요정 공주", tag: "fairy, flower dress, translucent wings, petal skirt" },
+        { ko: "여신 드레스", tag: "goddess, white dress, gold jewelry, laurel, flowing fabric" },
+        { ko: "고스트 브라이드", tag: "ghost bride, tattered wedding veil, pale dress" },
+        { ko: "인형사", tag: "puppeteer, strings, victorian dress, marionette" },
+        { ko: "르네상스 귀부인", tag: "renaissance, velvet gown, pearls, puffed sleeves" },
+        { ko: "중세 시녀", tag: "medieval, maid, linen dress, apron, bonnet" },
+        { ko: "후리소데", tag: "kimono, furisode, long sleeves, obi, kanzashi" },
+        { ko: "하카마 + 부츠 (다이쇼)", tag: "hakama, taisho, boots, ribbon, arrow pattern kimono" },
+        { ko: "무녀 + 방울", tag: "miko, hakama, white kimono, bells, gohei" },
+        { ko: "쿠노이치", tag: "kunoichi, short kimono, fishnet, tantou", adult: true },
+        { ko: "오이란", tag: "oiran, layered kimono, geta, kanzashi" },
+        { ko: "게이샤", tag: "geisha, kimono, white makeup, obi" },
+        { ko: "한복 (색동)", tag: "hanbok, saekdong, jeogori, chima" },
+        { ko: "궁중 한복 + 가채", tag: "hanbok, joseon, court dress, gache" },
+        { ko: "치파오 (짧은)", tag: "cheongsam, short dress, embroidery, side slit" },
+        { ko: "치파오 + 모피 숄", tag: "qipao, fur shawl, long dress, 1930s" },
+        { ko: "한푸 (선녀풍)", tag: "hanfu, xianxia, flowing sleeves, hair ornaments" },
+        { ko: "무협 여검객", tag: "wuxia, swordswoman, ribbon, white robes, sword" },
+        { ko: "몽골 전통 의상", tag: "deel, fur hat, sash, boots" },
+        { ko: "아오자이 + 논라", tag: "ao dai, nón lá, silk pants" },
+        { ko: "인도 사리 (화려)", tag: "sari, gold embroidery, bangles, bindi" },
+        { ko: "플라멩코 드레스", tag: "flamenco dress, ruffles, rose in hair, fan" },
+        { ko: "고대 그리스 키톤", tag: "chiton, himation, gold belt, sandals" },
+        { ko: "이집트 무희", tag: "egyptian, gold jewelry, sheer skirt, headdress" },
+        { ko: "사막 유목민", tag: "desert nomad, keffiyeh, layered robes" },
+        { ko: "아이돌 무대의상 (프릴)", tag: "idol, stage outfit, frills, thigh boots, microphone" },
+        { ko: "아이돌 무대의상 (제복풍)", tag: "idol, stage, military-style jacket, miniskirt, epaulettes" },
+        { ko: "록스타", tag: "rockstar, leather jacket, ripped tights, electric guitar" },
+        { ko: "마술사 조수", tag: "magician, top hat, tailcoat, cards, stage" },
+        { ko: "서커스 공중곡예사", tag: "circus, acrobat, sparkling leotard, ribbons", adult: true },
+        { ko: "발레리나", tag: "ballerina, tutu, pointe shoes, hair bun" },
+        { ko: "피겨 의상", tag: "figure skating, sparkly dress, ice skates" },
+        { ko: "오페라 가수", tag: "opera, evening gown, long gloves, tiara" },
+        { ko: "이브닝 드레스 (머메이드)", tag: "evening gown, mermaid dress, backless, jewelry" },
+        { ko: "칵테일 드레스 + 펄", tag: "cocktail dress, pearl necklace, heels" },
+        { ko: "지뢰계", tag: "jirai kei, black and pink, ribbons, platform shoes" },
+        { ko: "양산형", tag: "ryousangata, pastel, frills, ribbons, cardigan" },
+        { ko: "데코라", tag: "decora, colorful hair clips, layered clothes, stickers" },
+        { ko: "고스로리 + 우산", tag: "gothic lolita, parasol, frills, headdress" },
+        { ko: "화이트 로리타", tag: "lolita, white dress, lace, bonnet" },
+        { ko: "키구루미 파자마", tag: "kigurumi, animal hood, pajamas" },
+        { ko: "메이드 (미니)", tag: "maid, short dress, frilled apron, maid headdress" },
+        { ko: "메이드 (일본풍)", tag: "maid, kimono, wa maid, apron" },
+        { ko: "1950년대 핀업", tag: "1950s, polka dot dress, red lipstick, hair scarf" },
+        { ko: "플래퍼 + 담배홀더", tag: "flapper, beaded dress, cigarette holder, headband" },
+        { ko: "버니걸", tag: "bunny girl, bunny ears, bowtie, pantyhose", adult: true },
+        { ko: "레이스퀸", tag: "race queen, umbrella, boots, racing", adult: true },
+        { ko: "코스프레 마법소녀", tag: "cosplay, magical girl, frills, wand" },
+        { ko: "클라운 메이크업 + 프릴", tag: "clown, ruffled collar, makeup, striped tights" },
+        { ko: "트렌치코트 + 베레모", tag: "trench coat, beret, ankle boots" },
+        { ko: "가죽 재킷 + 슬립 원피스", tag: "leather jacket, slip dress, boots", adult: true },
+        { ko: "오버핏 셔츠 + 바이커 쇼츠", tag: "oversized shirt, bike shorts, sneakers" },
+        { ko: "크롭 니트 + 와이드 팬츠", tag: "cropped sweater, wide-leg pants, loafers" },
+        { ko: "카고 팬츠 + 크롭탑", tag: "cargo pants, crop top, chunky sneakers" },
+        { ko: "청청 패션", tag: "denim jacket, denim skirt, sneakers" },
+        { ko: "레트로 트랙탑", tag: "track jacket, retro, flared pants" },
+        { ko: "보헤미안 맥시 원피스", tag: "bohemian, maxi dress, fringe bag, sandals" },
+        { ko: "코티지코어", tag: "cottagecore, floral dress, straw hat, basket" },
+        { ko: "다크 아카데미아", tag: "dark academia, tweed blazer, turtleneck, plaid skirt, loafers" },
+        { ko: "라이트 아카데미아", tag: "light academia, cream cardigan, pleated skirt, books" },
+        { ko: "테니스코어", tag: "tennis skirt, polo shirt, visor" },
+        { ko: "발레코어", tag: "ballet flats, wrap cardigan, leg warmers" },
+        { ko: "고프코어", tag: "gorpcore, windbreaker, hiking boots, fleece" },
+        { ko: "그런지", tag: "grunge, flannel shirt, ripped jeans, combat boots" },
+        { ko: "스케이터", tag: "skater, oversized t-shirt, beanie, skateboard" },
+        { ko: "힙합", tag: "hip hop fashion, baggy jeans, crop top, bucket hat" },
+        { ko: "미니멀 모노톤", tag: "monochrome, black turtleneck, slacks, minimalist" },
+        { ko: "올블랙", tag: "all black, black coat, black boots" },
+        { ko: "파스텔 패딩", tag: "pastel puffer jacket, earmuffs, mittens" },
+        { ko: "파자마", tag: "pajamas, sleep mask, slippers" },
+        { ko: "잠옷 원피스", tag: "nightgown, frills, barefoot" },
+        { ko: "홈웨어 니트", tag: "loungewear, knit sweater, socks" },
+        { ko: "에이프런 원피스", tag: "apron dress, blouse, mary janes" },
+        { ko: "작업복 오버올", tag: "overalls, paint stains, t-shirt" },
+        { ko: "멜빵바지 + 베레모", tag: "overalls, beret, striped shirt" },
+        { ko: "세일러 원피스", tag: "sailor dress, white, ribbon, straw hat" },
+        { ko: "여름 원피스 + 밀짚모자", tag: "sundress, straw hat, sandals" },
+        { ko: "비키니 + 셔츠", tag: "bikini, open shirt, sunglasses", adult: true },
+        { ko: "레트로 원피스 수영복", tag: "one-piece swimsuit, retro, sun hat", adult: true },
+        { ko: "유카타 (불꽃놀이)", tag: "yukata, sparkler, festival, geta" },
+        {
+            ko: "찢어진 웨딩드레스",
+            tag: "ghost bride, tattered wedding dress, torn veil, dirt stains, barefoot",
+            mood: "horror"
+        },
+        { ko: "피 묻은 간호복", tag: "horror, nurse uniform, blood stains, surgical mask, nurse cap", mood: "horror" },
+        { ko: "구속복", tag: "straitjacket, white, belts, buckles, barefoot", mood: "horror" },
+        { ko: "장례식 상복 + 베일", tag: "mourning dress, black veil, black gloves, funeral, lilies", mood: "horror" },
+        {
+            ko: "빅토리안 상복 드레스",
+            tag: "mourning dress, victorian, black lace, high collar, cameo brooch",
+            mood: "horror"
+        },
+        { ko: "유령 원피스", tag: "ghost, white dress, long sleeves, wet hair, barefoot", mood: "horror" },
+        { ko: "저주 인형 드레스", tag: "creepy, doll, cracked porcelain, frilled dress, stitches", mood: "horror" },
+        { ko: "피에로 (공포)", tag: "creepy clown, torn costume, ruffled collar, smeared makeup", mood: "horror" },
+        { ko: "컬트 신도 로브", tag: "cultist, hooded robe, ritual mask, candles", mood: "horror" },
+        { ko: "흡혈귀 신부", tag: "vampire bride, black wedding dress, red roses, veil", mood: "horror" },
+        { ko: "좀비 교복", tag: "zombie, torn school uniform, pale skin, dirt, bandages", mood: "horror" },
+        { ko: "병원 환자복", tag: "hospital gown, iv drip, bandages, barefoot, horror", mood: "horror" },
+        { ko: "묘지기 코트", tag: "gravekeeper, long black coat, lantern, shovel, fog", mood: "horror" },
+        { ko: "마녀 화형 드레스", tag: "witch, tattered dress, chains, burn marks", mood: "horror" },
+        { ko: "사신 로브", tag: "grim reaper, black hooded robe, scythe, skull ornament", mood: "horror" },
+        { ko: "역병 의사 (여성)", tag: "plague doctor, beak mask, black coat, wide brim hat", mood: "horror" },
+        { ko: "퇴마 무녀 (피)", tag: "miko, torn hakama, blood stains, talismans, horror", mood: "horror" },
+        {
+            ko: "낡은 잠옷 + 곰인형",
+            tag: "creepy, old nightgown, torn teddy bear, barefoot, dark hallway",
+            mood: "horror"
+        },
+        { ko: "고딕 호러 드레스", tag: "gothic horror, black corset dress, ripped lace, candelabra", mood: "horror" },
+        { ko: "붕대 + 헤진 원피스", tag: "bandages, tattered dress, scratches, horror", mood: "horror" },
+        { ko: "가면 무도회 (불길한)", tag: "masquerade, black gown, porcelain mask, creepy", mood: "horror" },
+        { ko: "심령 탐정 코트", tag: "occult detective, trench coat, ouija board, talismans", mood: "horror" },
+        { ko: "박제사 앞치마", tag: "taxidermist, leather apron, rubber gloves, scalpel", mood: "horror" },
+        { ko: "인체 실험복", tag: "test subject, white bodysuit, barcode, iv tube, number tag", mood: "horror" },
+        { ko: "흑마술 의식복", tag: "occult, black robe, pentagram, ritual dagger, candles", mood: "horror" },
+        { ko: "축구 유니폼 + 정강이 보호대", tag: "soccer uniform, jersey, shin guards, cleats", mood: "sports" },
+        {
+            ko: "농구 유니폼 + 손목밴드",
+            tag: "basketball uniform, jersey, wristband, high-top sneakers",
+            mood: "sports"
+        },
+        { ko: "배구 유니폼", tag: "volleyball uniform, knee pads, shorts, ponytail", mood: "sports" },
+        { ko: "소프트볼 유니폼", tag: "softball uniform, baseball cap, glove", mood: "sports" },
+        { ko: "테니스 원피스", tag: "tennis dress, visor, tennis racket, wristband", mood: "sports" },
+        { ko: "배드민턴 유니폼", tag: "badminton uniform, polo shirt, skirt, racket", mood: "sports" },
+        {
+            ko: "육상 레이싱 유니폼",
+            tag: "track and field, racing bib, running shoes, sports bra, shorts",
+            mood: "sports"
+        },
+        { ko: "마라톤 러닝복", tag: "marathon, running outfit, bib number, sweat, headband", mood: "sports" },
+        { ko: "수영 경기복", tag: "competition swimsuit, swim cap, goggles", mood: "sports", adult: true },
+        { ko: "다이빙 선수", tag: "diving, competition swimsuit, wet hair, poolside", mood: "sports", adult: true },
+        {
+            ko: "리듬체조 의상",
+            tag: "rhythmic gymnastics, ribbon, sparkling leotard, hair bun",
+            mood: "sports",
+            adult: true
+        },
+        { ko: "기계체조 의상", tag: "gymnastics, leotard, chalk, hair bun", mood: "sports", adult: true },
+        { ko: "피겨 스케이팅 연습복", tag: "figure skating, practice outfit, leggings, ice skates", mood: "sports" },
+        { ko: "스노보드 복장", tag: "snowboarding, snowboard jacket, goggles, beanie", mood: "sports" },
+        { ko: "스키 선수", tag: "skiing, ski suit, goggles, ski poles", mood: "sports" },
+        { ko: "서핑 웻수트", tag: "surfing, wetsuit, surfboard, wet hair", mood: "sports" },
+        { ko: "클라이밍 복장", tag: "rock climbing, harness, chalk bag, climbing shoes", mood: "sports" },
+        { ko: "복싱 선수", tag: "boxing, boxing gloves, sports bra, shorts, hand wraps", mood: "sports" },
+        { ko: "킥복싱", tag: "kickboxing, gloves, tank top, shorts, hand wraps", mood: "sports" },
+        { ko: "태권도 도복", tag: "taekwondo, dobok, black belt", mood: "sports" },
+        { ko: "유도 도복", tag: "judo, judogi, black belt", mood: "sports" },
+        { ko: "검도 호구", tag: "kendo, bogu, hakama, shinai", mood: "sports" },
+        { ko: "궁도 연습복", tag: "kyudo, hakama, muneate, bow", mood: "sports" },
+        { ko: "펜싱 유니폼", tag: "fencing, fencing uniform, mask, foil", mood: "sports" },
+        { ko: "승마복", tag: "equestrian, riding jacket, jodhpurs, riding boots, helmet", mood: "sports" },
+        { ko: "골프웨어", tag: "golf, polo shirt, pleated skirt, visor, golf club", mood: "sports" },
+        { ko: "요가복", tag: "yoga, yoga pants, sports bra, yoga mat", mood: "sports" },
+        { ko: "자전거 선수", tag: "cycling, cycling jersey, bike shorts, helmet", mood: "sports" },
+        { ko: "스케이트보드", tag: "skateboarding, oversized t-shirt, knee pads, skateboard", mood: "sports" },
+        { ko: "치어리더 (경기장)", tag: "cheerleader, pom poms, crop top, pleated skirt, stadium", mood: "sports" },
+        { ko: "등산복", tag: "hiking, windbreaker, backpack, trekking poles, boots", mood: "sports" },
+        { ko: "야구 응원 유니폼", tag: "baseball jersey, cap, megaphone", mood: "sports" },
+        { ko: "1920년대 플래퍼", tag: "1920s, flapper dress, beaded fringe, cloche hat, pearls", mood: "retro" },
+        { ko: "1930년대 할리우드", tag: "1930s, satin gown, finger waves, fur stole", mood: "retro" },
+        { ko: "1940년대 전시 패션", tag: "1940s, tea dress, victory rolls, red lipstick", mood: "retro" },
+        { ko: "1950년대 스윙 드레스", tag: "1950s, swing dress, petticoat, polka dot, hair scarf", mood: "retro" },
+        { ko: "1960년대 모드 룩", tag: "1960s, mod fashion, mini dress, go-go boots, bob cut", mood: "retro" },
+        { ko: "1970년대 디스코", tag: "1970s, disco, sequin jumpsuit, bell bottoms, platform shoes", mood: "retro" },
+        { ko: "1970년대 히피", tag: "1970s, hippie, fringe vest, flower crown, bell bottoms", mood: "retro" },
+        { ko: "1980년대 에어로빅", tag: "1980s, aerobics, leotard, leg warmers, headband", mood: "retro", adult: true },
+        { ko: "1980년대 파워슈트", tag: "1980s, power suit, shoulder pads, big hair", mood: "retro" },
+        {
+            ko: "1990년대 그런지",
+            tag: "1990s, grunge, flannel shirt, slip dress, combat boots",
+            mood: "retro",
+            adult: true
+        },
+        { ko: "1990년대 힙합", tag: "1990s, hip hop fashion, oversized jacket, baggy jeans, bandana", mood: "retro" },
+        { ko: "Y2K 벨벳 트랙수트", tag: "y2k, velour tracksuit, tinted sunglasses, butterfly clips", mood: "retro" },
+        { ko: "빅토리안 산책 드레스", tag: "victorian, bustle dress, parasol, gloves, bonnet", mood: "retro" },
+        { ko: "에드워디안 티 드레스", tag: "edwardian, lace tea dress, wide brim hat", mood: "retro" },
+        { ko: "리젠시 엠파이어 드레스", tag: "regency, empire waist dress, gloves, ribbon", mood: "retro" },
+        { ko: "로코코 궁정 드레스", tag: "rococo, pannier dress, powdered wig, fan, ribbons", mood: "retro" },
+        { ko: "르네상스 귀부인", tag: "renaissance, velvet gown, slashed sleeves, pearls", mood: "retro" },
+        { ko: "중세 성의 아가씨", tag: "medieval, kirtle, circlet, long sleeves", mood: "retro" },
+        { ko: "중세 시골 소녀", tag: "medieval, peasant dress, bodice, headscarf, basket", mood: "retro" },
+        { ko: "바로크 가면무도회", tag: "baroque, ball gown, masquerade mask, lace", mood: "retro" },
+        { ko: "서부 개척시대 드레스", tag: "wild west, prairie dress, bonnet, apron", mood: "retro" },
+        { ko: "서부 총잡이 (여)", tag: "wild west, gunslinger, duster coat, cowboy hat, revolver", mood: "retro" },
+        { ko: "조선 개화기 신여성", tag: "1920s, modern girl, cloche hat, long skirt, korean", mood: "retro" },
+        { ko: "다이쇼 로망 카페 여급", tag: "taisho, cafe waitress, kimono, white apron", mood: "retro" },
+        { ko: "1910년대 서프러제트", tag: "1910s, suffragette, sash, long skirt, hat", mood: "retro" },
+        { ko: "레트로 승무원 (60s)", tag: "1960s, flight attendant, pillbox hat, retro uniform", mood: "retro" },
+        { ko: "2차대전 여군", tag: "world war ii, military uniform, garrison cap, retro", mood: "retro" },
+        { ko: "레트로 다이너 웨이트리스", tag: "1950s, diner waitress, roller skates, apron", mood: "retro" },
+        {
+            ko: "지뢰계 + 하트 가방",
+            tag: "jirai kei, black and pink, frilled blouse, heart bag, platform shoes",
+            mood: "subculture"
+        },
+        { ko: "양산형 원피스", tag: "ryousangata, pastel frilled dress, ribbons, mary janes", mood: "subculture" },
+        { ko: "고스로리 + 십자가", tag: "gothic lolita, black frilled dress, cross, headdress", mood: "subculture" },
+        { ko: "화이트 로리타", tag: "lolita fashion, white dress, lace, bonnet, parasol", mood: "subculture" },
+        { ko: "클래식 로리타", tag: "classic lolita, floral print, bonnet, gloves", mood: "subculture" },
+        { ko: "펑크 로리타", tag: "punk lolita, plaid, chains, safety pins, platform boots", mood: "subculture" },
+        { ko: "와 로리타", tag: "wa lolita, kimono sleeves, frills, obi", mood: "subculture" },
+        { ko: "갸루", tag: "gyaru, tanned skin, bleached hair, loose socks, nail art", mood: "subculture" },
+        { ko: "야만바 갸루", tag: "yamanba, white lip, tan, colorful clothes", mood: "subculture" },
+        { ko: "데코라", tag: "decora kei, many hair clips, layered colorful clothes, stickers", mood: "subculture" },
+        { ko: "페어리 케이", tag: "fairy kei, pastel, cardigan, tutu skirt, toys", mood: "subculture" },
+        { ko: "모리걸", tag: "mori girl, layered loose dress, knit, earth tones", mood: "subculture" },
+        { ko: "비주얼계", tag: "visual kei, black lace, heavy makeup, chains, platform boots", mood: "subculture" },
+        {
+            ko: "고스",
+            tag: "goth, black dress, fishnet sleeves, silver jewelry, dark lipstick",
+            mood: "subculture",
+            adult: true
+        },
+        { ko: "파스텔 고스", tag: "pastel goth, pastel pink, black, choker, spikes", mood: "subculture" },
+        { ko: "펑크", tag: "punk, studded leather jacket, tartan skirt, mohawk, safety pins", mood: "subculture" },
+        {
+            ko: "이머 / 스크림",
+            tag: "emo, side bangs, band t-shirt, striped arm warmers, studded belt",
+            mood: "subculture"
+        },
+        { ko: "이걸", tag: "e-girl, striped long sleeves, plaid skirt, heart makeup, chain", mood: "subculture" },
+        {
+            ko: "하라주쿠 스트릿",
+            tag: "harajuku fashion, colorful layers, platform sneakers, accessories",
+            mood: "subculture"
+        },
+        { ko: "테크 갸루", tag: "cyber y2k, metallic jacket, tinted glasses, chunky sneakers", mood: "subculture" },
+        { ko: "그런지 걸", tag: "grunge, oversized cardigan, ripped tights, boots", mood: "subculture" },
+        {
+            ko: "다크 아카데미아",
+            tag: "dark academia, tweed blazer, pleated skirt, knee socks, book",
+            mood: "subculture"
+        },
+        { ko: "코티지코어", tag: "cottagecore, puff sleeve dress, apron, basket of flowers", mood: "subculture" },
+        { ko: "스팀펑크 걸", tag: "steampunk, corset vest, goggles, gears, bustle skirt", mood: "subculture" },
+        { ko: "밴드걸", tag: "band, guitar case, oversized hoodie, skirt, sneakers", mood: "subculture" },
+        { ko: "코스플레이어", tag: "cosplay, wig, convention badge, costume", mood: "subculture" },
+        { ko: "오타쿠 굿즈 룩", tag: "otaku, itabag, badges, hoodie", mood: "subculture" },
+        { ko: "빨간 망토", tag: "fairy tale, red hooded cape, basket, white apron", mood: "fairytale" },
+        { ko: "앨리스 드레스", tag: "alice in wonderland, blue dress, white apron, hair ribbon", mood: "fairytale" },
+        { ko: "하트 여왕", tag: "queen of hearts, red and black gown, crown, heart motif", mood: "fairytale" },
+        { ko: "모자 장수 (여)", tag: "mad hatter, oversized top hat, tailcoat, teacup", mood: "fairytale" },
+        { ko: "신데렐라 무도회", tag: "cinderella, blue ball gown, glass slippers, tiara", mood: "fairytale" },
+        { ko: "재투성이 하녀", tag: "cinderella, ragged dress, broom, headscarf", mood: "fairytale" },
+        { ko: "백설공주 드레스", tag: "snow white, puffed sleeves, yellow skirt, red bow, apple", mood: "fairytale" },
+        { ko: "라푼젤", tag: "rapunzel, very long hair, tower, purple dress, flowers in hair", mood: "fairytale" },
+        { ko: "인어공주", tag: "little mermaid, seashell, pearls, ocean, fins", mood: "fairytale" },
+        { ko: "잠자는 숲속 공주", tag: "sleeping beauty, rose gown, briar roses, spindle", mood: "fairytale" },
+        { ko: "헨젤과 그레텔", tag: "hansel and gretel, dirndl, breadcrumbs, gingerbread house", mood: "fairytale" },
+        { ko: "오즈의 도로시", tag: "wizard of oz, gingham dress, ruby slippers, basket", mood: "fairytale" },
+        { ko: "피터팬 요정", tag: "peter pan, tinker bell, leaf dress, fairy dust", mood: "fairytale" },
+        { ko: "웬디 잠옷", tag: "peter pan, wendy, nightgown, hair ribbon, starry sky", mood: "fairytale" },
+        { ko: "호두까기 인형", tag: "nutcracker, ballet, toy soldier, christmas", mood: "fairytale" },
+        { ko: "눈의 여왕", tag: "snow queen, white fur cloak, ice crown, snowflakes", mood: "fairytale" },
+        { ko: "성냥팔이 소녀", tag: "match girl, shawl, matches, snow, barefoot", mood: "fairytale" },
+        { ko: "엄지공주", tag: "thumbelina, flower petal dress, tiny, butterfly", mood: "fairytale" },
+        { ko: "미녀와 야수", tag: "beauty and the beast, golden ball gown, rose, ballroom", mood: "fairytale" },
+        { ko: "장화 신은 고양이 (여)", tag: "puss in boots, cavalier hat, boots, cat ears", mood: "fairytale" },
+        { ko: "마녀의 과자집", tag: "candy witch, gingerbread, striped stockings, lollipop", mood: "fairytale" },
+        { ko: "선녀와 나무꾼", tag: "korean folktale, heavenly maiden, hanbok, floating ribbons", mood: "fairytale" },
+        { ko: "해님 달님", tag: "korean folktale, hanbok, sun and moon motif", mood: "fairytale" },
+        { ko: "가구야 공주", tag: "kaguya hime, junihitoe, bamboo, moon", mood: "fairytale" },
+        { ko: "그림책 마녀", tag: "storybook witch, patchwork robe, pointed hat, black cat", mood: "fairytale" },
+        { ko: "면 파자마", tag: "pajamas, striped pajamas, slippers, messy hair", mood: "home" },
+        { ko: "실크 파자마", tag: "silk pajamas, satin, sleep mask on head", mood: "home" },
+        { ko: "동물 잠옷", tag: "animal onesie, hood with ears, slippers", mood: "home" },
+        { ko: "목욕 가운", tag: "bathrobe, towel on head, slippers", mood: "home", adult: true },
+        { ko: "오버핏 후드 + 반바지 (집)", tag: "loungewear, oversized hoodie, shorts, socks", mood: "home" },
+        { ko: "카디건 + 홈팬츠", tag: "loungewear, knit cardigan, lounge pants, fuzzy socks", mood: "home" },
+        { ko: "앞치마 + 홈웨어", tag: "apron, house clothes, rolled sleeves, kitchen", mood: "home" },
+        { ko: "수면양말 + 담요", tag: "loungewear, blanket over shoulders, fuzzy socks, mug", mood: "home" },
+        { ko: "게이머 홈웨어", tag: "loungewear, headset, hoodie, sweatpants, messy bun", mood: "home" }
     ],
 
+    // ---- 남성 의상 세트 ----
     outfitSetMale: [
         { ko: "프레피 교복", tag: "school uniform, blazer, collared shirt, necktie, trousers" },
         { ko: "가디건 교복", tag: "cardigan, school uniform, trousers, shirt" },
@@ -1047,7 +3122,6 @@ const DB = {
         { ko: "체육복 (저지)", tag: "gym uniform, track jacket, track pants" },
         { ko: "마법학교 로브", tag: "wizard school uniform, cloak, emblem badge, necktie, trousers" },
         { ko: "아카데미 망토 교복", tag: "academy uniform, shoulder cape, gold buttons, formal trousers" },
-
         { ko: "스트릿 자켓 & 카고", tag: "streetwear, oversized jacket, cargo pants, sneakers" },
         { ko: "후드티 & 청바지", tag: "hoodie, denim jeans, casual" },
         { ko: "항공점퍼 (MA-1)", tag: "bomber jacket, t-shirt, slacks" },
@@ -1061,7 +3135,6 @@ const DB = {
         { ko: "아메카지 워크웨어", tag: "workwear jacket, chinos, leather boots, rugged casual" },
         { ko: "하와이안 셔츠", tag: "hawaiian shirt, floral print, shorts, summer casual" },
         { ko: "맨투맨 홈웨어", tag: "loungewear, sweatshirt, sweatpants, relaxed" },
-
         { ko: "3피스 정장", tag: "tailored suit, 3-piece suit, dress shirt, vest, tie" },
         { ko: "비즈니스 캐주얼", tag: "dress shirt, rolled-up sleeves, slacks, business casual" },
         { ko: "턱시도", tag: "tuxedo, bow tie, formal wear, suit jacket" },
@@ -1069,7 +3142,6 @@ const DB = {
         { ko: "마피아 핀스트라이프", tag: "mafia boss, pinstripe suit, fedora hat, dark shirt, suspenders" },
         { ko: "버틀러 연미복", tag: "butler uniform, tailcoat, white gloves, pocket watch, vest" },
         { ko: "탐정 트렌치코트", tag: "detective, trench coat, fedora hat, dress shirt, tie" },
-
         { ko: "모험가 레더 아머", tag: "leather armor, shoulder guard, belt, boots, adventurer" },
         { ko: "판타지 귀족 정장", tag: "aristocratic attire, cravat, gold trim, capelet, boots" },
         { ko: "팔라딘 풀플레이트", tag: "plate armor, silver armor, white cape, gauntlets, holy knight" },
@@ -1088,14 +3160,12 @@ const DB = {
         { ko: "마녀사냥꾼 코트", tag: "witch hunter, long leather coat, wide-brim hat, cross belt" },
         { ko: "인형사 연미복", tag: "puppeteer, gothic tailcoat, top hat, fingerless gloves" },
         { ko: "구마사제 현대 코트", tag: "exorcist, black trench coat, clerical collar, rosary" },
-
         { ko: "한복 도포 & 갓", tag: "traditional Korean clothes, hanbok, dopo robe, gat hat" },
         { ko: "무협 검객 도복", tag: "wuxia swordsman, traditional Chinese martial arts robe, sash, bracers" },
         { ko: "하카마 & 하오리", tag: "hakama, haori jacket, traditional Japanese clothes, sandals" },
         { ko: "온천 유카타", tag: "yukata, traditional Japanese robe, obi sash, relaxed" },
         { ko: "무도가 도복", tag: "martial arts uniform, gi, black belt, wrapped hands" },
         { ko: "오니 전통 복장", tag: "oni traditional outfit, open chest haori, rope belt, tiger pattern" },
-
         { ko: "경찰 제복", tag: "police uniform, peaked cap, officer jacket, trousers" },
         { ko: "SWAT 전술복", tag: "SWAT uniform, tactical vest, helmet, combat gear, black uniform" },
         { ko: "해군 제독 제복", tag: "naval uniform, white officer jacket, gold epaulets, peaked cap" },
@@ -1119,7 +3189,6 @@ const DB = {
         { ko: "서커스 단장 연미복", tag: "ringmaster outfit, red tailcoat, top hat, gold trim, boots" },
         { ko: "농구 유니폼", tag: "basketball uniform, jersey, athletic shorts, sporty" },
         { ko: "펜싱 보호복", tag: "fencing uniform, white protective jacket, athletic pants" },
-
         { ko: "올드머니 룩", tag: "old money aesthetic, cashmere polo, linen trousers, loafers" },
         { ko: "다크 아카데미아", tag: "dark academia, tweed blazer, turtleneck, plaid trousers, satchel" },
         { ko: "고프코어 룩", tag: "gorpcore, windbreaker jacket, utility vest, nylon pants, trail sneakers" },
@@ -1156,7 +3225,11 @@ const DB = {
         { ko: "중세 음유시인 (바드)", tag: "bard outfit, feathered cap, doublet tunic, lute strapped, boots" },
         { ko: "중세 대장장이 에이프런", tag: "blacksmith, heavy leather apron, bare muscular arms, hammer" },
         { ko: "바이킹 전사 모피 갑옷", tag: "viking warrior, chainmail, fur-lined cloak, leather bracers" },
-        { ko: "검투사 (글래디에이터)", tag: "gladiator armor, single shoulder guard, leather belt, bare chest" },
+        {
+            ko: "검투사 (글래디에이터)",
+            tag: "gladiator armor, single shoulder guard, leather belt, bare chest",
+            adult: true
+        },
         { ko: "로마 백인대장 갑옷", tag: "roman centurion, lorica segmentata armor, red cloak, crested helmet" },
         { ko: "고대 그리스 히마티온", tag: "ancient Greek himation, draped white toga, laurel wreath, sandals" },
         {
@@ -1179,11 +3252,11 @@ const DB = {
         { ko: "야구 유니폼", tag: "baseball uniform, pinstripe jersey, baseball cap, cleats" },
         { ko: "축구 유니폼", tag: "soccer uniform, athletic jersey, shorts, high socks, cleats" },
         { ko: "복서 파이터 가운", tag: "boxer outfit, hooded satin robe, boxing trunks, hand wraps" },
-        { ko: "수영 선수 수영복", tag: "swimwear, swim jammers, goggles on forehead, bare chest" },
+        { ko: "수영 선수 수영복", tag: "swimwear, swim jammers, goggles on forehead, bare chest", adult: true },
         { ko: "스쿠버 다이빙 웻슈트", tag: "wetsuit, sleek diving suit, goggles, scuba gear" },
         { ko: "승마 기수 복장", tag: "equestrian outfit, tailored riding coat, white breeches, tall boots" },
         { ko: "테니스 선수 룩", tag: "tennis player, polo shirt, athletic shorts, sweatband" },
-        { ko: "온천 타월 한 장", tag: "towel around waist, bare chest, damp hair, hot spring steam" },
+        { ko: "온천 타월 한 장", tag: "towel around waist, bare chest, damp hair, hot spring steam", adult: true },
         { ko: "고프코어 바람막이 셋업", tag: "gorpcore, technical windbreaker, nylon cargo pants, trail shoes" },
         { ko: "올드머니 럭셔리 니트", tag: "old money aesthetic, fine cashmere polo knit, pleated slacks, loafers" },
         { ko: "다크 아카데미아 트렌치", tag: "dark academia, tweed trench coat, roll-neck sweater, leather shoes" },
@@ -1234,7 +3307,7 @@ const DB = {
         { ko: "서머 니트 반팔 룩", tag: "short-sleeve knit polo, lightweight pleated pants, loafers" },
         { ko: "패딩 베스트 조끼 룩", tag: "puffer vest, flannel shirt, denim jeans, boots" },
         { ko: "클래식 피코트 자켓", tag: "peacoat, wool double-breasted jacket, turtleneck, dark jeans" },
-        { ko: "시티 바이크  commuter 룩", tag: "cycling jacket, technical pants, messenger bag, sneakers" },
+        { ko: "시티 바이크 커뮤터 룩", tag: "cycling jacket, technical pants, messenger bag, sneakers" },
         { ko: "그런지 스트라이프 니트", tag: "striped distressed sweater, faded denim jeans, combat boots" },
         { ko: "미니멀 하프 코트", tag: "minimalist half coat, clean roll-neck, slim trousers" },
         { ko: "턱시도 캐주얼 믹스", tag: "tuxedo jacket, casual t-shirt, tailored trousers, sneakers" },
@@ -1243,9 +3316,708 @@ const DB = {
         { ko: "배색 카라니트 룩", tag: "contrast collar knit polo, relaxed slacks, loafers" },
         { ko: "볼드 체인 포인트 스트릿", tag: "black oversized t-shirt, silver chunky chain, cargo pants" },
         { ko: "어반 시크 가죽 코트", tag: "long leather coat, minimalist black knit, dark trousers" },
-        { ko: "트렌디 하프집업 니트", tag: "half-zip knit sweater, straight-fit denim, casual boots" }
+        { ko: "트렌디 하프집업 니트", tag: "half-zip knit sweater, straight-fit denim, casual boots" },
+        { ko: "블레이저 + 슬랙스 교복", tag: "school uniform, blazer, slacks, tie" },
+        { ko: "가디건 + 셔츠 교복", tag: "school uniform, cardigan, shirt, loose tie" },
+        { ko: "체육복 + 트레이닝", tag: "gym uniform, track pants, sports bag" },
+        { ko: "후드 + 조거 팬츠", tag: "hoodie, joggers, sneakers, backpack" },
+        { ko: "롱 코트 + 머플러", tag: "long coat, muffler, gloves, boots" },
+        { ko: "데님 재킷 + 흰티", tag: "denim jacket, white t-shirt, jeans, sneakers" },
+        { ko: "패딩 + 비니", tag: "padded jacket, beanie, scarf, boots" },
+        { ko: "정장 + 노타이", tag: "suit, open collar, no tie, dress shoes" },
+        { ko: "셔츠 + 멜빵바지", tag: "shirt, suspenders, trousers, cap" },
+        { ko: "레인코트", tag: "raincoat, rain boots, hood" },
+        { ko: "카모 재킷 + 카고", tag: "camouflage jacket, cargo pants, boots" },
+        { ko: "라이더 재킷", tag: "riding jacket, helmet, gloves, boots" },
+        { ko: "바텐더 조끼", tag: "bartender, vest, shirt, black apron" },
+        { ko: "의사 가운 + 청진기", tag: "doctor, lab coat, stethoscope, scrubs" },
+        { ko: "수술복", tag: "scrubs, surgical mask, cap" },
+        { ko: "택시 기사 제복", tag: "taxi driver, cap, vest, gloves" },
+        { ko: "농부 작업복", tag: "farmer, overalls, hat, boots, rolled sleeves" },
+        { ko: "어부 장화 세트", tag: "fisherman, rain boots, waterproof jacket, hat" },
+        { ko: "광부 작업복", tag: "miner, helmet with lamp, work clothes, gloves" },
+        { ko: "대장장이 앞치마", tag: "blacksmith, apron, gloves, hammer, bare arms" },
+        { ko: "기사 갑옷 + 망토", tag: "knight, plate armor, cape, gauntlets, sword" },
+        { ko: "용병 레더 코트", tag: "mercenary, leather coat, belts, bandages, sword" },
+        { ko: "현자 로브", tag: "sage, long robe, beard, staff, hat" },
+        { ko: "연금술사 앞치마", tag: "alchemist, apron, goggles, vials, gloves" },
+        { ko: "방랑 검객", tag: "wandering swordsman, tattered cloak, katana, straw hat" },
+        { ko: "사냥꾼 후드 케이프", tag: "hunter, hooded cape, bow, quiver, leather armor" },
+        { ko: "해적 반바지 + 조끼", tag: "pirate, vest, open shirt, bandana, eyepatch" },
+        { ko: "전투 마법사 로브", tag: "battle mage, robe, armor plates, staff, cape" },
+        { ko: "성기사 갑옷", tag: "holy knight, plate armor, white tabard, sword, shield" },
+        { ko: "종군 의무병", tag: "field medic, red cross armband, bag, bandages" },
+        { ko: "정복 장교", tag: "military officer, dress uniform, medals, cap, gloves" },
+        { ko: "수병 세일러", tag: "sailor uniform, navy, cap, neckerchief" },
+        { ko: "카우보이 가죽 조끼", tag: "cowboy, leather vest, hat, boots, bandana" },
+        { ko: "스팀펑크 기술자", tag: "steampunk engineer, goggles, vest, tools, leather gloves" },
+        { ko: "우주 비행사 수트 (낡음)", tag: "worn spacesuit, helmet under arm, patches" },
+        { ko: "사이버 용병", tag: "cyberpunk mercenary, cybernetic arm, armor vest, visor" },
+        { ko: "레이싱 슈트", tag: "racing suit, helmet, gloves, patches" },
+        { ko: "한복 도포", tag: "hanbok, dopo, gat, pouch" },
+        { ko: "무사 갑옷 (두정갑)", tag: "joseon armor, brigandine, helmet, sword" },
+        { ko: "기모노 + 하카마", tag: "kimono, hakama, haori, sandals" },
+        { ko: "스님 승복", tag: "buddhist monk robe, prayer beads, shaved head" },
+        { ko: "중세 도시 서민복", tag: "medieval peasant, tunic, belt, boots, cloth cap" },
+        { ko: "귀족 연미복", tag: "noble tailcoat, cravat, waistcoat, gloves, cane" },
+        { ko: "왕 예복", tag: "king, royal robes, crown, scepter, cape" },
+        { ko: "도서관 사서 조끼", tag: "librarian, vest, glasses, books" },
+        { ko: "바리스타 앞치마", tag: "barista, apron, rolled sleeves, cap" },
+        { ko: "쉐프 + 앞치마", tag: "chef, white uniform, apron, toque" },
+        { ko: "택배 기사 조끼", tag: "courier, cap, vest, box, backpack" },
+        { ko: "소방관 + 헬멧", tag: "firefighter, helmet, jacket, hose" },
+        { ko: "경찰 + 방탄조끼", tag: "police, bulletproof vest, cap, radio" },
+        { ko: "스키복", tag: "ski suit, goggles, beanie, gloves" },
+        { ko: "수영 트렁크 + 후드 수건", tag: "swim trunks, towel, sunglasses", adult: true },
+        { ko: "래쉬가드 + 서핑", tag: "rash guard, board shorts, surfboard" },
+        { ko: "농구 유니폼", tag: "basketball jersey, shorts, sneakers, wristband" },
+        { ko: "축구 유니폼 + 장갑", tag: "goalkeeper, gloves, jersey, shorts" },
+        { ko: "야구 유니폼 + 글러브", tag: "baseball uniform, cap, glove, cleats" },
+        { ko: "유도 도복", tag: "judo gi, black belt, bare feet" },
+        { ko: "검도 호구", tag: "kendo uniform, bogu, shinai" },
+        { ko: "무술가 쿵푸복", tag: "kung fu outfit, chinese martial arts clothes, sash" },
+        { ko: "스코틀랜드 킬트", tag: "kilt, tartan, sporran, vest" },
+        { ko: "아랍 사막 로브", tag: "desert robe, thawb, keffiyeh, belt" },
+        { ko: "러시아 군복 코트", tag: "russian greatcoat, ushanka, boots" },
+        { ko: "학란", tag: "gakuran, school uniform, buttoned jacket" },
+        { ko: "블레이저 교복", tag: "school uniform, blazer, necktie, slacks" },
+        { ko: "카디건 교복", tag: "school uniform, cardigan, loose tie" },
+        { ko: "체육복 + 헤어밴드", tag: "track suit, sweatband" },
+        { ko: "축구 유니폼", tag: "soccer uniform, shin guards, cleats" },
+        { ko: "농구 유니폼", tag: "basketball jersey, shorts, wristband" },
+        { ko: "야구 유니폼", tag: "baseball uniform, cap, glove" },
+        { ko: "럭비 저지", tag: "rugby jersey, shorts, mud" },
+        { ko: "육상 유니폼", tag: "track uniform, running shoes, bib" },
+        { ko: "복싱 가운 + 글러브", tag: "boxing gloves, robe, shorts, tape" },
+        { ko: "유도복", tag: "judo gi, black belt" },
+        { ko: "태권도복", tag: "taekwondo dobok, black belt" },
+        { ko: "검도 도복", tag: "kendo uniform, hakama, bogu" },
+        { ko: "궁도복", tag: "kyudo, hakama, yugake, bow" },
+        { ko: "무에타이 쇼츠", tag: "muay thai shorts, mongkhon, tape" },
+        { ko: "레슬링 유니폼", tag: "wrestling singlet, shoes" },
+        { ko: "후드티 + 조거팬츠", tag: "hoodie, joggers, sneakers" },
+        { ko: "데님 재킷 + 청바지", tag: "denim jacket, jeans, white shirt" },
+        { ko: "스타디움 점퍼", tag: "varsity jacket, jeans, sneakers" },
+        { ko: "오버사이즈 셔츠", tag: "oversized shirt, wide pants, rolled sleeves" },
+        { ko: "카고 팬츠 + 티셔츠", tag: "cargo pants, t-shirt, backpack" },
+        { ko: "니트 + 슬랙스", tag: "knit sweater, slacks, loafers" },
+        { ko: "터틀넥 + 롱코트", tag: "turtleneck, long coat, scarf" },
+        { ko: "트렌치코트", tag: "trench coat, collar up, scarf" },
+        { ko: "피코트 + 머플러", tag: "pea coat, muffler, gloves" },
+        { ko: "패딩 점퍼", tag: "puffer jacket, beanie, scarf" },
+        { ko: "가죽 재킷", tag: "leather jacket, white tee, jeans, boots" },
+        { ko: "라이더 재킷", tag: "biker jacket, gloves, boots" },
+        { ko: "스트리트웨어", tag: "streetwear, oversized hoodie, chain, cap" },
+        { ko: "테크웨어", tag: "techwear, tactical vest, mask, cargo pants" },
+        { ko: "사이버펑크 재킷", tag: "cyberpunk, neon trim jacket, visor, gloves" },
+        { ko: "밴드 룩", tag: "band, leather jacket, ripped jeans, guitar" },
+        { ko: "고스 룩", tag: "goth, black coat, silver rings, chains" },
+        { ko: "펑크 룩", tag: "punk, studded jacket, mohawk, chains" },
+        { ko: "힙합 룩", tag: "hip hop fashion, baggy pants, chain necklace, cap" },
+        { ko: "정장 (넥타이)", tag: "suit, necktie, dress shirt, dress shoes" },
+        { ko: "정장 (넥타이 풀림)", tag: "suit, loose tie, open collar, rolled sleeves" },
+        { ko: "스리피스 수트", tag: "three-piece suit, vest, pocket watch" },
+        { ko: "턱시도", tag: "tuxedo, bow tie, cummerbund" },
+        { ko: "연미복", tag: "tailcoat, white gloves, top hat, cane" },
+        { ko: "집사 복장", tag: "butler, tailcoat, white gloves, monocle" },
+        { ko: "웨이터 복장", tag: "waiter, vest, bow tie, apron" },
+        { ko: "바텐더 복장", tag: "bartender, vest, rolled sleeves, shaker" },
+        { ko: "셰프 복장", tag: "chef, chef hat, double-breasted jacket, apron" },
+        { ko: "바리스타 앞치마", tag: "barista, apron, rolled sleeves" },
+        { ko: "의사 가운", tag: "doctor, lab coat, stethoscope" },
+        { ko: "과학자 백의", tag: "lab coat, goggles, gloves, clipboard" },
+        { ko: "교사 복장", tag: "teacher, shirt, tie, glasses, chalk" },
+        { ko: "사서 복장", tag: "librarian, vest, glasses, books" },
+        { ko: "기자 복장", tag: "reporter, trench coat, press badge, notebook" },
+        { ko: "탐정 코트 + 중절모", tag: "detective, trench coat, fedora, pipe" },
+        { ko: "형사 복장", tag: "detective, suit, loose tie, shoulder holster" },
+        { ko: "경찰 제복", tag: "police uniform, cap, badge, radio" },
+        { ko: "소방관 방화복", tag: "firefighter, helmet, reflective jacket" },
+        { ko: "군복 (위장)", tag: "military uniform, camouflage, combat boots, vest" },
+        { ko: "군 정복", tag: "military dress uniform, medals, peaked cap, gloves" },
+        { ko: "해군 제복", tag: "navy uniform, sailor cap, peacoat" },
+        { ko: "조종사 재킷", tag: "pilot jacket, aviator goggles, scarf" },
+        { ko: "우주복 (헬멧 없이)", tag: "spacesuit, patches, gloves" },
+        { ko: "정비공 점프수트", tag: "mechanic jumpsuit, gloves, rag, grease stains" },
+        { ko: "광부 복장", tag: "miner, helmet lamp, work clothes, gloves" },
+        { ko: "농부 작업복", tag: "farmer, overalls, straw hat, boots" },
+        { ko: "어부 복장", tag: "fisherman, rain jacket, boots, hat" },
+        { ko: "대장장이 복장", tag: "blacksmith, apron, bare arms, gloves, hammer" },
+        { ko: "목수 복장", tag: "carpenter, apron, tool belt, rolled sleeves" },
+        { ko: "화가 앞치마", tag: "painter, smock, beret, paint stains" },
+        { ko: "사진작가 복장", tag: "photographer, vest, camera, jeans" },
+        { ko: "택배 기사 복장", tag: "delivery, cap, vest, box" },
+        { ko: "버스 운전사 제복", tag: "driver uniform, cap, gloves, tie" },
+        { ko: "기사 갑옷", tag: "knight, plate armor, cape, sword" },
+        { ko: "경갑 + 망토", tag: "light armor, cloak, leather belts, gauntlets" },
+        { ko: "궁수 의상", tag: "archer, hooded cloak, bracers, quiver" },
+        { ko: "도적 의상", tag: "rogue, hooded cloak, dagger, leather armor" },
+        { ko: "닌자 복장", tag: "ninja, black outfit, face mask, scarf" },
+        { ko: "암살자 코트", tag: "assassin, hooded coat, daggers" },
+        { ko: "마법사 로브", tag: "wizard, robe, pointed hat, staff, beard" },
+        { ko: "마도사 코트", tag: "mage, long coat, magic circle, tome" },
+        { ko: "성직자 로브", tag: "priest, robe, holy symbol, staff" },
+        { ko: "성기사 갑옷", tag: "paladin, plate armor, tabard, shield" },
+        { ko: "수도승 복장", tag: "monk, robe, prayer beads, shaved head" },
+        { ko: "승려복", tag: "buddhist robe, kasaya, prayer beads" },
+        { ko: "도사복", tag: "taoist robe, long sleeves, topknot, talisman" },
+        { ko: "무사 복장", tag: "samurai, hakama, katana, haori" },
+        { ko: "기모노 + 하오리", tag: "kimono, haori, geta" },
+        { ko: "유카타", tag: "yukata, fan, summer festival" },
+        { ko: "한복", tag: "hanbok, dopo, gat, topknot" },
+        { ko: "한복 + 갓", tag: "hanbok, gat, wide sleeves" },
+        { ko: "중국 장포", tag: "chinese clothes, changshan, mandarin collar" },
+        { ko: "한푸", tag: "hanfu, wide sleeves, long robe, hairpin" },
+        { ko: "쿵푸복", tag: "kung fu outfit, sash, bare feet" },
+        { ko: "중국 무협 복장", tag: "wuxia, flowing robes, sword, ribbons" },
+        { ko: "인도 쿠르타", tag: "kurta, scarf, bangle" },
+        { ko: "아라비안 의상", tag: "arabian, turban, sash, curved sword" },
+        { ko: "아랍 로브", tag: "thawb, keffiyeh, agal, desert" },
+        { ko: "이집트 파라오 의상", tag: "egyptian, gold collar, nemes headdress, kohl" },
+        { ko: "그리스 토가", tag: "greek tunic, toga, laurel wreath" },
+        { ko: "로마 군단병 갑옷", tag: "roman armor, cape, short sword, helmet" },
+        { ko: "바이킹 전사", tag: "viking, fur cloak, braids, axe, leather armor" },
+        { ko: "스코틀랜드 킬트", tag: "kilt, tartan, sporran" },
+        { ko: "중세 농민", tag: "medieval peasant, tunic, belt, cap" },
+        { ko: "중세 귀족", tag: "medieval noble, doublet, cloak, jewelry" },
+        { ko: "르네상스 의상", tag: "renaissance, doublet, hose, ruff, hat" },
+        { ko: "왕 예복", tag: "king, royal robes, crown, scepter, fur trim" },
+        { ko: "왕자 복장", tag: "prince, military coat, epaulettes, cape, sash" },
+        { ko: "해적 의상", tag: "pirate, tricorne hat, open vest, cutlass, eyepatch" },
+        { ko: "선원복", tag: "sailor, striped shirt, bandana" },
+        { ko: "카우보이 의상", tag: "cowboy, hat, vest, boots, bandana" },
+        { ko: "서부 총잡이 코트", tag: "gunslinger, duster coat, gun belt, hat" },
+        { ko: "스팀펑크 의상", tag: "steampunk, goggles, vest, gears, top hat" },
+        { ko: "빅토리안 신사", tag: "victorian gentleman, waistcoat, cravat, top hat" },
+        { ko: "1920년대 갱스터", tag: "1920s, pinstripe suit, fedora, suspenders" },
+        { ko: "1950s 레트로 룩", tag: "1950s, greaser, leather jacket, pompadour" },
+        { ko: "70년대 레트로", tag: "1970s, flared pants, wide collar, sunglasses" },
+        { ko: "광대 의상", tag: "clown, makeup, big shoes, ruffled collar" },
+        { ko: "마술사 의상", tag: "magician, top hat, cape, cards" },
+        { ko: "서커스 단장 복장", tag: "ringmaster, red tailcoat, top hat, whip" },
+        { ko: "무대 의상", tag: "stage outfit, sequins, microphone, jacket" },
+        { ko: "DJ 복장", tag: "dj, headphones, cap, oversized jacket" },
+        { ko: "수영복 (트렁크)", tag: "swim trunks, bare chest, sunglasses", adult: true },
+        { ko: "서핑 복장", tag: "wetsuit, surfboard, wet hair" },
+        { ko: "다이빙 슈트", tag: "diving suit, goggles, flippers" },
+        { ko: "스노보드 복장", tag: "snowboard, goggles, beanie, jacket" },
+        { ko: "스키복", tag: "ski suit, goggles, gloves" },
+        { ko: "등산복 + 배낭", tag: "hiking outfit, backpack, windbreaker" },
+        { ko: "캠핑 복장", tag: "fleece jacket, beanie, outdoors, boots" },
+        { ko: "레인코트", tag: "raincoat, hood, rain boots" },
+        { ko: "검은 학란 + 망토", tag: "gakuran, school uniform, cape, cap" },
+        { ko: "학란 단추 풀림", tag: "gakuran, open jacket, white shirt, delinquent" },
+        { ko: "블레이저 교복 + 넥타이 느슨", tag: "school uniform, blazer, loose necktie, untucked shirt" },
+        { ko: "교복 + 니트 조끼", tag: "school uniform, sweater vest, collared shirt, slacks" },
+        { ko: "교복 + 후드 겹쳐 입기", tag: "school uniform, hoodie under blazer, sneakers" },
+        { ko: "교복 + 롱코트 (겨울)", tag: "school uniform, long coat, scarf, gloves, winter" },
+        { ko: "교복 셔츠 + 반팔", tag: "school uniform, short sleeves, necktie, summer" },
+        { ko: "학생회장 교복", tag: "school uniform, armband, glasses, student council president" },
+        { ko: "불량 학생 교복", tag: "school uniform, delinquent, open collar, chain, bandaid" },
+        { ko: "마법학교 로브 교복", tag: "wizard school uniform, robe, tie, wand, academy" },
+        { ko: "기숙학교 교복", tag: "academy uniform, cape, emblem, gloves" },
+        { ko: "졸업식 가운", tag: "graduation, gown, mortarboard, diploma" },
+        { ko: "바시티 재킷", tag: "varsity jacket, white t-shirt, jeans" },
+        { ko: "체육복 + 수건", tag: "gym uniform, towel around neck, sweat", adult: true },
+        { ko: "사이버 용병", tag: "cyberpunk, armored jacket, cybernetic arm, visor" },
+        { ko: "사이버 해커", tag: "cyberpunk, hoodie, neon glasses, cables" },
+        { ko: "네온 바이커", tag: "cyberpunk, glowing neon jacket, motorcycle helmet" },
+        { ko: "테크웨어 닌자", tag: "techwear, ninja, face mask, straps" },
+        { ko: "플러그슈트", tag: "plugsuit, bodysuit, mecha pilot" },
+        { ko: "메카 파일럿", tag: "mecha pilot suit, helmet, harness" },
+        { ko: "우주 해적 선장", tag: "space pirate, long coat, eyepatch, blaster" },
+        { ko: "우주 함대 제복", tag: "futuristic uniform, starship officer, epaulettes" },
+        { ko: "안드로이드 집사", tag: "android, butler, mechanical joints, glowing eyes" },
+        { ko: "홀로그램 코트", tag: "futuristic, holographic coat, glowing neon" },
+        { ko: "포스트 아포칼립스 방랑자", tag: "post-apocalyptic, scavenger, gas mask, tattered coat" },
+        { ko: "사막 스캐빈저", tag: "scavenger, goggles, desert scarf, patched clothes" },
+        { ko: "클락워크 발명가", tag: "clockwork, steampunk, goggles, waistcoat, gears" },
+        { ko: "엑소슈트 병사", tag: "exo-suit, armor plates, rifle, helmet" },
+        { ko: "SF 특수부대", tag: "futuristic military, tactical armor, visor, rifle" },
+        { ko: "흑기사", tag: "black armor, knight, dark cape, greatsword" },
+        { ko: "성기사 + 백색 망토", tag: "paladin, silver armor, white cape, holy sword" },
+        { ko: "용기사", tag: "dragon knight, scaled armor, lance, cape" },
+        { ko: "근위 기사", tag: "royal guard, knight, ornate armor, halberd" },
+        { ko: "엘프 레인저", tag: "archer, green hooded cloak, longbow, leather armor" },
+        { ko: "음유시인", tag: "bard, feathered hat, lute, cape" },
+        { ko: "네크로맨서", tag: "necromancer, black robe, skull staff, bone ornaments" },
+        { ko: "흑마법사", tag: "dark mage, black robe, glowing runes, staff" },
+        { ko: "대마법사", tag: "archmage, ornate robe, long beard, staff" },
+        { ko: "드루이드", tag: "druid, leaf cloak, antlers, wooden staff" },
+        { ko: "샤먼", tag: "shaman, fur cloak, feathers, bone necklace" },
+        { ko: "엑소시스트 신부", tag: "exorcist, priest, cassock, rosary, holy water" },
+        { ko: "퇴마사 코트", tag: "exorcist, black coat, talismans, sword" },
+        { ko: "플레이그 닥터", tag: "plague doctor, beak mask, long coat, cane" },
+        { ko: "뱀파이어 백작", tag: "vampire, victorian coat, cravat, red-lined cape" },
+        { ko: "빅토리안 탐정", tag: "victorian, inverness coat, deerstalker, pipe" },
+        { ko: "연금술사", tag: "alchemist, leather apron, goggles, potion belt" },
+        { ko: "해적 선장", tag: "pirate captain, long coat, tricorne hat, cutlass" },
+        { ko: "암살자 후드", tag: "assassin, white hood, hidden blade, sash" },
+        { ko: "검투사", tag: "gladiator, leather armor, shoulder guard, gladius" },
+        { ko: "로마 백부장", tag: "centurion, roman armor, red cape, crested helmet" },
+        { ko: "바바리안", tag: "barbarian, fur, leather straps, greataxe, bare arms" },
+        { ko: "바이킹 족장", tag: "viking, fur cloak, braided beard, axe, shield" },
+        { ko: "인형사", tag: "puppeteer, strings, tailcoat, marionette" },
+        { ko: "마왕 예복", tag: "demon lord, black armor, cape, horns crown" },
+        { ko: "중세 왕자", tag: "medieval, prince, tunic, cape, crown" },
+        { ko: "르네상스 귀족", tag: "renaissance, doublet, ruff collar, feathered hat" },
+        { ko: "로코코 귀족", tag: "rococo, frock coat, cravat, powdered wig" },
+        { ko: "대장장이 견습생", tag: "blacksmith, apron, gloves, hammer, soot" },
+        { ko: "사무라이 갑옷", tag: "samurai, armor, kabuto, katana" },
+        { ko: "낭인", tag: "samurai, ronin, worn kimono, straw hat, katana" },
+        { ko: "닌자 (전통)", tag: "shinobi, ninja, black garb, mask, kunai" },
+        { ko: "가부키 배우", tag: "kabuki, kimono, face paint, wig" },
+        { ko: "음양사", tag: "onmyoji, kariginu, eboshi hat, talismans" },
+        { ko: "신관 (칸누시)", tag: "kannushi, white robe, hakama, eboshi" },
+        { ko: "다이쇼 서생", tag: "taisho, hakama, kimono, student cap, boots" },
+        { ko: "하오리 + 기모노 (외출)", tag: "kimono, haori, hakama, geta" },
+        { ko: "유카타 + 부채", tag: "yukata, fan, festival, geta" },
+        { ko: "조선 선비", tag: "joseon, dopo, gat hat, fan" },
+        { ko: "조선 무관", tag: "joseon, military official, armor, gat hat, sword" },
+        { ko: "조선 왕 곤룡포", tag: "joseon, emperor, gonryongpo, crown" },
+        { ko: "한복 (현대)", tag: "hanbok, modern, vest, jacket" },
+        { ko: "치파오 남성 장삼", tag: "changshan, mandarin collar, cloth shoes" },
+        { ko: "무협 검객", tag: "wuxia, swordsman, flowing robes, hair tie, sword" },
+        { ko: "선협 신선", tag: "xianxia, cultivator, white robes, hairpin, floating sword" },
+        { ko: "몽골 기마병", tag: "deel, fur hat, bow, boots, sash" },
+        { ko: "고대 그리스", tag: "chiton, himation, laurel wreath, sandals" },
+        { ko: "이집트 파라오", tag: "pharaoh, egyptian, nemes, gold collar" },
+        { ko: "사막 유목민", tag: "desert nomad, keffiyeh, layered robes, curved dagger" },
+        { ko: "아이돌 무대의상 (제복풍)", tag: "idol, stage, military-style jacket, epaulettes, microphone" },
+        { ko: "아이돌 무대의상 (화이트)", tag: "idol, stage outfit, white suit, sequins" },
+        { ko: "아이돌 무대의상 (블랙)", tag: "idol, stage outfit, black leather, chains, earpiece" },
+        { ko: "록스타", tag: "rockstar, leather jacket, electric guitar, chains" },
+        { ko: "비주얼계 밴드", tag: "visual kei, stage, black lace, heavy makeup, chains" },
+        { ko: "마술사", tag: "magician, top hat, cape, wand, cards" },
+        { ko: "서커스 단장", tag: "ringmaster, circus, red tailcoat, top hat" },
+        { ko: "서커스 곡예사", tag: "circus, acrobat, sparkling costume" },
+        { ko: "광대", tag: "clown, harlequin, diamond pattern, ruffled collar" },
+        { ko: "오페라 유령", tag: "opera, half mask, tuxedo, cape" },
+        { ko: "호스트 정장", tag: "host suit, open collar, silver accessories" },
+        { ko: "재즈 밴드 정장", tag: "stage, jazz, pinstripe suit, saxophone" },
+        { ko: "코스프레 히어로", tag: "cosplay, hero suit, cape, mask" },
+        { ko: "키구루미 파자마", tag: "kigurumi, animal hood, pajamas" },
+        { ko: "1950년대 그리저", tag: "1950s, greaser, leather jacket, pompadour, jeans" },
+        { ko: "플래퍼 시대 신사", tag: "flapper era, suspenders, newsboy cap, bow tie" },
+        { ko: "집사 + 회중시계", tag: "butler, tailcoat, pocket watch, white gloves" },
+        { ko: "마피아 정장", tag: "mafia, black suit, fedora, overcoat" },
+        { ko: "카지노 딜러", tag: "casino dealer, vest, bow tie, cards" },
+        { ko: "펜싱 유니폼", tag: "fencing uniform, mask, foil" },
+        { ko: "승마복", tag: "equestrian, riding jacket, boots, helmet" },
+        { ko: "골프 웨어", tag: "golf, polo shirt, visor, golf club" },
+        { ko: "사파리 탐험가", tag: "safari, explorer, pith helmet, khaki" },
+        { ko: "나폴레옹 시대 장교", tag: "napoleonic, officer, bicorne, epaulettes" },
+        { ko: "세계대전 병사", tag: "world war, soldier, greatcoat, helmet, rifle" },
+        { ko: "트렌치코트 + 터틀넥", tag: "trench coat, turtleneck, slacks" },
+        { ko: "가죽 재킷 + 흰 티", tag: "leather jacket, white t-shirt, black jeans, boots" },
+        { ko: "오버핏 셔츠 + 와이드 슬랙스", tag: "oversized shirt, wide slacks, loafers" },
+        { ko: "카디건 + 셔츠", tag: "cardigan, collared shirt, chinos" },
+        { ko: "청청 패션", tag: "denim jacket, jeans, white sneakers" },
+        { ko: "레트로 트랙수트", tag: "track suit, retro, sneakers, gold chain" },
+        { ko: "워크웨어 재킷", tag: "workwear, chore jacket, cargo pants, boots" },
+        { ko: "다크 아카데미아", tag: "dark academia, tweed blazer, turtleneck, trousers" },
+        { ko: "고프코어", tag: "gorpcore, windbreaker, fleece, hiking boots" },
+        { ko: "그런지", tag: "grunge, flannel shirt, ripped jeans, combat boots" },
+        { ko: "스케이터", tag: "skater, oversized t-shirt, beanie, skateboard" },
+        { ko: "힙합", tag: "hip hop fashion, baggy jeans, oversized jersey, chain" },
+        { ko: "스트리트 패딩", tag: "puffer jacket, beanie, cargo pants" },
+        { ko: "미니멀 모노톤", tag: "monochrome, black turtleneck, slacks, minimalist" },
+        { ko: "올블랙", tag: "all black, black coat, black boots" },
+        { ko: "코듀로이 재킷", tag: "corduroy jacket, turtleneck, trousers" },
+        { ko: "니트 + 코트", tag: "knit sweater, overcoat, scarf" },
+        { ko: "아웃도어 바람막이", tag: "windbreaker, hood, hiking pants" },
+        { ko: "파자마", tag: "pajamas, slippers, messy hair" },
+        { ko: "홈웨어 후드", tag: "loungewear, hoodie, sweatpants, socks" },
+        { ko: "알로하 셔츠", tag: "aloha shirt, shorts, sunglasses, sandals" },
+        { ko: "린넨 셔츠 + 반바지", tag: "linen shirt, shorts, sandals" },
+        { ko: "수영복 + 래쉬가드", tag: "swim trunks, rash guard, wet hair" },
+        { ko: "작업복 멜빵", tag: "overalls, work clothes, gloves" },
+        { ko: "피 묻은 의사 가운", tag: "horror, lab coat, blood stains, surgical mask, scalpel", mood: "horror" },
+        { ko: "구속복", tag: "straitjacket, white, belts, buckles, barefoot", mood: "horror" },
+        { ko: "장례식 정장", tag: "funeral, black suit, black tie, umbrella, rain", mood: "horror" },
+        { ko: "장의사", tag: "undertaker, top hat, long black coat, coffin", mood: "horror" },
+        { ko: "흡혈귀 백작 (공포)", tag: "vampire, black cape, blood on mouth, candelabra", mood: "horror" },
+        { ko: "좀비 교복", tag: "zombie, torn school uniform, pale skin, dirt", mood: "horror" },
+        { ko: "병원 환자복", tag: "hospital gown, iv drip, bandages, horror", mood: "horror" },
+        { ko: "컬트 교주", tag: "cultist, hooded robe, ritual mask, candles", mood: "horror" },
+        { ko: "사신 로브", tag: "grim reaper, black hooded robe, scythe", mood: "horror" },
+        { ko: "역병 의사", tag: "plague doctor, beak mask, black coat, cane", mood: "horror" },
+        { ko: "묘지기", tag: "gravekeeper, long coat, lantern, shovel, fog", mood: "horror" },
+        { ko: "도살자 앞치마", tag: "butcher, bloody apron, cleaver, horror", mood: "horror" },
+        { ko: "공포 피에로", tag: "creepy clown, torn costume, smeared makeup", mood: "horror" },
+        { ko: "퇴마사 (낡은 사제복)", tag: "exorcist, torn cassock, rosary, holy water, blood stains", mood: "horror" },
+        { ko: "심령 탐정", tag: "occult detective, trench coat, talismans, flashlight", mood: "horror" },
+        { ko: "인체 실험체", tag: "test subject, white bodysuit, barcode, number tag", mood: "horror" },
+        { ko: "흑마술사", tag: "occult, black robe, pentagram, ritual dagger", mood: "horror" },
+        { ko: "박제사", tag: "taxidermist, leather apron, rubber gloves", mood: "horror" },
+        { ko: "허수아비 복장", tag: "creepy scarecrow, burlap sack mask, straw, tattered coat", mood: "horror" },
+        { ko: "유령 신사", tag: "ghost, victorian suit, translucent, pale", mood: "horror" },
+        { ko: "축구 유니폼", tag: "soccer uniform, jersey, shin guards, cleats", mood: "sports" },
+        { ko: "골키퍼", tag: "goalkeeper, gloves, jersey, shorts", mood: "sports" },
+        { ko: "농구 유니폼", tag: "basketball uniform, jersey, headband, high-top sneakers", mood: "sports" },
+        { ko: "배구 유니폼", tag: "volleyball uniform, knee pads, shorts", mood: "sports" },
+        { ko: "야구 투수", tag: "baseball uniform, cap, glove, pitcher", mood: "sports" },
+        { ko: "야구 포수", tag: "baseball, catcher gear, mask, chest protector", mood: "sports" },
+        { ko: "미식축구", tag: "american football, helmet, shoulder pads, jersey", mood: "sports" },
+        { ko: "럭비", tag: "rugby jersey, shorts, mud", mood: "sports" },
+        { ko: "아이스하키", tag: "ice hockey, jersey, helmet, hockey stick, skates", mood: "sports" },
+        { ko: "테니스", tag: "tennis, polo shirt, shorts, racket, wristband", mood: "sports" },
+        { ko: "탁구", tag: "table tennis, polo shirt, paddle", mood: "sports" },
+        { ko: "육상 단거리", tag: "track and field, racing singlet, bib number, spikes", mood: "sports" },
+        { ko: "마라톤", tag: "marathon, running shirt, bib number, sweat", mood: "sports" },
+        { ko: "수영 선수", tag: "competition swimsuit, swim cap, goggles, wet hair", mood: "sports", adult: true },
+        { ko: "서핑", tag: "surfing, wetsuit, surfboard", mood: "sports" },
+        { ko: "스노보드", tag: "snowboarding, snowboard jacket, goggles, beanie", mood: "sports" },
+        { ko: "스키 선수", tag: "skiing, ski suit, goggles, ski poles", mood: "sports" },
+        { ko: "클라이밍", tag: "rock climbing, harness, chalk bag, tank top", mood: "sports" },
+        { ko: "복싱", tag: "boxing, boxing gloves, shorts, hand wraps", mood: "sports" },
+        { ko: "무에타이", tag: "muay thai, mongkhon, shorts, hand wraps", mood: "sports" },
+        { ko: "레슬링", tag: "wrestling, singlet, wrestling shoes", mood: "sports" },
+        { ko: "유도", tag: "judo, judogi, black belt", mood: "sports" },
+        { ko: "태권도", tag: "taekwondo, dobok, black belt", mood: "sports" },
+        { ko: "검도", tag: "kendo, bogu, hakama, shinai", mood: "sports" },
+        { ko: "펜싱", tag: "fencing, fencing uniform, mask, sabre", mood: "sports" },
+        { ko: "승마", tag: "equestrian, riding jacket, riding boots, helmet", mood: "sports" },
+        { ko: "골프", tag: "golf, polo shirt, golf club, cap", mood: "sports" },
+        { ko: "사이클", tag: "cycling, cycling jersey, helmet", mood: "sports" },
+        { ko: "스케이트보드", tag: "skateboarding, oversized t-shirt, beanie, skateboard", mood: "sports" },
+        { ko: "조정 선수", tag: "rowing, athletic singlet, oar", mood: "sports" },
+        { ko: "등산", tag: "hiking, windbreaker, backpack, boots", mood: "sports" },
+        { ko: "1920년대 갱스터", tag: "1920s, pinstripe suit, fedora, tommy gun case", mood: "retro" },
+        { ko: "1920년대 신사", tag: "1920s, three-piece suit, flat cap, suspenders", mood: "retro" },
+        { ko: "1930년대 탐정", tag: "1930s, trench coat, fedora, noir", mood: "retro" },
+        { ko: "1940년대 파일럿", tag: "1940s, bomber jacket, aviator cap, scarf", mood: "retro" },
+        { ko: "1950년대 그리저", tag: "1950s, greaser, leather jacket, pompadour, cuffed jeans", mood: "retro" },
+        { ko: "1950년대 로커빌리", tag: "1950s, rockabilly, bowling shirt, slicked hair", mood: "retro" },
+        { ko: "1960년대 모드", tag: "1960s, mod fashion, slim suit, parka", mood: "retro" },
+        { ko: "1970년대 디스코", tag: "1970s, disco, wide collar shirt, bell bottoms, platform shoes", mood: "retro" },
+        { ko: "1970년대 히피", tag: "1970s, hippie, fringe vest, headband, peace sign", mood: "retro" },
+        { ko: "1980년대 뉴웨이브", tag: "1980s, new wave, blazer, rolled sleeves, sunglasses", mood: "retro" },
+        { ko: "1980년대 메탈", tag: "1980s, heavy metal, leather, studs, long hair", mood: "retro" },
+        { ko: "1990년대 그런지", tag: "1990s, grunge, flannel shirt, ripped jeans", mood: "retro" },
+        { ko: "1990년대 힙합", tag: "1990s, hip hop fashion, oversized jersey, baggy jeans, bandana", mood: "retro" },
+        { ko: "빅토리안 신사", tag: "victorian, frock coat, top hat, cravat, cane", mood: "retro" },
+        { ko: "에드워디안 신사", tag: "edwardian, boater hat, striped blazer", mood: "retro" },
+        { ko: "리젠시 신사", tag: "regency, tailcoat, cravat, riding boots", mood: "retro" },
+        { ko: "로코코 귀족", tag: "rococo, frock coat, powdered wig, lace cuffs", mood: "retro" },
+        { ko: "르네상스 귀족", tag: "renaissance, doublet, ruff, feathered cap", mood: "retro" },
+        { ko: "중세 기사 수련생", tag: "medieval, squire, tunic, cloak, wooden sword", mood: "retro" },
+        { ko: "중세 농부", tag: "medieval, peasant tunic, straw hat, pitchfork", mood: "retro" },
+        { ko: "서부 카우보이", tag: "wild west, cowboy, chaps, bandana, lasso", mood: "retro" },
+        { ko: "서부 보안관", tag: "wild west, sheriff, badge, vest, revolver", mood: "retro" },
+        { ko: "나폴레옹 시대 군복", tag: "napoleonic, hussar jacket, shako, sabre", mood: "retro" },
+        { ko: "2차대전 장교", tag: "world war ii, officer uniform, peaked cap, greatcoat", mood: "retro" },
+        { ko: "조선 개화기 모던보이", tag: "1920s, modern boy, round glasses, fedora, korean", mood: "retro" },
+        { ko: "다이쇼 서생", tag: "taisho, student cap, kimono, hakama, boots", mood: "retro" },
+        { ko: "레트로 벨보이", tag: "1950s, bellboy, pillbox hat, red uniform", mood: "retro" },
+        { ko: "비주얼계", tag: "visual kei, black lace, heavy makeup, chains, platform boots", mood: "subculture" },
+        { ko: "고스", tag: "goth, black coat, silver rings, dark eyeliner", mood: "subculture" },
+        { ko: "펑크", tag: "punk, studded leather jacket, mohawk, tartan pants", mood: "subculture" },
+        { ko: "이모", tag: "emo, side bangs, band t-shirt, studded belt, skinny jeans", mood: "subculture" },
+        { ko: "스킨헤드 펑크", tag: "punk, bomber jacket, suspenders, combat boots", mood: "subculture" },
+        { ko: "스케이터", tag: "skater, beanie, oversized t-shirt, vans", mood: "subculture" },
+        { ko: "힙합", tag: "hip hop fashion, chain necklace, oversized hoodie, cap", mood: "subculture" },
+        { ko: "스트릿 하이프비스트", tag: "streetwear, hypebeast, logo hoodie, chunky sneakers", mood: "subculture" },
+        { ko: "테크웨어", tag: "techwear, black straps, cargo pants, mask", mood: "subculture" },
+        { ko: "다크 아카데미아", tag: "dark academia, tweed blazer, turtleneck, book", mood: "subculture" },
+        { ko: "라이트 아카데미아", tag: "light academia, cream sweater, slacks, books", mood: "subculture" },
+        { ko: "그런지", tag: "grunge, flannel, ripped jeans, beanie", mood: "subculture" },
+        { ko: "보이 로리타 (왕자계)", tag: "ouji, kodona, shorts, knee socks, top hat", mood: "subculture" },
+        { ko: "갸루오", tag: "gyaru-o, tanned skin, bleached hair, silver accessories", mood: "subculture" },
+        { ko: "호스트계", tag: "host, shiny suit, styled hair, silver necklace", mood: "subculture" },
+        { ko: "양키", tag: "yankii, tokkoufuku, long coat, pompadour", mood: "subculture" },
+        { ko: "이보이", tag: "e-boy, chain, layered long sleeves, painted nails", mood: "subculture" },
+        { ko: "스팀펑크", tag: "steampunk, goggles, waistcoat, gears, top hat", mood: "subculture" },
+        { ko: "밴드보이", tag: "band, guitar case, hoodie, sneakers", mood: "subculture" },
+        { ko: "코스플레이어", tag: "cosplay, wig, convention badge", mood: "subculture" },
+        { ko: "오타쿠", tag: "otaku, itabag, glasses, checkered shirt", mood: "subculture" },
+        { ko: "피터팬", tag: "peter pan, green tunic, feathered cap, dagger", mood: "fairytale" },
+        { ko: "후크 선장", tag: "captain hook, red coat, hook hand, tricorne hat", mood: "fairytale" },
+        { ko: "모자 장수", tag: "mad hatter, oversized top hat, tailcoat, teacup", mood: "fairytale" },
+        { ko: "하얀 토끼", tag: "white rabbit, waistcoat, pocket watch, rabbit ears", mood: "fairytale" },
+        { ko: "체셔 고양이", tag: "cheshire cat, striped hoodie, cat ears, grin", mood: "fairytale" },
+        { ko: "백마 탄 왕자", tag: "fairy tale prince, white uniform, cape, crown", mood: "fairytale" },
+        { ko: "야수", tag: "beauty and the beast, blue tailcoat, torn cape, rose", mood: "fairytale" },
+        { ko: "장화 신은 고양이", tag: "puss in boots, cavalier hat, boots, feather, cat ears", mood: "fairytale" },
+        { ko: "피노키오", tag: "pinocchio, red shorts, suspenders, feather cap", mood: "fairytale" },
+        { ko: "호두까기 병정", tag: "nutcracker, toy soldier uniform, christmas", mood: "fairytale" },
+        { ko: "헨젤", tag: "hansel and gretel, lederhosen, breadcrumbs", mood: "fairytale" },
+        { ko: "늑대 (빨간 망토)", tag: "big bad wolf, wolf ears, nightcap, grandmother clothes", mood: "fairytale" },
+        { ko: "양치기 소년", tag: "shepherd boy, tunic, crook, sheep", mood: "fairytale" },
+        { ko: "잭과 콩나무", tag: "jack and the beanstalk, patched vest, magic beans", mood: "fairytale" },
+        { ko: "하멜른의 피리 부는 사나이", tag: "pied piper, harlequin coat, flute, rats", mood: "fairytale" },
+        { ko: "오즈의 양철 나무꾼", tag: "tin man, metal armor, funnel hat, axe", mood: "fairytale" },
+        { ko: "선녀와 나무꾼", tag: "korean folktale, woodcutter, hanbok, axe", mood: "fairytale" },
+        { ko: "그림책 마법사", tag: "storybook wizard, patchwork robe, star hat", mood: "fairytale" },
+        { ko: "줄무늬 파자마", tag: "pajamas, striped pajamas, slippers, messy hair", mood: "home" },
+        { ko: "동물 잠옷", tag: "animal onesie, hood with ears, slippers", mood: "home" },
+        { ko: "목욕 가운", tag: "bathrobe, towel around neck, slippers", mood: "home", adult: true },
+        { ko: "러닝셔츠 + 반바지", tag: "tank top, shorts, house, messy hair", mood: "home" },
+        { ko: "앞치마 + 홈웨어", tag: "apron, house clothes, rolled sleeves, kitchen", mood: "home" },
+        { ko: "게이머 홈웨어", tag: "loungewear, headset, hoodie, energy drink", mood: "home" },
+        { ko: "담요 두른 잠옷", tag: "pajamas, blanket over shoulders, mug, socks", mood: "home" }
     ],
 
+    // ---- 액세서리 (머리장식·안경·모자·목·손·귀·메이크업) ----
+    accessory: [
+        { ko: "머리 리본", tag: "hair ribbon" },
+        { ko: "헤어밴드", tag: "hairband" },
+        { ko: "큰 머리 리본", tag: "hair bow" },
+        { ko: "헤어핀", tag: "hairclip" },
+        { ko: "머리 꽃 장식", tag: "hair flower" },
+        { ko: "머리 장식", tag: "hair ornament" },
+        { ko: "곱창 밴드", tag: "scrunchie" },
+        { ko: "비녀", tag: "hair stick" },
+        { ko: "칸자시", tag: "kanzashi" },
+        { ko: "머리 방울", tag: "hair bell" },
+        { ko: "X자 헤어핀", tag: "x hair ornament" },
+        { ko: "머리띠 (카추샤)", tag: "headband" },
+        { ko: "안경", tag: "glasses" },
+        { ko: "둥근 안경", tag: "round eyewear" },
+        { ko: "반무테 안경", tag: "semi-rimless eyewear" },
+        { ko: "선글라스", tag: "sunglasses" },
+        { ko: "외알 안경", tag: "monocle" },
+        { ko: "안대", tag: "eyepatch" },
+        { ko: "머리 위 고글", tag: "goggles on head" },
+        { ko: "베레모", tag: "beret" },
+        { ko: "야구 모자", tag: "baseball cap" },
+        { ko: "마녀 모자", tag: "witch hat" },
+        { ko: "톱 햇", tag: "top hat" },
+        { ko: "비니", tag: "beanie" },
+        { ko: "밀짚모자", tag: "straw hat" },
+        { ko: "후드 쓴 모습", tag: "hood up" },
+        { ko: "베일", tag: "veil" },
+        { ko: "티아라", tag: "tiara" },
+        { ko: "왕관", tag: "crown" },
+        { ko: "헤드폰", tag: "headphones" },
+        { ko: "고양이 귀 헤드폰", tag: "cat ear headphones" },
+        { ko: "헤드셋", tag: "headset" },
+        { ko: "초커", tag: "choker" },
+        { ko: "목걸이", tag: "necklace" },
+        { ko: "펜던트", tag: "pendant" },
+        { ko: "목도리", tag: "scarf" },
+        { ko: "방울 초커", tag: "bell, neck bell" },
+        { ko: "목줄 같은 칼라", tag: "collar" },
+        { ko: "보타이", tag: "bowtie" },
+        { ko: "넥타이", tag: "necktie" },
+        { ko: "리본 타이", tag: "neck ribbon" },
+        { ko: "장갑", tag: "gloves" },
+        { ko: "손가락 없는 장갑", tag: "fingerless gloves" },
+        { ko: "팔꿈치 장갑", tag: "elbow gloves" },
+        { ko: "팔찌", tag: "bracelet" },
+        { ko: "손목 밴드", tag: "wristband" },
+        { ko: "반지", tag: "ring" },
+        { ko: "귀걸이", tag: "earrings" },
+        { ko: "드롭 귀걸이", tag: "dangle earrings" },
+        { ko: "링 귀걸이", tag: "hoop earrings" },
+        { ko: "한쪽 귀걸이", tag: "single earring" },
+        { ko: "귀 피어싱", tag: "ear piercing" },
+        { ko: "마스크 (위생)", tag: "mouth mask" },
+        { ko: "여우 가면 (머리 옆)", tag: "fox mask, mask on head" },
+        { ko: "반가면", tag: "half mask" },
+        { ko: "아이섀도", tag: "eyeshadow" },
+        { ko: "붉은 아이섀도", tag: "red eyeshadow" },
+        { ko: "아이라이너", tag: "eyeliner" },
+        { ko: "립스틱", tag: "lipstick" },
+        { ko: "긴 속눈썹", tag: "long eyelashes" },
+        { ko: "색깔 속눈썹", tag: "colored eyelashes" },
+        { ko: "매니큐어", tag: "nail polish" },
+        { ko: "반창고", tag: "bandaid on cheek" },
+        { ko: "눈물점", tag: "mole under eye" },
+        { ko: "주근깨", tag: "freckles" },
+        { ko: "송곳니", tag: "fang" },
+        { ko: "스카프 두건", tag: "bandana" },
+        { ko: "장식 케이프", tag: "capelet" },
+        { ko: "어깨 망토", tag: "cape" },
+        { ko: "고글", tag: "goggles" },
+        { ko: "귀마개", tag: "earmuffs" },
+        { ko: "방한 귀덮개 모자", tag: "ushanka, fur hat" },
+        { ko: "바이저", tag: "visor cap" },
+        { ko: "카우보이 모자", tag: "cowboy hat" },
+        { ko: "헬멧", tag: "helmet" },
+        { ko: "보안경", tag: "safety goggles" },
+        { ko: "가면 (오페라)", tag: "opera mask, masquerade mask" },
+        { ko: "여우 가면", tag: "fox mask" },
+        { ko: "털 장식 목도리", tag: "fur scarf, fur trim" },
+        { ko: "망토 브로치", tag: "cape, brooch" },
+        { ko: "어깨 갑옷", tag: "pauldrons, shoulder armor" },
+        { ko: "가죽 허리벨트 파우치", tag: "belt pouch, pouch" },
+        { ko: "팔 보호대", tag: "bracers, arm guards" },
+        { ko: "정강이 보호대", tag: "greaves, shin guards" },
+        { ko: "부츠 + 박차", tag: "boots, spurs" },
+        { ko: "레그 워머", tag: "leg warmers" },
+        { ko: "손목 시계", tag: "wristwatch" },
+        { ko: "스마트워치", tag: "smartwatch" },
+        { ko: "가방끈", tag: "shoulder bag, strap" },
+        { ko: "백팩", tag: "backpack" },
+        { ko: "메신저 백", tag: "messenger bag" },
+        { ko: "작은 지갑", tag: "small bag, handbag" },
+        { ko: "꽃 머리관", tag: "flower crown, head wreath" },
+        { ko: "깃털 머리 장식", tag: "feather hair ornament" },
+        { ko: "리본 머리끈", tag: "hair ribbon, ponytail" },
+        { ko: "방울 머리끈", tag: "hair bobbles" },
+        { ko: "가발 쓴 모습", tag: "wig, wig on head" },
+        { ko: "수염", tag: "beard, mustache" },
+        { ko: "콧수염", tag: "mustache" },
+        { ko: "안경 + 줄", tag: "glasses, glasses chain" },
+        { ko: "목에 건 카메라", tag: "camera around neck" },
+        { ko: "목에 건 이어폰", tag: "earphones around neck" },
+        { ko: "고양이 방울 달린 목줄", tag: "bell collar, cat collar" },
+        { ko: "리본 초커", tag: "ribbon choker" },
+        { ko: "은 십자가 목걸이", tag: "cross necklace, silver" },
+        { ko: "부적 목걸이", tag: "amulet, talisman necklace" },
+        { ko: "메달 (목걸이)", tag: "medal, necklace" },
+        { ko: "군번줄", tag: "dog tags" },
+        { ko: "스카프 (실크)", tag: "silk scarf, neck scarf" },
+        { ko: "손수건", tag: "handkerchief" },
+        { ko: "장식 열쇠 달린 벨트", tag: "key, belt, chain" },
+        { ko: "둥근 안경", tag: "round glasses" },
+        { ko: "각진 안경", tag: "square glasses" },
+        { ko: "무테 안경", tag: "rimless eyewear" },
+        { ko: "머리 위 선글라스", tag: "sunglasses on head" },
+        { ko: "모노클", tag: "monocle" },
+        { ko: "의료용 안대", tag: "medical eyepatch" },
+        { ko: "붕대 감은 눈", tag: "bandage over eye" },
+        { ko: "보호 안경", tag: "safety glasses" },
+        { ko: "마스크", tag: "surgical mask" },
+        { ko: "검은 마스크", tag: "black mask, mouth mask" },
+        { ko: "고양이 가면", tag: "cat mask" },
+        { ko: "도깨비 가면", tag: "oni mask" },
+        { ko: "오페라 가면", tag: "masquerade mask" },
+        { ko: "베네치아 가면", tag: "venetian mask" },
+        { ko: "페이스 페인팅", tag: "face paint" },
+        { ko: "볼 반창고", tag: "bandaid on cheek" },
+        { ko: "볼 거즈", tag: "gauze on cheek" },
+        { ko: "코 반창고", tag: "bandaid on nose" },
+        { ko: "이마 붕대", tag: "bandage on head" },
+        { ko: "이마 거즈", tag: "gauze on forehead" },
+        { ko: "머리 붕대", tag: "head bandage" },
+        { ko: "입술 점", tag: "mole under mouth" },
+        { ko: "홍조", tag: "blush" },
+        { ko: "스티커 볼", tag: "blush stickers" },
+        { ko: "얼굴 흉터", tag: "scar on face" },
+        { ko: "눈가 흉터", tag: "scar across eye" },
+        { ko: "코 흉터", tag: "scar on nose" },
+        { ko: "십자 흉터", tag: "cross scar" },
+        { ko: "드롭 귀걸이", tag: "drop earrings" },
+        { ko: "진주 귀걸이", tag: "pearl earrings" },
+        { ko: "십자가 귀걸이", tag: "cross earrings" },
+        { ko: "여러 개 귀 피어싱", tag: "multiple piercings, ear piercing" },
+        { ko: "귀 연골 피어싱", tag: "ear piercing" },
+        { ko: "혀 피어싱", tag: "tongue piercing" },
+        { ko: "코 피어싱", tag: "nose piercing" },
+        { ko: "입술 피어싱", tag: "lip piercing" },
+        { ko: "눈썹 피어싱", tag: "eyebrow piercing" },
+        { ko: "이어커프", tag: "ear cuffs" },
+        { ko: "무선 이어폰", tag: "earbuds" },
+        { ko: "헤드폰 (목에 걸침)", tag: "headphones around neck" },
+        { ko: "헤드폰 (머리 위)", tag: "headphones on head" },
+        { ko: "머리띠", tag: "hairband" },
+        { ko: "카츄사", tag: "hairband, headband" },
+        { ko: "리본 머리띠", tag: "ribbon, hairband" },
+        { ko: "큰 리본", tag: "big hair bow" },
+        { ko: "작은 리본", tag: "small hair bow" },
+        { ko: "머리끈", tag: "hair tie" },
+        { ko: "스크런치", tag: "scrunchie" },
+        { ko: "머리핀", tag: "hair clip" },
+        { ko: "X자 머리핀", tag: "x hair ornament" },
+        { ko: "별 머리핀", tag: "star hair ornament" },
+        { ko: "하트 머리핀", tag: "heart hair ornament" },
+        { ko: "꽃 머리핀", tag: "hair flower" },
+        { ko: "꽃 장식", tag: "flower in hair" },
+        { ko: "화관", tag: "flower crown" },
+        { ko: "월계관", tag: "laurel wreath" },
+        { ko: "비녀", tag: "hairpin, kanzashi" },
+        { ko: "노리개", tag: "hair ornament, tassel" },
+        { ko: "뿔 머리띠", tag: "horn headband" },
+        { ko: "서클릿", tag: "circlet" },
+        { ko: "메이드 머리띠", tag: "maid headdress" },
+        { ko: "나비 장식", tag: "butterfly hair ornament" },
+        { ko: "방울 장식", tag: "bell hair ornament" },
+        { ko: "모자 (비니)", tag: "beanie" },
+        { ko: "베이스볼 캡", tag: "baseball cap" },
+        { ko: "뒤로 쓴 캡", tag: "backwards hat" },
+        { ko: "버킷햇", tag: "bucket hat" },
+        { ko: "중절모", tag: "fedora" },
+        { ko: "탑햇", tag: "top hat" },
+        { ko: "챙 넓은 모자", tag: "wide brim hat" },
+        { ko: "헌팅캡", tag: "newsboy cap" },
+        { ko: "군모", tag: "military cap" },
+        { ko: "선원 모자", tag: "sailor hat" },
+        { ko: "보닛", tag: "bonnet" },
+        { ko: "후드", tag: "hood up" },
+        { ko: "두건", tag: "bandana" },
+        { ko: "헤어밴드 (운동)", tag: "sweatband" },
+        { ko: "터번", tag: "turban" },
+        { ko: "머리 스카프", tag: "headscarf" },
+        { ko: "머플러", tag: "scarf" },
+        { ko: "목도리 (두꺼운)", tag: "thick scarf, winter" },
+        { ko: "스톨", tag: "stole" },
+        { ko: "벨벳 초커", tag: "velvet choker" },
+        { ko: "목줄 초커", tag: "collar" },
+        { ko: "방울 목줄", tag: "bell collar" },
+        { ko: "체인 목걸이", tag: "chain necklace" },
+        { ko: "십자가 목걸이", tag: "cross necklace" },
+        { ko: "로켓 목걸이", tag: "locket" },
+        { ko: "진주 목걸이", tag: "pearl necklace" },
+        { ko: "리본 타이", tag: "bowtie" },
+        { ko: "크라바트", tag: "cravat" },
+        { ko: "스카프 넥타이", tag: "neck ribbon" },
+        { ko: "브로치", tag: "brooch" },
+        { ko: "단추 장식", tag: "buttons" },
+        { ko: "견장", tag: "epaulettes" },
+        { ko: "어깨 갑옷", tag: "pauldrons" },
+        { ko: "망토", tag: "cape" },
+        { ko: "후드 망토", tag: "hooded cloak" },
+        { ko: "허리띠", tag: "belt" },
+        { ko: "체인 허리띠", tag: "chain belt" },
+        { ko: "가죽 벨트 + 파우치", tag: "belt pouch" },
+        { ko: "코르셋 벨트", tag: "waist cincher" },
+        { ko: "가죽 장갑", tag: "leather gloves" },
+        { ko: "긴 장갑", tag: "elbow gloves" },
+        { ko: "반 장갑", tag: "fingerless gloves" },
+        { ko: "레이스 장갑", tag: "lace gloves" },
+        { ko: "벙어리 장갑", tag: "mittens" },
+        { ko: "손목 보호대", tag: "wristband" },
+        { ko: "체인 팔찌", tag: "chain bracelet" },
+        { ko: "뱅글", tag: "bangle" },
+        { ko: "시계", tag: "wristwatch" },
+        { ko: "여러 개 반지", tag: "multiple rings" },
+        { ko: "약지 반지", tag: "ring, left hand" },
+        { ko: "팔 붕대", tag: "bandaged arm" },
+        { ko: "팔 보호대", tag: "bracers" },
+        { ko: "암 슬리브", tag: "arm warmers" },
+        { ko: "팔뚝 타투", tag: "tattoo, arm tattoo" },
+        { ko: "어깨 타투", tag: "shoulder tattoo" },
+        { ko: "목 타투", tag: "neck tattoo" },
+        { ko: "손등 문신", tag: "hand tattoo" },
+        { ko: "손톱 네일", tag: "nail polish" },
+        { ko: "검은 네일", tag: "black nails" },
+        { ko: "긴 손톱", tag: "long fingernails" },
+        { ko: "발찌", tag: "anklet" },
+        { ko: "레그워머", tag: "leg warmers" },
+        { ko: "무릎 보호대", tag: "knee pads" },
+        { ko: "정강이 보호대", tag: "greaves" },
+        { ko: "가죽 가방", tag: "shoulder bag" },
+        { ko: "메신저백", tag: "messenger bag" },
+        { ko: "토트백", tag: "tote bag" },
+        { ko: "웨이스트백", tag: "fanny pack" },
+        { ko: "파우치", tag: "pouch" },
+        { ko: "책가방", tag: "school bag" },
+        { ko: "카메라 목걸이", tag: "camera around neck" },
+        { ko: "목에 건 열쇠", tag: "key necklace" },
+        { ko: "목에 건 호루라기", tag: "whistle around neck" },
+        { ko: "허리에 찬 단검", tag: "dagger on belt" },
+        { ko: "허리에 찬 검", tag: "sword on hip" },
+        { ko: "허리에 찬 권총", tag: "holster" },
+        { ko: "등에 멘 검", tag: "sword on back" },
+        { ko: "등에 멘 활", tag: "bow on back" },
+        { ko: "화살통", tag: "quiver" },
+        { ko: "등에 멘 지팡이", tag: "staff on back" },
+        { ko: "날개 장식", tag: "wing ornament" }
+    ],
+
+    // ---- 소품 / 얼굴·몸 특징 ----
     props: [
         { ko: "앤티크 회중시계", tag: "holding pocket watch" },
         { ko: "오래된 양장본 책", tag: "holding book" },
@@ -1263,7 +4035,6 @@ const DB = {
         { ko: "파이프 담배 / 시가", tag: "holding tobacco pipe" },
         { ko: "접이식 부채", tag: "holding folding fan" },
         { ko: "열쇠 꾸러미", tag: "holding keyring, old keys" },
-
         { ko: "장식용 단검", tag: "holding dagger" },
         { ko: "빛나는 검 / 레이피어", tag: "holding sword, rapier" },
         { ko: "마법사의 지팡이", tag: "holding wizard staff" },
@@ -1272,7 +4043,6 @@ const DB = {
         { ko: "스크롤 두루마리", tag: "holding scroll" },
         { ko: "기사의 방패", tag: "holding shield" },
         { ko: "권총 / 마도 총", tag: "holding handgun, firearm" },
-
         { ko: "눈가 아래의 매력점 (눈물점)", tag: "mole under eye, tear mole" },
         { ko: "입술 옆의 점", tag: "mole near mouth" },
         { ko: "코끝의 점", tag: "mole on nose" },
@@ -1290,7 +4060,6 @@ const DB = {
         { ko: "초커 목걸이", tag: "leather choker, necklace" },
         { ko: "얼굴의 신비로운 타투 / 문양", tag: "facial tattoo, tribal markings, magical crest on face" },
         { ko: "눈가의 붉은 아이라인 / 토혈/상처 연출", tag: "red eyeliner, gothic makeup" },
-
         { ko: "목덜미의 작은 타투", tag: "neck tattoo" },
         { ko: "쇄골 라인의 타투", tag: "collarbone tattoo" },
         { ko: "팔에 감은 붕대", tag: "bandage wrapped around arm" },
@@ -1303,332 +4072,968 @@ const DB = {
         { ko: "고양이 꼬리 장식 가방", tag: "holding tote bag" },
         { ko: "목에 걸친 헤드폰", tag: "headphones around neck" },
         { ko: "입에 물은 막대사탕", tag: "holding lollipop in mouth, candy" },
-        { ko: "손에 든 스마트 태블릿", tag: "holding tablet" }
+        { ko: "손에 든 스마트 태블릿", tag: "holding tablet" },
+        { ko: "우산 (투명)", tag: "holding umbrella, transparent umbrella" },
+        { ko: "꽃다발", tag: "holding bouquet" },
+        { ko: "케이크 조각", tag: "holding cake, fork" },
+        { ko: "아이스크림", tag: "holding ice cream" },
+        { ko: "책 여러 권", tag: "holding book, books" },
+        { ko: "노트 & 펜", tag: "holding notebook, holding pen" },
+        { ko: "기타", tag: "holding guitar" },
+        { ko: "바이올린", tag: "holding violin" },
+        { ko: "마이크", tag: "holding microphone" },
+        { ko: "랜턴", tag: "holding lantern" },
+        { ko: "촛불", tag: "holding candle, candlelight" },
+        { ko: "고양이 안음", tag: "holding cat" },
+        { ko: "인형 안음", tag: "holding stuffed toy" },
+        { ko: "풍선", tag: "holding balloon" },
+        { ko: "깃발", tag: "holding flag" },
+        { ko: "검집에 든 검", tag: "sheathed sword, holding sword" },
+        { ko: "도끼", tag: "holding axe" },
+        { ko: "창", tag: "holding spear, polearm" },
+        { ko: "활", tag: "holding bow (weapon)" },
+        { ko: "쌍권총", tag: "dual wielding, holding gun" },
+        { ko: "마법 지팡이 (별)", tag: "holding wand, star (symbol)" },
+        { ko: "부적", tag: "holding ofuda" },
+        { ko: "호롱불", tag: "holding lantern, paper lantern" },
+        { ko: "과일 바구니", tag: "holding basket, fruit" },
+        { ko: "음료 캔", tag: "holding can" },
+        { ko: "컵라면", tag: "holding instant ramen, chopsticks" },
+        { ko: "지도", tag: "holding map" },
+        { ko: "망원경", tag: "holding telescope" },
+        { ko: "무전기", tag: "holding walkie-talkie" },
+        { ko: "트럼프 카드", tag: "holding card, playing card" },
+        { ko: "주사위", tag: "holding dice" },
+        { ko: "열쇠", tag: "holding key" },
+        { ko: "유리구슬", tag: "holding marble, glass sphere" },
+        { ko: "두루마리 편지", tag: "holding letter, scroll" },
+        { ko: "태블릿 펜", tag: "holding stylus" },
+        { ko: "카메라 필름", tag: "holding camera, film" },
+        { ko: "머그컵", tag: "holding mug, steam" },
+        { ko: "곰 인형", tag: "holding stuffed animal, teddy bear" },
+        { ko: "지팡이", tag: "holding cane" },
+        { ko: "담요 두름", tag: "blanket, wrapped in blanket" },
+        { ko: "손에 아무것도 없음", tag: "" },
+        { ko: "찻주전자", tag: "holding teapot" },
+        { ko: "포크와 나이프", tag: "holding fork, holding knife" },
+        { ko: "낚싯대", tag: "holding fishing rod" },
+        { ko: "그물", tag: "holding net" },
+        { ko: "삽", tag: "holding shovel" },
+        { ko: "랜턴 + 지도", tag: "holding lantern, holding map" },
+        { ko: "나침반", tag: "holding compass" },
+        { ko: "쌍안경", tag: "holding binoculars" },
+        { ko: "두루마리 + 깃펜", tag: "holding scroll, holding quill" },
+        { ko: "책 + 촛불", tag: "holding book, candle" },
+        { ko: "물병", tag: "holding bottle, water bottle" },
+        { ko: "과자 봉지", tag: "holding snack, chips" },
+        { ko: "도넛", tag: "holding donut, eating" },
+        { ko: "샌드위치", tag: "holding sandwich, eating" },
+        { ko: "핫도그", tag: "holding hot dog" },
+        { ko: "라면 그릇", tag: "holding bowl, noodles" },
+        { ko: "도시락통", tag: "holding bento" },
+        { ko: "꽃바구니", tag: "holding basket, flowers" },
+        { ko: "바나나", tag: "holding banana" },
+        { ko: "사과", tag: "holding apple" },
+        { ko: "수박 조각", tag: "holding watermelon slice" },
+        { ko: "체리", tag: "holding cherries" },
+        { ko: "풍선껌 불기", tag: "blowing bubble, chewing gum" },
+        { ko: "헤드셋 + 마이크", tag: "headset, microphone, gaming" },
+        { ko: "게임 컨트롤러", tag: "holding controller, gaming" },
+        { ko: "닌텐도 같은 휴대 게임기", tag: "holding handheld game console" },
+        { ko: "노트북", tag: "laptop, sitting" },
+        { ko: "스케치북 + 연필", tag: "holding sketchbook, holding pencil" },
+        { ko: "붓과 팔레트", tag: "holding paintbrush, holding palette" },
+        { ko: "캔버스", tag: "painting, canvas, easel" },
+        { ko: "바이올린 활", tag: "holding bow (instrument), violin" },
+        { ko: "피리", tag: "holding flute" },
+        { ko: "하프", tag: "playing harp" },
+        { ko: "트럼펫", tag: "holding trumpet" },
+        { ko: "북", tag: "holding drum, drumsticks" },
+        { ko: "검 + 방패", tag: "holding sword, holding shield" },
+        { ko: "도끼 + 방패", tag: "holding axe, holding shield" },
+        { ko: "낫", tag: "holding scythe" },
+        { ko: "망치", tag: "holding hammer" },
+        { ko: "장총", tag: "holding rifle" },
+        { ko: "석궁", tag: "holding crossbow" },
+        { ko: "창 + 깃발", tag: "holding spear, holding flag" },
+        { ko: "마법 구슬", tag: "holding crystal ball" },
+        { ko: "포션 병", tag: "holding potion" },
+        { ko: "해골 지팡이", tag: "holding staff, skull" },
+        { ko: "랜턴 (귀신불)", tag: "holding lantern, will-o'-the-wisp" },
+        { ko: "고양이 인형", tag: "holding stuffed cat" },
+        { ko: "토끼 인형", tag: "holding stuffed rabbit" },
+        { ko: "곰 인형", tag: "holding teddy bear" },
+        { ko: "꽃 한 다발", tag: "holding bouquet" },
+        { ko: "깃털", tag: "holding feather" },
+        { ko: "종이 학", tag: "holding origami crane" },
+        { ko: "종이 비행기", tag: "holding paper airplane" },
+        { ko: "유리병 속 편지", tag: "holding bottle, message in bottle" },
+        { ko: "카세트 플레이어", tag: "holding cassette player, headphones" },
+        { ko: "카메라 (필름)", tag: "holding camera, film camera" },
+        { ko: "편지 + 우표", tag: "holding letter, stamp" },
+        { ko: "지구본", tag: "holding globe" },
+        { ko: "모래시계", tag: "holding hourglass" },
+        { ko: "거울", tag: "holding mirror" },
+        { ko: "빗", tag: "holding comb" },
+        { ko: "향초", tag: "holding candle, scented candle" },
+        { ko: "향로", tag: "holding incense, incense burner" },
+        { ko: "부채 + 방울", tag: "holding fan, bell" },
+        { ko: "머그컵", tag: "holding cup, steam" },
+        { ko: "커피컵", tag: "holding coffee cup, takeaway cup" },
+        { ko: "찻잔", tag: "holding teacup, saucer" },
+        { ko: "와인잔", tag: "holding wine glass" },
+        { ko: "맥주잔", tag: "holding beer mug" },
+        { ko: "칵테일", tag: "holding cocktail, straw" },
+        { ko: "병 음료", tag: "holding bottle, drink" },
+        { ko: "아이스크림", tag: "holding ice cream, cone" },
+        { ko: "솜사탕", tag: "holding cotton candy" },
+        { ko: "막대 사탕", tag: "holding lollipop" },
+        { ko: "초콜릿", tag: "holding chocolate, wrapped" },
+        { ko: "쿠키", tag: "holding cookie, eating" },
+        { ko: "컵케이크", tag: "holding cupcake" },
+        { ko: "빵", tag: "holding bread, eating" },
+        { ko: "크루아상", tag: "holding croissant" },
+        { ko: "메론빵", tag: "holding melon pan" },
+        { ko: "주먹밥", tag: "holding onigiri, eating" },
+        { ko: "호떡", tag: "holding hotteok, steam" },
+        { ko: "붕어빵", tag: "holding taiyaki, eating" },
+        { ko: "꼬치구이", tag: "holding skewer, eating" },
+        { ko: "치킨 다리", tag: "holding fried chicken, eating" },
+        { ko: "피자 조각", tag: "holding pizza slice, eating" },
+        { ko: "햄버거", tag: "holding burger, eating" },
+        { ko: "감자튀김", tag: "holding french fries" },
+        { ko: "도시락", tag: "holding bento, chopsticks" },
+        { ko: "젓가락 + 그릇", tag: "holding chopsticks, holding bowl" },
+        { ko: "수저", tag: "holding spoon" },
+        { ko: "라면", tag: "eating, ramen, chopsticks, steam" },
+        { ko: "딸기", tag: "holding strawberry" },
+        { ko: "귤", tag: "holding orange, peeling" },
+        { ko: "수박", tag: "holding watermelon slice" },
+        { ko: "복숭아", tag: "holding peach" },
+        { ko: "포도", tag: "holding grapes" },
+        { ko: "꽃 한 송이", tag: "holding flower" },
+        { ko: "해바라기", tag: "holding sunflower" },
+        { ko: "장미", tag: "holding rose" },
+        { ko: "튤립", tag: "holding tulip" },
+        { ko: "벚꽃 가지", tag: "holding branch, cherry blossoms" },
+        { ko: "클로버", tag: "holding four-leaf clover" },
+        { ko: "화분", tag: "holding plant, potted plant" },
+        { ko: "나뭇잎", tag: "holding leaf" },
+        { ko: "책", tag: "holding book, reading" },
+        { ko: "두꺼운 마법서", tag: "holding grimoire, open book, magic" },
+        { ko: "노트 + 펜", tag: "holding notebook, pen" },
+        { ko: "편지", tag: "holding letter" },
+        { ko: "봉투", tag: "holding envelope" },
+        { ko: "엽서", tag: "holding postcard" },
+        { ko: "두루마리", tag: "holding scroll" },
+        { ko: "돋보기", tag: "holding magnifying glass" },
+        { ko: "회중시계", tag: "holding pocket watch" },
+        { ko: "고풍스러운 열쇠 꾸러미", tag: "holding key ring, keys" },
+        { ko: "촛불", tag: "holding candle, flame" },
+        { ko: "촛대", tag: "holding candlestick" },
+        { ko: "랜턴", tag: "holding lantern, glowing" },
+        { ko: "손전등", tag: "holding flashlight" },
+        { ko: "횃불", tag: "holding torch, fire" },
+        { ko: "성냥", tag: "holding match, flame" },
+        { ko: "라이터", tag: "holding lighter" },
+        { ko: "담배", tag: "holding cigarette, smoke" },
+        { ko: "파이프", tag: "holding pipe, smoking" },
+        { ko: "빨간 우산", tag: "holding red umbrella" },
+        { ko: "양산", tag: "holding parasol" },
+        { ko: "부채", tag: "holding fan, folding fan" },
+        { ko: "종이 부채", tag: "holding uchiwa" },
+        { ko: "방울", tag: "holding bell" },
+        { ko: "풍경", tag: "holding wind chime" },
+        { ko: "거울", tag: "holding mirror, hand mirror" },
+        { ko: "향수병", tag: "holding perfume bottle" },
+        { ko: "유리병", tag: "holding glass bottle" },
+        { ko: "포션", tag: "holding potion, glowing liquid" },
+        { ko: "시험관", tag: "holding test tube, laboratory" },
+        { ko: "플라스크", tag: "holding flask" },
+        { ko: "주사기", tag: "holding syringe" },
+        { ko: "약병", tag: "holding pill bottle" },
+        { ko: "붕대", tag: "holding bandage" },
+        { ko: "청진기", tag: "holding stethoscope" },
+        { ko: "스마트폰", tag: "holding smartphone" },
+        { ko: "폰 보는 중", tag: "holding smartphone, looking at phone" },
+        { ko: "이어폰", tag: "holding earphones" },
+        { ko: "헤드폰", tag: "holding headphones" },
+        { ko: "카메라", tag: "holding camera, viewfinder" },
+        { ko: "폴라로이드", tag: "holding polaroid, instant photo" },
+        { ko: "캠코더", tag: "holding camcorder" },
+        { ko: "마이크", tag: "holding microphone, singing" },
+        { ko: "기타", tag: "holding guitar, playing guitar" },
+        { ko: "일렉기타", tag: "electric guitar, playing guitar" },
+        { ko: "베이스", tag: "bass guitar, playing bass" },
+        { ko: "바이올린", tag: "violin, playing violin" },
+        { ko: "첼로", tag: "cello, playing cello" },
+        { ko: "피아노", tag: "sitting at piano, playing piano" },
+        { ko: "플루트", tag: "flute, playing flute" },
+        { ko: "트럼펫", tag: "trumpet, playing trumpet" },
+        { ko: "색소폰", tag: "saxophone, playing saxophone" },
+        { ko: "오카리나", tag: "ocarina" },
+        { ko: "하모니카", tag: "harmonica" },
+        { ko: "드럼 스틱", tag: "holding drumsticks" },
+        { ko: "탬버린", tag: "holding tambourine" },
+        { ko: "붓", tag: "holding paintbrush" },
+        { ko: "팔레트", tag: "holding palette, paint" },
+        { ko: "스케치북", tag: "holding sketchbook, pencil" },
+        { ko: "펜타블렛", tag: "holding stylus" },
+        { ko: "스케이트보드", tag: "holding skateboard" },
+        { ko: "스노보드", tag: "holding snowboard" },
+        { ko: "서핑보드", tag: "holding surfboard" },
+        { ko: "야구 배트", tag: "holding baseball bat" },
+        { ko: "농구공", tag: "holding basketball" },
+        { ko: "축구공", tag: "holding soccer ball" },
+        { ko: "배구공", tag: "holding volleyball" },
+        { ko: "테니스 라켓", tag: "holding tennis racket" },
+        { ko: "배드민턴 라켓", tag: "holding badminton racket" },
+        { ko: "죽도", tag: "holding shinai" },
+        { ko: "활", tag: "holding bow (weapon), arrow" },
+        { ko: "장검", tag: "holding sword" },
+        { ko: "쌍검", tag: "dual wielding, holding sword" },
+        { ko: "카타나", tag: "holding katana" },
+        { ko: "칼집", tag: "holding sheath, katana" },
+        { ko: "단검", tag: "holding dagger" },
+        { ko: "쌍단검", tag: "dual wielding, holding dagger" },
+        { ko: "전투 도끼", tag: "holding battle axe" },
+        { ko: "창", tag: "holding spear" },
+        { ko: "삼지창", tag: "holding trident" },
+        { ko: "메이스", tag: "holding mace" },
+        { ko: "워해머", tag: "holding warhammer" },
+        { ko: "채찍", tag: "holding whip" },
+        { ko: "사슬 낫", tag: "holding kusarigama, chain" },
+        { ko: "지팡이", tag: "holding staff" },
+        { ko: "마법 지팡이", tag: "holding magic wand" },
+        { ko: "수정 지팡이", tag: "holding staff, crystal, glowing" },
+        { ko: "수정구", tag: "holding crystal ball" },
+        { ko: "룬 스톤", tag: "holding rune stone, glowing" },
+        { ko: "타로 카드", tag: "holding tarot card" },
+        { ko: "카드 한 장", tag: "holding playing card" },
+        { ko: "체스말", tag: "holding chess piece" },
+        { ko: "권총", tag: "holding handgun" },
+        { ko: "저격총", tag: "holding sniper rifle" },
+        { ko: "라이플", tag: "holding rifle" },
+        { ko: "방패", tag: "holding shield" },
+        { ko: "두개골", tag: "holding skull" },
+        { ko: "심장 모형", tag: "holding heart, anatomical heart" },
+        { ko: "유리 구슬", tag: "holding marble, glass sphere" },
+        { ko: "별 조각", tag: "holding star, glowing" },
+        { ko: "달 조각", tag: "holding crescent moon" },
+        { ko: "촛불 든 랜턴", tag: "holding lantern, candle" },
+        { ko: "인형", tag: "holding doll" },
+        { ko: "토끼 인형", tag: "holding stuffed bunny" },
+        { ko: "고양이를 안은", tag: "holding cat" },
+        { ko: "강아지를 안은", tag: "holding dog" },
+        { ko: "새를 손에 올림", tag: "bird on hand" },
+        { ko: "작은 새", tag: "holding bird" },
+        { ko: "물고기", tag: "holding fish" },
+        { ko: "고양이 간식", tag: "holding cat treat" },
+        { ko: "꽃 화환", tag: "holding wreath, flowers" },
+        { ko: "풍선 여러 개", tag: "holding balloon, balloons" },
+        { ko: "종이학", tag: "holding origami crane" },
+        { ko: "종이비행기", tag: "holding paper airplane" },
+        { ko: "종이컵 전화기", tag: "holding paper cup, string" },
+        { ko: "편지 + 꽃", tag: "holding letter, flower" },
+        { ko: "유리 구두", tag: "holding glass slipper" },
+        { ko: "왕관", tag: "holding crown" },
+        { ko: "홀", tag: "holding scepter" },
+        { ko: "반지 케이스", tag: "holding ring box" },
+        { ko: "쇼핑백", tag: "holding shopping bag" },
+        { ko: "캐리어", tag: "holding suitcase, luggage" },
+        { ko: "가방", tag: "holding bag, shoulder bag" },
+        { ko: "토트백", tag: "holding tote bag" },
+        { ko: "책가방", tag: "randoseru, backpack" },
+        { ko: "도시락 가방", tag: "holding lunch bag" },
+        { ko: "곡괭이", tag: "holding pickaxe" },
+        { ko: "잠자리채", tag: "holding bug net" },
+        { ko: "물뿌리개", tag: "holding watering can" },
+        { ko: "빗자루", tag: "holding broom" },
+        { ko: "청소 도구", tag: "holding mop, bucket" },
+        { ko: "프라이팬", tag: "holding frying pan" },
+        { ko: "국자", tag: "holding ladle" },
+        { ko: "칼 (요리)", tag: "holding kitchen knife" },
+        { ko: "밀대", tag: "holding rolling pin" },
+        { ko: "쟁반", tag: "holding tray" },
+        { ko: "쓰레기 봉투", tag: "holding trash bag" }
     ]
 };
 
 const state = {
     gender: "female",
-    ageTag: "1girl",
-    values: {},
-    locks: {}
+    androgynous: false,
+    ageTag: "1girl, young adult",
+    minor: false,
+    values: {}, // key -> { ko, tag }
+    locks: {}, // key -> true
+    weights: {}, // key -> 0 | 1.1 | 1.25 | 0.85
+    include: {}, // key -> true/false (표시·생성 여부)
+    moods: {}, // 의상 무드
+    histIdx: -1
 };
 
-function pickRandom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
+const WEIGHT_CYCLE = [0, 1.1, 1.25, 0.85];
+const PREF_KEY = "nai_prompt_gen_v2";
+const HIST_KEY = "nai_prompt_gen_hist_v2";
+const HIST_MAX = 20;
+
+const $ = (id) => document.getElementById(id);
+const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const GROUPS = {
+    basic: "기본 · 체형",
+    hair: "머리",
+    eye: "눈 · 표정",
+    special: "특수 요소",
+    outfit: "의상 · 소품"
+};
+
+const ATTRS = [
+    { key: "skin", label: "피부톤", group: "basic", on: true },
+    { key: "body", label: "체형", group: "basic", on: true },
+    { key: "chest", label: "가슴", group: "basic", on: true },
+    { key: "bangs", label: "앞머리", group: "hair", on: true },
+    { key: "backHair", label: "뒷머리", group: "hair", on: true },
+    { key: "hairColor", label: "헤어 색상", group: "hair", on: true },
+    { key: "hairPattern", label: "헤어 투톤", group: "hair", on: false },
+    { key: "eyeShape", label: "눈매", group: "eye", on: true },
+    { key: "eyeColor", label: "눈 색상", group: "eye", on: true },
+    { key: "eyebrows", label: "눈썹", group: "eye", on: true },
+    { key: "pupil", label: "동공/홍채", group: "eye", on: true },
+    { key: "expression", label: "표정", group: "eye", on: true },
+    { key: "kemonomimi", label: "수인", group: "special", on: false },
+    { key: "nonhuman", label: "인외", group: "special", on: false },
+    { key: "outfit", label: "의상", group: "outfit", on: true },
+    { key: "accessory", label: "액세서리", group: "outfit", on: true },
+    { key: "prop", label: "소품", group: "outfit", on: true }
+];
+
+// 프롬프트에 들어가는 순서 (인물 → 외형 → 의상 → 포즈 → 구도 → 배경)
+const PROMPT_ORDER = [
+    "kemonomimi",
+    "nonhuman",
+    "hairColor",
+    "hairPattern",
+    "backHair",
+    "bangs",
+    "eyeColor",
+    "eyeShape",
+    "pupil",
+    "eyebrows",
+    "skin",
+    "body",
+    "chest",
+    "expression",
+    "outfit",
+    "accessory",
+    "prop"
+];
+
+// 변형 옵션 (속성의 생성 방식을 바꿈)
+const MODIFIERS = [
+    { id: "heterochromia", label: "오드아이", note: "눈 색상을 서로 다른 두 색으로" },
+    { id: "specialPupil", label: "특이 동공", note: "동공/홍채를 특수 모양으로" }
+];
+const modifierState = { heterochromia: false, specialPupil: false };
+
+const MOODS = [
+    { id: "casual", label: "일상·스트릿" },
+    { id: "school", label: "교복·학원" },
+    { id: "uniform", label: "제복·정장" },
+    { id: "sports", label: "스포츠" },
+    { id: "fantasy", label: "판타지" },
+    { id: "fairytale", label: "동화" },
+    { id: "horror", label: "호러·다크" },
+    { id: "scifi", label: "SF·사이버" },
+    { id: "traditional", label: "전통·민속" },
+    { id: "retro", label: "시대극·레트로" },
+    { id: "subculture", label: "서브컬처" },
+    { id: "stage", label: "무대·코스튬" },
+    { id: "home", label: "홈·잠옷" }
+];
+const MOOD_RX = [
+    [
+        "horror",
+        /horror|creepy|straitjacket|ghost bride|plague doctor|zombie|mourning|funeral|cultist|undead|gravekeeper|grim reaper|occult/i
+    ],
+    ["home", /pajamas|nightgown|loungewear|sleepwear|bathrobe|onesie|kigurumi|sleep mask/i],
+    [
+        "sports",
+        /sportswear|soccer|basketball|baseball|volleyball|rugby|tennis|golf|boxing|wrestling|judo|taekwondo|kendo|kyudo|muay thai|track uniform|track suit|gym uniform|ski suit|snowboard|surfboard|wetsuit|yoga|fencing|equestrian|cycling|hiking|rash guard|athletic|gymnastics|marathon/i
+    ],
+    [
+        "fairytale",
+        /fairy tale|wonderland|cinderella|snow white,|rapunzel|little mermaid|peter pan|pinocchio|nutcracker|storybook|mad hatter|queen of hearts|red hooded cape|folktale/i
+    ],
+    [
+        "subculture",
+        /lolita|jirai|ryousangata|decora|gyaru|kogal|visual kei|\bgoth\b|gothic|punk|grunge|\bemo\b|e-girl|e-boy|harajuku|fairy kei|mori girl|dark academia|light academia|cottagecore|skater|hip hop|streetwear|steampunk|cosplay|otaku/i
+    ],
+    [
+        "school",
+        /school uniform|seifuku|gakuran|gym uniform|cheerleader|wizard school|academy|kogal|graduation|varsity|sweater vest, skirt, loafers/i
+    ],
+    [
+        "traditional",
+        /kimono|yukata|cheongsam|qipao|hanbok|ao dai|sari\b|flamenco|hakama|\bmiko\b|kunoichi|samurai|shinobi|ninja|wuxia|hanfu|xianxia|deel|chiton|himation|pharaoh|egyptian|oiran|kabuki|taisho|kannushi|onmyoji|joseon|emperor|dopo|gat hat|oni traditional|keffiyeh|desert nomad|wedding dress, white/i
+    ],
+    [
+        "retro",
+        /\b19[0-9]0s\b|\b[5-9]0s fashion|\by2k\b|retro|flapper|victorian|edwardian|regency|rococo|renaissance|baroque|medieval|napoleonic|world war|greaser|bell bottoms|wild west|poodle skirt/i
+    ],
+    [
+        "scifi",
+        /cyber|futuristic|techwear|sci-fi|plugsuit|mecha|exo-suit|spacesuit|space pirate|android|hologram|post-apocalyptic|scavenger|clockwork|glowing neon/i
+    ],
+    [
+        "fantasy",
+        /armor|robe|wizard|mage|necromancer|alchemist|assassin|archer|bard|cleric|barbarian|pirate|vampire|goddess|fairy|knight|viking|valkyrie|shaman|exorcist|witch|paladin|rune|gladiator|centurion|ghost bride|plague doctor|puppeteer|medieval|renaissance|rococo|victorian|succubus|elemental|battle nun|priest|sheathed|blacksmith|dark elf/i
+    ],
+    [
+        "uniform",
+        /suit|tuxedo|butler|police|nurse|stewardess|uniform|lab coat|chef|barista|firefighter|pilot|swat|naval|detective|mafia|office|librarian|news anchor|conductor|postman|courier|bartender|dealer|military|guard|ringmaster|mechanic|coveralls|racing|casino|fencing|baseball|soccer|basketball|boxer|equestrian|tennis|golf|safari|choir|painter|artist smock|napoleonic|world war/i
+    ],
+    [
+        "stage",
+        /idol|stage|rockstar|circus|magician|lolita|maid|bunny girl|race queen|ballerina|tutu|skating|opera|evening gown|cocktail|jirai|decora|ryousangata|plushie|ragdoll|kigurumi|flapper|pin-up|1950s|cosplay|burlesque|host suit|clown/i
+    ]
+];
+function classifyMood(entry) {
+    for (const [id, rx] of MOOD_RX) if (rx.test(entry.tag)) return id;
+    return "casual";
 }
+DB.outfitSetFemale.forEach((o) => (o.mood = o.mood || classifyMood(o)));
+DB.outfitSetMale.forEach((o) => (o.mood = o.mood || classifyMood(o)));
+
+const SLOT_RX = [
+    [
+        "hairacc",
+        /hair ribbon|hairband|hair bow|hairclip|hair flower|hair ornament|scrunchie|hair stick|kanzashi|hair bell|x hair|headband/
+    ],
+    ["eyewear", /glasses|eyewear|sunglasses|monocle|eyepatch|goggles/],
+    ["head", /beret|cap\b|hat\b|hood up|veil|tiara|crown|headphones|headset|bandana/],
+    ["neck", /choker|necklace|pendant|scarf|neck bell|collar|bowtie|necktie|neck ribbon/],
+    ["hand", /gloves|bracelet|wristband|\bring\b|nail polish/],
+    ["ear", /earring|piercing/],
+    ["mask", /mask/],
+    ["makeup", /eyeshadow|eyeliner|lipstick|eyelashes/],
+    ["mark", /bandaid|mole|freckles|fang/],
+    ["cape", /cape|capelet/]
+];
+const slotOf = (entry) => {
+    for (const [s, rx] of SLOT_RX) if (rx.test(entry.tag)) return s;
+    return "etc";
+};
+DB.accessory.forEach((a) => (a.slot = slotOf(a)));
+
+const checked = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
 
 function getFilters() {
-    const genderOpt = document.querySelector('input[name="gender"]:checked').value;
-    const ageOpts = Array.from(document.querySelectorAll('input[name="age"]:checked')).map((el) => el.value);
-    const hairLengths = Array.from(document.querySelectorAll('input[name="hairLength"]:checked')).map((el) => el.value);
-    const outfitMode = "set";
-    const bottomTypes = Array.from(document.querySelectorAll('input[name="bottomType"]:checked')).map((el) => el.value);
-
+    const ageOpts = checked("age");
+    const hairLengths = checked("hairLength");
+    const bottomTypes = checked("bottomType");
+    const moods = MOODS.filter((m) => state.moods[m.id]).map((m) => m.id);
     return {
-        genderOpt,
+        genderOpt: document.querySelector('input[name="gender"]:checked').value,
         ageOpts: ageOpts.length ? ageOpts : ["young_adult"],
         hairLengths: hairLengths.length ? hairLengths : ["short", "medium", "long"],
-        kemonomimi: document.getElementById("opt-kemonomimi").checked,
-        nonhuman: document.getElementById("opt-nonhuman").checked,
-        hairPattern: document.getElementById("opt-hairpattern").checked,
-        heterochromia: document.getElementById("opt-heterochromia").checked,
-        specialPupil: document.getElementById("opt-specialpupil").checked,
-        outfitMode,
         bottomTypes: bottomTypes.length ? bottomTypes : ["pants"],
-        useProp: document.getElementById("opt-prop").checked
+        moods: moods.length ? moods : MOODS.map((m) => m.id)
     };
 }
 
-function resolveBaseSubject(filters) {
-    const resolvedGender =
-        filters.genderOpt === "random" ? (Math.random() < 0.5 ? "female" : "male") : filters.genderOpt;
+function resolveBaseSubject(f) {
+    const opt = f.genderOpt;
+    state.androgynous = opt === "androgynous";
+    state.gender = opt === "random" || opt === "androgynous" ? (Math.random() < 0.5 ? "female" : "male") : opt;
 
-    state.gender = resolvedGender;
-
-    const pickedAge = pickRandom(filters.ageOpts);
-    const isFemale = resolvedGender === "female";
-
-    const ageMap = {
-        child: isFemale ? "1girl, child, loli" : "1boy, child, shota",
-        teen: isFemale ? "1girl, teenager" : "1boy, teenager",
-        young_adult: isFemale ? "1girl, young adult" : "1boy, young adult",
-        mature: isFemale ? "1girl, mature female" : "1boy, mature male"
+    const age = pickRandom(f.ageOpts);
+    const girl = state.gender === "female";
+    const map = {
+        child: girl ? "1girl, female child" : "1boy, male child",
+        teen: girl ? "1girl, teenager" : "1boy, teenager",
+        young_adult: girl ? "1girl, young adult" : "1boy, young adult",
+        mature: girl ? "1girl, mature female" : "1boy, mature male",
+        elder: girl ? "1girl, old woman" : "1boy, old man"
     };
+    state.ageTag = map[age];
 
-    state.ageTag = ageMap[pickedAge];
+    state.minor = age === "child" || age === "teen";
 }
 
-function getActiveAttributes(filters) {
-    const list = [
-        { key: "skin", label: "피부톤" },
-        { key: "body", label: "체형" },
-        { key: "chest", label: "가슴" },
-        { key: "bangs", label: "앞머리" },
-        { key: "backHair", label: "뒷머리" },
-        { key: "hairColor", label: "헤어 색상" },
-        { key: "eyeShape", label: "눈매" },
-        { key: "eyeColor", label: "눈 색상" },
-        { key: "eyebrows", label: "눈썹 모양" },
-        { key: "pupil", label: "동공/홍채" },
-        { key: "expression", label: "표정" }
-    ];
+const adultSafe = (list) => (state.minor ? list.filter((x) => !x.adult) : list);
 
-    if (filters.kemonomimi) list.push({ key: "kemonomimi", label: "수인" });
-    if (filters.nonhuman) list.push({ key: "nonhuman", label: "인외" });
-    if (filters.hairPattern) list.push({ key: "hairPattern", label: "헤어 투톤/패턴" });
-    if (filters.heterochromia) list.push({ key: "heterochromia", label: "오드아이" });
-    if (filters.specialPupil) list.push({ key: "specialPupil", label: "특이 동공" });
-
-    list.push({ key: "outfit", label: "의상" });
-
-    if (filters.useProp) list.push({ key: "prop", label: "소품" });
-
-    return list;
-}
-
-function generateHairPatternCombo() {
+function genHairPattern() {
     const p1 = pickRandom(DB.hairPatterns);
     let p2 = pickRandom(DB.hairPatterns);
     while (p2.ko === p1.ko) p2 = pickRandom(DB.hairPatterns);
+    const patterns = Math.random() < 0.4 ? [p1, p2] : [p1];
 
-    const useTwoPatterns = Math.random() < 0.45;
-    const selectedPatterns = useTwoPatterns ? [p1, p2] : [p1];
+    const c1 = pickRandom(DB.hairColor);
+    let c2 = pickRandom(DB.hairColor);
+    while (c2.ko === c1.ko) c2 = pickRandom(DB.hairColor);
 
-    const subColor1 = pickRandom(DB.hairColor);
-    let subColor2 = pickRandom(DB.hairColor);
-    while (subColor2.ko === subColor1.ko) subColor2 = pickRandom(DB.hairColor);
-
-    const koParts = [];
-    const tagParts = [];
-
-    selectedPatterns.forEach((p, idx) => {
-        const targetColor = idx === 0 ? subColor1 : subColor2;
-        const rawColorName = targetColor.tag.replace(/ hair$/, "");
-
-        if (p.tag.includes("{color}")) {
-            koParts.push(`${targetColor.ko} ${p.ko}`);
-            tagParts.push(p.tag.replace("{color}", rawColorName));
-        } else if (p.needsColor > 0) {
-            koParts.push(`${p.ko}(${targetColor.ko})`);
-            tagParts.push(p.tag, targetColor.tag);
+    const ko = [];
+    const tag = [];
+    patterns.forEach((p, i) => {
+        const c = i === 0 ? c1 : c2;
+        if (p.needsColor > 0) {
+            ko.push(`${p.ko}(${c.ko})`);
+            tag.push(p.tag, c.tag);
             if (p.needsColor === 2) {
-                koParts.push(subColor2.ko);
-                tagParts.push(subColor2.tag);
+                ko.push(c2.ko);
+                tag.push(c2.tag);
             }
         } else {
-            koParts.push(p.ko);
-            tagParts.push(p.tag);
+            ko.push(p.ko);
+            tag.push(p.tag);
         }
     });
-
-    return {
-        ko: koParts.join(" + "),
-        tag: [...new Set(tagParts)].join(", ")
-    };
+    return { ko: ko.join(" + "), tag: [...new Set(tag)].join(", ") };
 }
 
-function generateHeterochromiaCombo() {
+function genHeterochromia() {
     const c1 = pickRandom(DB.eyeColorSingle);
     let c2 = pickRandom(DB.eyeColorSingle);
-    while (c2.ko === c1.ko) c2 = pickRandom(DB.eyeColorSingle);
-
-    const eye1Tag = c1.tag.replace(/ eyes$/, " eye");
-    const eye2Tag = c2.tag.replace(/ eyes$/, " eye");
-
-    const addPattern = Math.random() < 0.6;
-    const pattern = pickRandom(DB.eyePatterns);
-
-    const koText = addPattern ? `${c1.ko} & ${c2.ko} (${pattern.ko})` : `${c1.ko} & ${c2.ko}`;
-
-    const tagList = ["heterochromia", eye1Tag, eye2Tag];
-    if (addPattern) tagList.push(pattern.tag);
-
-    return {
-        ko: koText,
-        tag: tagList.join(", ")
-    };
+    while (c2.ko === c1.ko || c2.tag === c1.tag) c2 = pickRandom(DB.eyeColorSingle);
+    return { ko: `${c1.ko} & ${c2.ko}`, tag: `heterochromia, ${c1.tag}, ${c2.tag}` };
 }
 
-function generateSingleAttribute(key, filters) {
-    const g = state.gender;
+function genAccessory() {
+    const n = [1, 1, 2, 2, 3][Math.floor(Math.random() * 5)];
+    const picked = [];
+    const slots = new Set();
+    let guard = 0;
+    while (picked.length < n && guard++ < 40) {
+        const a = pickRandom(DB.accessory);
+        if (a.slot !== "etc" && slots.has(a.slot)) continue;
+        slots.add(a.slot);
+        picked.push(a);
+    }
+    return { ko: picked.map((a) => a.ko).join(" + "), tag: picked.map((a) => a.tag).join(", ") };
+}
 
+function genOutfit(f) {
+    let sets = state.gender === "female" ? DB.outfitSetFemale : DB.outfitSetMale;
+    sets = adultSafe(sets);
+    let pool = sets.filter((s) => f.moods.includes(s.mood));
+    if (!pool.length) pool = sets;
+    if (!f.bottomTypes.includes("skirt")) {
+        const t = pool.filter((s) => !/skirt|dress|gown|kimono|yukata|robe|tutu|chiton/.test(s.tag));
+        if (t.length) pool = t;
+    }
+    if (!f.bottomTypes.includes("pants")) {
+        const t = pool.filter(
+            (s) => !/pants|trousers|jeans|shorts|slacks|leggings|joggers|chinos|breeches/.test(s.tag)
+        );
+        if (t.length) pool = t;
+    }
+    return pickRandom(pool);
+}
+
+function generateSingleAttribute(key, f) {
+    const g = state.gender;
     switch (key) {
         case "skin":
             return pickRandom(DB.skin);
         case "body":
-            return pickRandom(DB.body[g]);
+            return pickRandom(adultSafe(DB.body[g]));
         case "chest":
-            return pickRandom(DB.chest[g]);
+            return state.minor ? { ko: "-", tag: "" } : pickRandom(DB.chest[g]);
         case "bangs":
             return pickRandom(DB.bangs);
         case "backHair":
-            return pickRandom(DB.backHair[pickRandom(filters.hairLengths)]);
+            return pickRandom(DB.backHair[pickRandom(f.hairLengths)]);
         case "hairColor":
             return pickRandom(DB.hairColor);
+        case "hairPattern":
+            return genHairPattern();
         case "eyeShape":
             return pickRandom(DB.eyeShape);
-        case "eyeDetail":
-            return pickRandom(DB.eyeDetail);
         case "eyeColor":
-            return filters.heterochromia ? generateHeterochromiaCombo() : pickRandom(DB.eyeColorSingle);
-
-        case "hairPattern":
-            return generateHairPatternCombo();
-
-        case "heterochromia":
-            return generateHeterochromiaCombo();
+            return modifierState.heterochromia ? genHeterochromia() : pickRandom(DB.eyeColorSingle);
         case "eyebrows":
             return pickRandom(DB.eyebrows);
         case "pupil":
-            return filters.specialPupil ? pickRandom(DB.pupilSpecial) : pickRandom(DB.pupilNormal);
+            return pickRandom(adultSafe(modifierState.specialPupil ? DB.pupilSpecial : DB.pupilNormal));
         case "expression":
-            return pickRandom(DB.expression);
+            return pickRandom(adultSafe(DB.expression));
         case "kemonomimi":
             return pickRandom(DB.kemonomimi);
         case "nonhuman":
-            return pickRandom(DB.nonhuman);
-        case "heterochromia":
-            return pickRandom(DB.eyeColorHetero);
-        case "specialPupil":
-            return pickRandom(DB.pupilSpecial);
-
-        case "outfit": {
-            let sets = g === "female" ? DB.outfitSetFemale : DB.outfitSetMale;
-
-            if (!filters.bottomTypes.includes("skirt")) {
-                sets = sets.filter((s) => !s.tag.includes("skirt") && !s.tag.includes("dress"));
-            }
-            if (!filters.bottomTypes.includes("pants")) {
-                sets = sets.filter((s) => !s.tag.includes("pants") && !s.tag.includes("trousers"));
-            }
-            if (sets.length === 0) sets = g === "female" ? DB.outfitSetFemale : DB.outfitSetMale;
-            return pickRandom(sets);
-        }
-
+            return pickRandom(adultSafe(DB.nonhuman));
+        case "outfit":
+            return genOutfit(f);
+        case "accessory":
+            return genAccessory();
         case "prop":
-            return pickRandom(DB.props);
+            return pickRandom(adultSafe(DB.props));
         default:
             return { ko: "-", tag: "" };
     }
 }
 
+function activeAttrs() {
+    return ATTRS.filter((a) => state.include[a.key]);
+}
+
 function generateAll() {
-    const filters = getFilters();
-    resolveBaseSubject(filters);
-    const activeAttrs = getActiveAttributes(filters);
-
-    const newValues = {};
-    const newLocks = {};
-
-    activeAttrs.forEach((attr) => {
-        newLocks[attr.key] = state.locks[attr.key] || false;
-        if (newLocks[attr.key] && state.values[attr.key]) {
-            newValues[attr.key] = state.values[attr.key];
-        } else {
-            newValues[attr.key] = generateSingleAttribute(attr.key, filters);
-        }
+    const f = getFilters();
+    resolveBaseSubject(f);
+    const next = {};
+    ATTRS.forEach((a) => {
+        if (state.locks[a.key] && state.values[a.key]) next[a.key] = state.values[a.key];
+        else if (state.include[a.key]) next[a.key] = generateSingleAttribute(a.key, f);
     });
-
-    state.values = newValues;
-    state.locks = newLocks;
-
-    renderAttributes(activeAttrs);
-    buildPrompt(activeAttrs);
+    state.values = next;
+    refresh(true);
 }
 
 function regenerateOne(key) {
-    const filters = getFilters();
-    state.values[key] = generateSingleAttribute(key, filters);
-    const activeAttrs = getActiveAttributes(filters);
-    renderAttributes(activeAttrs);
-    buildPrompt(activeAttrs);
+    state.values[key] = generateSingleAttribute(key, getFilters());
+    refresh(false);
 }
 
-function toggleLock(key) {
-    state.locks[key] = !state.locks[key];
-    const filters = getFilters();
-    renderAttributes(getActiveAttributes(filters));
-}
-
-function renderAttributes(activeAttrs) {
-    const container = document.getElementById("attr-list");
-    container.innerHTML = "";
-
-    activeAttrs.forEach((attr) => {
-        const val = state.values[attr.key] || { ko: "-", tag: "" };
-        const isLocked = state.locks[attr.key];
-
-        const item = document.createElement("div");
-        item.className = "attr-item";
-
-        item.innerHTML = `
-      <div class="attr-info">
-        <span class="attr-name">${attr.label}</span>
-        <span class="attr-value" title="${val.tag || "없음"}">${val.ko}</span>
-      </div>
-      <div class="attr-actions">
-        <button class="icon-btn" data-action="reroll" data-key="${attr.key}" title="변경">↻</button>
-        <button class="icon-btn ${isLocked ? "locked" : ""}" data-action="lock" data-key="${attr.key}" title="고정">
-          ${isLocked ? "고정됨" : "고정"}
-        </button>
-      </div>
-    `;
-        container.appendChild(item);
-    });
-}
-
-function buildPrompt(activeAttrs) {
-    const tags = [state.ageTag, "solo"];
-
-    activeAttrs.forEach((attr) => {
-        const item = state.values[attr.key];
-        if (item && item.tag) {
-            tags.push(item.tag);
-        }
-    });
-
-    const formatted = tags
-        .join(", ")
+const fmtWeight = (tags, w) => (w ? `${w}::${tags}::` : tags);
+const splitTags = (s) =>
+    s
         .split(",")
         .map((t) => t.trim())
-        .filter(Boolean)
-        .filter((v, i, self) => self.indexOf(v) === i)
-        .join(", ");
+        .filter(Boolean);
 
-    document.getElementById("prompt-output").value = formatted;
+function buildPrompt() {
+    const seen = new Set();
+    const out = [];
+    const push = (tag) => {
+        const t = tag.trim();
+        if (!t || seen.has(t)) return;
+        seen.add(t);
+        out.push(t);
+    };
+
+    splitTags(state.ageTag).forEach(push);
+    push("solo");
+    if (state.androgynous) push("androgynous");
+
+    const act = new Set(activeAttrs().map((a) => a.key));
+    PROMPT_ORDER.forEach((key) => {
+        if (!act.has(key)) return;
+        const v = state.values[key];
+        if (!v || !v.tag) return;
+        const tags = splitTags(v.tag).filter((t) => !seen.has(t));
+        if (!tags.length) return;
+        tags.forEach((t) => seen.add(t));
+        out.push(fmtWeight(tags.join(", "), state.weights[key] || 0));
+    });
+
+    $("prompt-output").value = out.join(", ");
+    updateCounts();
 }
 
-document.getElementById("attr-list").addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const action = btn.dataset.action;
-    const key = btn.dataset.key;
+function updateCounts() {
+    const p = $("prompt-output").value;
+    const n = p.trim() ? splitTags(p).length : 0;
+    $("prompt-count").textContent = `태그 ${n}개`;
+}
 
-    if (action === "reroll") regenerateOne(key);
-    else if (action === "lock") toggleLock(key);
-});
+const ICON_REROLL = '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+const ICON_LOCK =
+    '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ICON_OPEN =
+    '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
 
-document.getElementById("btn-generate").addEventListener("click", generateAll);
+function makeBtn(cls, html, title, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ic " + cls;
+    b.title = title;
+    if (html) b.innerHTML = html;
+    b.addEventListener("click", onClick);
+    return b;
+}
 
-document.getElementById("btn-copy").addEventListener("click", async () => {
-    const textarea = document.getElementById("prompt-output");
-    const status = document.getElementById("status-msg");
+function renderGroups() {
+    const root = $("groups");
+    root.innerHTML = "";
+    ATTRS.filter((a) => !SETTING_TOGGLES.includes(a.key) || state.include[a.key]).forEach((a) =>
+        root.appendChild(renderAttr(a))
+    );
+}
+
+function toggleInclude(key) {
+    state.include[key] = !state.include[key];
+    if (state.include[key] && !state.values[key]) state.values[key] = generateSingleAttribute(key, getFilters());
+    savePrefs();
+    buildIncludeUI();
+    refresh(false);
+}
+
+function renderAttr(a) {
+    const on = !!state.include[a.key];
+    const v = state.values[a.key] || { ko: "-", tag: "" };
+    const locked = on && !!state.locks[a.key];
+
+    const row = document.createElement("div");
+    row.className = "item" + (on ? "" : " off") + (locked ? " locked" : "");
+
+    const name = document.createElement("button");
+    name.type = "button";
+    name.className = "item-name";
+    name.textContent = a.label;
+    name.title = on ? "항목 끄기" : "항목 켜기";
+    name.addEventListener("click", () => toggleInclude(a.key));
+
+    const val = document.createElement("button");
+    val.type = "button";
+    val.className = "item-val";
+    val.textContent = on ? v.ko : "—";
+    val.title = on ? v.tag : "항목 켜기";
+    val.addEventListener("click", () => {
+        if (!on) return toggleInclude(a.key);
+        if (!state.locks[a.key]) regenerateOne(a.key);
+    });
+
+    const lock = makeBtn(locked ? "on" : "", locked ? ICON_LOCK : ICON_OPEN, locked ? "고정 해제" : "고정", () => {
+        if (!on) return;
+        state.locks[a.key] = !state.locks[a.key];
+        renderGroups();
+    });
+
+    const tag = document.createElement("div");
+    tag.className = "item-tag";
+    tag.textContent = on ? v.tag || "" : "";
+    tag.title = tag.textContent;
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+    body.append(val, tag);
+
+    row.append(name, body, lock);
+    return row;
+}
+
+function renderSummary() {}
+
+function refresh(pushHist) {
+    renderGroups();
+    renderSummary();
+    buildPrompt();
+    if (pushHist) pushHistory();
+    else updateCurrentHistory();
+}
+
+function makeChip(label, on, onClick, title) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (on ? " on" : "");
+    c.textContent = label;
+    if (title) c.title = title;
+    c.addEventListener("click", () => onClick(c));
+    return c;
+}
+
+const SETTING_TOGGLES = ["hairPattern", "kemonomimi", "nonhuman"];
+
+function buildIncludeUI() {
+    const root = $("include-list");
+    root.innerHTML = "";
+    SETTING_TOGGLES.forEach((key) => {
+        const a = ATTRS.find((x) => x.key === key);
+        root.appendChild(makeChip(a.label, !!state.include[key], () => toggleInclude(key)));
+    });
+    MODIFIERS.forEach((m) =>
+        root.appendChild(
+            makeChip(
+                m.label,
+                modifierState[m.id],
+                (c) => {
+                    modifierState[m.id] = !modifierState[m.id];
+                    c.classList.toggle("on", modifierState[m.id]);
+                    savePrefs();
+                    const key = m.id === "heterochromia" ? "eyeColor" : "pupil";
+                    if (state.include[key] && !state.locks[key])
+                        state.values[key] = generateSingleAttribute(key, getFilters());
+                    refresh(false);
+                },
+                m.note
+            )
+        )
+    );
+}
+
+function buildMoodUI() {
+    const root = $("mood-chips");
+    root.innerHTML = "";
+    MOODS.forEach((m) =>
+        root.appendChild(
+            makeChip(m.label, state.moods[m.id], (c) => {
+                const on = Object.values(state.moods).filter(Boolean).length;
+                if (state.moods[m.id] && on === 1) return; // 최소 1개는 유지
+                state.moods[m.id] = !state.moods[m.id];
+                c.classList.toggle("on", state.moods[m.id]);
+                savePrefs();
+                setStatus("다음 생성부터 적용돼요");
+            })
+        )
+    );
+}
+
+let histList = [];
+try {
+    const h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+    if (Array.isArray(h)) histList = h.slice(0, HIST_MAX);
+} catch (e) {}
+
+function snapshot() {
+    return {
+        values: JSON.parse(JSON.stringify(state.values)),
+        gender: state.gender,
+        androgynous: state.androgynous,
+        ageTag: state.ageTag,
+        minor: state.minor,
+        weights: { ...state.weights },
+        prompt: $("prompt-output").value
+    };
+}
+function saveHistory() {
     try {
-        await navigator.clipboard.writeText(textarea.value);
-        status.textContent = "클립보드에 복사되었습니다.";
-    } catch {
-        textarea.select();
-        document.execCommand("copy");
-        status.textContent = "복사되었습니다.";
+        localStorage.setItem(HIST_KEY, JSON.stringify(histList));
+    } catch (e) {}
+}
+function pushHistory() {
+    histList.unshift(snapshot());
+    if (histList.length > HIST_MAX) histList.length = HIST_MAX;
+    state.histIdx = 0;
+    saveHistory();
+    renderHistory();
+}
+function updateCurrentHistory() {
+    if (state.histIdx < 0 || !histList[state.histIdx]) return;
+    histList[state.histIdx] = snapshot();
+    saveHistory();
+    renderHistory();
+}
+function restoreHistory(i) {
+    const h = histList[i];
+    if (!h) return;
+    state.values = JSON.parse(JSON.stringify(h.values));
+    state.gender = h.gender;
+    state.androgynous = h.androgynous;
+    state.ageTag = h.ageTag;
+    state.minor = h.minor;
+    state.weights = { ...h.weights };
+    state.histIdx = i;
+    renderGroups();
+    renderSummary();
+    $("prompt-output").value = h.prompt;
+    updateCounts();
+    renderHistory();
+    setStatus("기록에서 불러왔어요.");
+}
+function renderHistory() {
+    const n = histList.length;
+    const i = state.histIdx;
+    $("hist-pos").textContent = n ? `${i + 1} / ${n}` : "0 / 0";
+    $("hist-prev").disabled = !n || i >= n - 1;
+    $("hist-next").disabled = !n || i <= 0;
+
+    const root = $("history");
+    root.innerHTML = "";
+    if (!n) {
+        root.innerHTML = '<p class="hist-empty">아직 기록이 없어요.</p>';
+        return;
     }
-    setTimeout(() => {
-        status.textContent = "";
-    }, 2000);
+    histList.forEach((h, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "hist-item" + (idx === i ? " on" : "");
+        const num = document.createElement("span");
+        num.className = "hist-num";
+        num.textContent = idx + 1;
+        const txt = document.createElement("span");
+        txt.className = "hist-txt";
+        const bits = ["hairColor", "eyeColor", "outfit"].map((k) => h.values[k] && h.values[k].ko).filter(Boolean);
+        txt.textContent = bits.length ? bits.join(" · ") : h.prompt;
+        b.title = h.prompt;
+        b.append(num, txt);
+        b.addEventListener("click", () => restoreHistory(idx));
+        root.appendChild(b);
+    });
+}
+$("hist-prev").addEventListener("click", () => restoreHistory(state.histIdx + 1));
+$("hist-next").addEventListener("click", () => restoreHistory(state.histIdx - 1));
+$("hist-clear").addEventListener("click", () => {
+    histList = state.histIdx >= 0 && histList[state.histIdx] ? [histList[state.histIdx]] : [];
+    state.histIdx = histList.length ? 0 : -1;
+    saveHistory();
+    renderHistory();
 });
 
-document.querySelectorAll("input").forEach((input) => {
-    input.addEventListener("change", generateAll);
+function savePrefs() {
+    try {
+        localStorage.setItem(
+            PREF_KEY,
+            JSON.stringify({ include: state.include, moods: state.moods, modifiers: modifierState })
+        );
+    } catch (e) {}
+}
+function loadPrefs() {
+    ATTRS.forEach((a) => (state.include[a.key] = a.on));
+    MOODS.forEach((m) => (state.moods[m.id] = true));
+    try {
+        const p = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+        if (!p) return;
+        if (p.include)
+            ATTRS.forEach((a) => {
+                if (a.key in p.include) state.include[a.key] = !!p.include[a.key];
+            });
+        if (p.moods)
+            MOODS.forEach((m) => {
+                if (m.id in p.moods) state.moods[m.id] = !!p.moods[m.id];
+            });
+        if (p.modifiers) MODIFIERS.forEach((m) => (modifierState[m.id] = !!p.modifiers[m.id]));
+    } catch (e) {}
+}
+
+function setStatus(msg) {
+    const el = $("status-msg");
+    el.textContent = msg;
+    clearTimeout(setStatus.t);
+    setStatus.t = setTimeout(() => (el.textContent = ""), 2400);
+}
+
+async function copyText(text, okMsg) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+    }
+    setStatus(okMsg);
+}
+
+$("btn-generate").addEventListener("click", generateAll);
+$("btn-copy").addEventListener("click", () => copyText($("prompt-output").value, "복사됨"));
+
+document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        generateAll();
+    }
 });
 
+// 필터 옵션은 다음 생성부터 적용
+document
+    .querySelectorAll('input[name="gender"], input[name="age"], input[name="hairLength"], input[name="bottomType"]')
+    .forEach((el) => el.addEventListener("change", () => setStatus("옵션은 다음 생성부터 적용돼요.")));
+$("prompt-output").addEventListener("input", updateCounts);
+
+loadPrefs();
+buildIncludeUI();
+buildMoodUI();
+renderHistory();
 generateAll();
