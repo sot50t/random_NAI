@@ -4542,6 +4542,9 @@ function resolveBaseSubject(f) {
         mature: girl ? "1girl, mature female" : "1boy, mature male",
         elder: girl ? "1girl, old woman" : "1boy, old man"
     };
+
+    state.ageTag = map[age] || map.young_adult;
+    state.minor = age === "child" || age === "teen";
 }
 
 const adultSafe = (list) => (state.minor ? list.filter((x) => !x.adult) : list);
